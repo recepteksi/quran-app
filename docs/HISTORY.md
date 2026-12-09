@@ -107,3 +107,15 @@
 - Smaller: Android icons and splash as WebP (made by tool/brand/*.py), R8 code and resource
   shrinking written out in build.gradle.kts, Play builds obfuscated with the Dart symbols kept
   beside the bundle (`symbols-<version>/`). A phone downloads ~11.6 MB (was ~12.5 MB).
+
+## 2026-12-10 — Search, juz, translations, more readers (no release yet)
+- quran_sync 0.2.0: quran.com readers, translations, search, juz / page lookups, API docs.
+- Reader: search box and juz list on the "What to read" page; meal choice in Settings (bundled
+  or any quran.com translation); quran.com readers (online only) after the others.
+- Three Turkish sets from archive.org (`prayer-times-tv/tool/quran/build_hatim.py`), on the
+  owner's Drive: Fatih Collak 113 surahs (68 does not align), Bunyamin Topcuoglu 112 (37 and
+  44 dropped), Abdulkadir Sehitoglu 92 (gaps and mixed sources). Missing surahs are read by
+  Altikulac. Alafasy, Husary and Minshawi as downloads too (our Opus copies on Drive, all
+  114 surahs); quran.com's copies of them are left out (`QuranRules.ownCopies`), 9 remain.
+  `index.json` rebuilt (same file in both apps).
+- Gate green: 54 tests.

@@ -35,10 +35,10 @@ void main() {
       await tester.tap(find.byIcon(Icons.download_outlined));
       await tester.pumpAndSettle();
       expect(find.text('Sesler'), findsOneWidget);
-      expect(find.text('İndir'), findsNWidgets(2));
-      await tester.ensureVisible(find.text('İndir').last);
+      expect(find.text('İndir'), findsWidgets);
+      await tester.ensureVisible(find.text('İndir').first);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('İndir').last);
+      await tester.tap(find.text('İndir').first);
       await tester.pumpAndSettle();
       expect(files.fetched, isNotEmpty);
       await tester.pumpWidget(const SizedBox.shrink());
