@@ -263,5 +263,20 @@
   "rangeStartLater": "Başlangıç: sonraki ayet",
   "rangeEndEarlier": "Bitiş: önceki ayet",
   "rangeEndLater": "Bitiş: sonraki ayet",
-  "close": "Kapat"
+  "close": "Kapat",
+  "searchHint": "Arapça ya da meal içinde ara",
+  "noResults": "Bulunamadı",
+  "juzs": "Cüzler",
+  "juzLabel": "{n}. Cüz",
+  "@juzLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "translation": "Meal",
+  "builtInMeal": "Diyanet İşleri (uygulamayla gelen)",
+  "translationsOffline": "Diğer mealler için internet gerekli.",
+  "clearSearch": "Temizle"
 }

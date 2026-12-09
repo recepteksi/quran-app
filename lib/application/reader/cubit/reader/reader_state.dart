@@ -27,7 +27,11 @@ final class ReaderUnavailableState extends ReaderState {
 /// sound is doing ([standInName] reads a part the chosen one lacks).
 /// [readers] lists every reader with their voices on this device. [update]
 /// is the last update check ([checking] while one runs). [autoStart]: the
-/// app opens by itself when the device starts ([autoStartSupported]: Android). [revision] changes
+/// app opens by itself when the device starts ([autoStartSupported]: Android).
+/// [juzStarts] is where each juz begins (empty when unknown). [results] are
+/// the ayahs found for [searchQuery] ([searching] while it runs);
+/// [translations] quran.com's meals ([loadingTranslations] while fetched,
+/// empty offline). [revision] changes
 /// whenever the mutable player or downloads changed, so equal-looking states
 /// still rebuild.
 final class ReaderReadyState extends ReaderState {
@@ -58,6 +62,12 @@ final class ReaderReadyState extends ReaderState {
     required this.autoStartSupported,
     required this.autoStart,
     required this.update,
+    required this.juzStarts,
+    required this.searchQuery,
+    required this.searching,
+    required this.results,
+    required this.translations,
+    required this.loadingTranslations,
     required this.revision,
   });
 
@@ -86,6 +96,12 @@ final class ReaderReadyState extends ReaderState {
   final bool autoStartSupported;
   final AutoStartReadModel autoStart;
   final UpdateCheckReadModel? update;
+  final List<AyahRef> juzStarts;
+  final String searchQuery;
+  final bool searching;
+  final List<SearchResultReadModel> results;
+  final List<TranslationOptionReadModel> translations;
+  final bool loadingTranslations;
   final int revision;
 
   int ayahCount(int surah) => text.ayahCount(surah);
@@ -114,6 +130,12 @@ final class ReaderReadyState extends ReaderState {
     autoStartSupported,
     autoStart,
     update,
+    juzStarts,
+    searchQuery,
+    searching,
+    results,
+    translations,
+    loadingTranslations,
     revision,
   ];
 }

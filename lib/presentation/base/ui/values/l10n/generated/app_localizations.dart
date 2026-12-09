@@ -793,6 +793,54 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kapat'**
   String get close;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arapça ya da meal içinde ara'**
+  String get searchHint;
+
+  /// No description provided for @noResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulunamadı'**
+  String get noResults;
+
+  /// No description provided for @juzs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cüzler'**
+  String get juzs;
+
+  /// No description provided for @juzLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n}. Cüz'**
+  String juzLabel(int n);
+
+  /// No description provided for @translation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Meal'**
+  String get translation;
+
+  /// No description provided for @builtInMeal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diyanet İşleri (uygulamayla gelen)'**
+  String get builtInMeal;
+
+  /// No description provided for @translationsOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer mealler için internet gerekli.'**
+  String get translationsOffline;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get clearSearch;
 }
 
 class _AppLocalizationsDelegate

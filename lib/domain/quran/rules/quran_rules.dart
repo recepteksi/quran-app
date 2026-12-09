@@ -9,9 +9,14 @@ import 'package:quran_sync/quran_sync.dart';
 /// passage as the pages show it: "Bakara 1-5", "İsrâ 31-40, 78-84",
 /// "Fâtiha 5-7 · Bakara 1-20", "Cuma" (a whole surah by its name alone).
 /// [downloadOrder] downloads from the surah being read to the end, then from
-/// the start.
+/// the start. [searchLimit] caps a search's results; [noJuz] is the juz
+/// count when the divisions could not be loaded.
 abstract final class QuranRules {
   static const int surahCount = 114;
+
+  static const int searchLimit = 100;
+
+  static const int noJuz = 0;
 
   static const int nameWidth = 3;
 
