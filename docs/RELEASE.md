@@ -8,7 +8,7 @@ names, check its SHA-256 and install it. The link is built in with
 ## One-time setup (owner)
 1. Upload `Quran.apk` and `quran-update.json` (from `tool/write_manifest.sh`) to the Drive
    folder `quran_app`, and share the folder with the service account
-   `drive-publisher@prayer-times-tv.iam.gserviceaccount.com` as Editor (it can overwrite files,
+   `the Drive publishing service account` as Editor (it can overwrite files,
    not create them). Both files: "anyone with the link".
 2. Put both file ids in `tool/drive_ids.env`:
    ```
@@ -44,7 +44,7 @@ a phone switching channels must uninstall first.
   run number + 10), Google Play, App Store Connect (iOS + macOS), a GitHub release.
   Release notes: `distribution/whatsnew/whatsnew-tr-TR` and `whatsnew-en-US` (at most 500
   characters each); update them in the release pull request.
-- CI checks out `<owner>/quran_kit` beside the app (the pubspec path `../quran_kit`), so that
+- CI checks out `<owner>/quran-sync` (folder `quran_sync`) beside the app (the pubspec path `../quran_sync`), so that
   repository must exist and be public (or the package comes from pub.dev).
 
 ### One-time setup (owner, in GitHub → Settings)

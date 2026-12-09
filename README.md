@@ -16,9 +16,14 @@ web, and laid out first for a **car's head unit** (1024x600), then phones, table
 
 ## Features
 - **Readers**: Tayyar Altıkulaç (default) and İsmail Biçer, each with all 114 surahs and
-  word-by-word timings; more readers are being added (`docs/HISTORY.md`).
-- **What to read**: a passage or the whole Quran from any surah and ayah; the place reached is
-  kept across restarts.
+  word-by-word timings; Fatih Collak, Bunyamin Topcuoglu and Abdulkadir Sehitoglu; Alafasy,
+  Husary and Minshawi (all downloadable); then 9 readers from quran.com (Sudais, Shuraym,
+  Abdul Basit and others), online only, also with word timings. More are being added (`docs/HISTORY.md`).
+- **What to read**: a passage, a juz, or the whole Quran from any surah and ayah; the place
+  reached is kept across restarts.
+- **Search**: finds ayahs by their words, in the Arabic (without vowel marks) or the meal.
+- **Translations**: the bundled meal (Diyanet / Saheeh International) or any translation
+  quran.com offers, fetched a surah at a time.
 - **Listening**: speed 0.5×–2×, a repeater (ayah, ayah range or section, N times), volume,
   previous / next ayah; keyboard and media keys.
 - **Offline**: each reader's files download to the device (checked by size, never half a
@@ -33,7 +38,7 @@ web, and laid out first for a **car's head unit** (1024x600), then phones, table
 ```bash
 # The shared package sits beside the app:
 #   GitHub/quran-app   (this repo)
-#   GitHub/quran_kit   (Quran text, reader widget, player)
+#   GitHub/quran_sync   (Quran text, reader widget, player)
 flutter pub get
 flutter run                                   # any connected device, or -d chrome / macos
 ```

@@ -1,5 +1,5 @@
 import 'package:quran_app/domain/quran/interfaces/voice_downloads_interface.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// The app's reading: the text, the readers, the player, the voices, and
 /// what is chosen (kept in the settings). [available] is false when the
@@ -14,6 +14,10 @@ import 'package:quran_kit/quran_kit.dart';
 /// the current choice. Choosing another reader keeps the passage when they
 /// recorded it too; else the whole Quran is read from where it starts.
 /// [applyListening] gives the player the saved speed and repeater.
+/// [juzStart] is where juz `n` (1–[juzCount]) begins. [search] finds ayahs
+/// by their words (Arabic or meal). [translations] lists quran.com's
+/// translations (empty offline); [applyTranslation] shows the saved one in
+/// place of the bundled meal.
 abstract interface class QuranSessionInterface {
   bool get available;
 
@@ -54,4 +58,14 @@ abstract interface class QuranSessionInterface {
   void chooseWhole(int surah, {required int ayah});
 
   void applyListening();
+
+  int get juzCount;
+
+  AyahRef juzStart(int juz);
+
+  Future<List<SearchHit>> search(String query);
+
+  Future<List<TranslationInfo>> translations();
+
+  void applyTranslation();
 }

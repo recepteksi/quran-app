@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
 import 'package:quran_app/core/base/base_repository.dart';
+import 'package:quran_app/core/constants/char_constants.dart';
 import 'package:quran_app/core/constants/failure_message_key.dart';
 import 'package:quran_app/core/failure/failure.dart';
 import 'package:quran_app/domain/quran/enums/reading_speed_enum.dart';
@@ -43,6 +44,8 @@ final class SettingsRepository extends BaseRepository
   static const String _arabicScale = 'arabicScale';
   static const String _showMeal = 'showMeal';
   static const String _followWords = 'followWords';
+  static const String _translation = 'translation';
+  static const String _translationName = 'translationName';
 
   final SharedPreferences _prefs;
 
@@ -136,6 +139,8 @@ final class SettingsRepository extends BaseRepository
       ),
       showMeal: _get<bool>(_showMeal) ?? true,
       followWords: _get<bool>(_followWords) ?? true,
+      translation: _get<int>(_translation) ?? SettingsRules.bundledMeal,
+      translationName: _get<String>(_translationName) ?? CharConstants.empty,
     );
   }
 
@@ -166,6 +171,8 @@ final class SettingsRepository extends BaseRepository
           _prefs.setDouble(_arabicScale, s.arabicScale),
           _prefs.setBool(_showMeal, s.showMeal),
           _prefs.setBool(_followWords, s.followWords),
+          _prefs.setInt(_translation, s.translation),
+          _prefs.setString(_translationName, s.translationName),
         ]);
         return s;
       }, const StorageFailure(FailureMessageKey.storage));

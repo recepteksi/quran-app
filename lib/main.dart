@@ -4,7 +4,7 @@ import 'package:quran_app/application/di/app_error_hooks.dart';
 import 'package:quran_app/application/di/injection.dart';
 import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
 import 'package:quran_app/presentation/quran_app.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// Composition root: error hooks, audio backends, dependencies (the store,
 /// the voice folder and the Quran session open here), then the app with its
@@ -12,7 +12,7 @@ import 'package:quran_kit/quran_kit.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   installErrorHooks();
-  initQuranKit();
+  initQuranSync();
   await configureDependencies();
   runApp(
     BlocProvider<ReaderCubit>(

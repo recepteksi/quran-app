@@ -22,12 +22,18 @@ import 'package:quran_app/application/quran/use_cases/choose_passage_use_case.da
     as _i203;
 import 'package:quran_app/application/quran/use_cases/choose_reciter_use_case.dart'
     as _i29;
+import 'package:quran_app/application/quran/use_cases/choose_translation_use_case.dart'
+    as _i721;
 import 'package:quran_app/application/quran/use_cases/choose_whole_use_case.dart'
     as _i437;
 import 'package:quran_app/application/quran/use_cases/control_reading_use_case.dart'
     as _i538;
+import 'package:quran_app/application/quran/use_cases/list_translations_use_case.dart'
+    as _i106;
 import 'package:quran_app/application/quran/use_cases/manage_voice_use_case.dart'
     as _i290;
+import 'package:quran_app/application/quran/use_cases/search_quran_use_case.dart'
+    as _i340;
 import 'package:quran_app/application/quran/use_cases/set_repeat_use_case.dart'
     as _i978;
 import 'package:quran_app/application/quran/use_cases/set_speed_use_case.dart'
@@ -125,6 +131,12 @@ extension GetItInjectableX on _i174.GetIt {
       ),
       preResolve: true,
     );
+    gh.factory<_i721.ChooseTranslationUseCase>(
+      () => _i721.ChooseTranslationUseCase(
+        gh<_i10.QuranSessionInterface>(),
+        gh<_i667.SettingsRepositoryInterface>(),
+      ),
+    );
     gh.factory<_i290.ManageVoiceUseCase>(
       () => _i290.ManageVoiceUseCase(
         gh<_i10.QuranSessionInterface>(),
@@ -161,6 +173,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i538.ControlReadingUseCase>(
       () => _i538.ControlReadingUseCase(gh<_i10.QuranSessionInterface>()),
     );
+    gh.factory<_i106.ListTranslationsUseCase>(
+      () => _i106.ListTranslationsUseCase(gh<_i10.QuranSessionInterface>()),
+    );
+    gh.factory<_i340.SearchQuranUseCase>(
+      () => _i340.SearchQuranUseCase(gh<_i10.QuranSessionInterface>()),
+    );
     gh.factory<_i668.StartReadingUseCase>(
       () => _i668.StartReadingUseCase(gh<_i10.QuranSessionInterface>()),
     );
@@ -183,6 +201,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i644.ReadAutoStartUseCase>(),
         gh<_i974.SetAutoStartUseCase>(),
         gh<_i307.OpenAutoStartPermissionUseCase>(),
+        gh<_i340.SearchQuranUseCase>(),
+        gh<_i106.ListTranslationsUseCase>(),
+        gh<_i721.ChooseTranslationUseCase>(),
       ),
     );
     return this;

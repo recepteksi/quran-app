@@ -1,29 +1,48 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 import '../../../helpers/test_app.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('both Turkish readers ship, Altıkulaç first (the default); each covers all 114 surahs', () async {
-    final TestApp app = await TestApp.open();
-    final QuranText text = app.session.text;
-    expect(app.session.catalog.reciters.map((Reciter r) => r.id), <String>[
-      'altikulac',
-      'bicer',
-    ]);
-    expect(app.session.reciter?.id, 'altikulac');
-    for (final Reciter r in app.session.catalog.reciters) {
-      for (int s = 1; s <= 114; s++) {
-        expect(
-          r.clipFor(AyahRange(s, 1, text.ayahCount(s))),
-          isNotNull,
-          reason: '${r.id} surah $s',
-        );
-      }
-    }
-  });
+  test(
+    'the Turkish readers first, Altıkulaç (the default) and Biçer complete, '
+    'the newer sets lacking a few surahs (Altıkulaç reads those); then '
+    'Alafasy, Husary, Minshawi',
+    () async {
+      final TestApp app = await TestApp.open();
+      final QuranText text = app.session.text;
+      expect(app.session.catalog.reciters.map((Reciter r) => r.id), <String>[
+        'altikulac',
+        'bicer',
+        'collak',
+        'sehitoglu',
+        'topcuoglu',
+        'alafasy',
+        'husary',
+        'minshawi',
+      ]);
+      expect(app.session.reciter?.id, 'altikulac');
+      final Map<String, int> surahs = <String, int>{
+        for (final Reciter r in app.session.catalog.reciters)
+          r.id: <int>[
+            for (int s = 1; s <= 114; s++)
+              if (r.clipFor(AyahRange(s, 1, text.ayahCount(s))) != null) s,
+          ].length,
+      };
+      expect(surahs, <String, int>{
+        'altikulac': 114,
+        'bicer': 114,
+        'collak': 113,
+        'sehitoglu': 92,
+        'topcuoglu': 112,
+        'alafasy': 114,
+        'husary': 114,
+        'minshawi': 114,
+      });
+    },
+  );
 
   test('passages come from the reader\'s recordings: none for Altıkulaç, 32 for Biçer', () async {
     final TestApp app = await TestApp.open();

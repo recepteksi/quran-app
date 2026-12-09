@@ -9,9 +9,9 @@ import 'package:quran_app/domain/settings/rules/settings_rules.dart';
 import 'package:quran_app/infrastructure/platform/device_bridge.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
 import 'package:quran_app/infrastructure/quran/services/voice_download_service.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
-/// quran_kit wired for the app: the text, the readers ([audioDir]
+/// quran_sync wired for the app: the text, the readers ([audioDir]
 /// index.json), the player and the voice downloads; the choices live in the
 /// settings.
 ///
@@ -21,7 +21,9 @@ import 'package:quran_kit/quran_kit.dart';
 /// player cannot open a Drive link). Streaming waits for `isOnline`. In the whole
 /// Quran each surah reached is saved, so the reading goes on from there
 /// after a restart. Without the text (`AppModule` could not load it) the
-/// session is not [available].
+/// session is not [available]. Juz starts come from [QuranDivisions] (none
+/// when they could not be loaded); translations from quran.com through
+/// [QuranTranslations] (the bundled meal when offline).
 class QuranSessionService implements QuranSessionInterface {
   QuranSessionService(
     this._settings,
@@ -30,8 +32,11 @@ class QuranSessionService implements QuranSessionInterface {
     VoiceFilesInterface? files,
     Future<bool> Function() isOnline, {
     QuranPlayer? player,
+    this._divisions,
+    QuranTranslations? translations,
   }) : player = player ?? QuranPlayer(catalog),
-       voices = VoiceDownloadService(catalog, files) {
+       voices = VoiceDownloadService(catalog, files),
+       _translations = translations ?? QuranTranslations() {
     this.player
       ..localFile = voices.localFile
       ..fallbackReciterId = catalog.reciters.firstOrNull?.id
@@ -43,12 +48,16 @@ class QuranSessionService implements QuranSessionInterface {
       this.player.resolveOnline = _inMemory;
     }
     this.player.rangeIndex.addListener(_saveProgress);
+    if (available) applyTranslation();
   }
 
   static const String audioDir = 'assets/quran_audio';
 
   final SettingsRepositoryInterface _settings;
   final QuranText? _text;
+  final QuranDivisions? _divisions;
+  final QuranTranslations _translations;
+  QuranSearch? _search;
 
   @override
   final AudioCatalog catalog;
@@ -244,4 +253,27 @@ class QuranSessionService implements QuranSessionInterface {
   void chooseWhole(int surah, {required int ayah}) => _settings.write(
     _s.copyWith(passage: SettingsRules.wholeQuran, surah: surah, ayah: ayah),
   );
+
+  @override
+  int get juzCount => _divisions?.juzCount ?? QuranRules.noJuz;
+
+  @override
+  AyahRef juzStart(int juz) => _divisions!.juzStart(juz);
+
+  @override
+  Future<List<SearchHit>> search(String query) => (_search ??= QuranSearch(
+    text,
+  )).search(query, meals: <QuranLang>{lang}, limit: QuranRules.searchLimit);
+
+  @override
+  Future<List<TranslationInfo>> translations() =>
+      _translations.list(language: lang.name);
+
+  @override
+  void applyTranslation() {
+    final int id = _s.translation;
+    text.translation = id == SettingsRules.bundledMeal
+        ? null
+        : (id: id, source: _translations);
+  }
 }

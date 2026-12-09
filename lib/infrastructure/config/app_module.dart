@@ -3,12 +3,13 @@ import 'package:injectable/injectable.dart';
 import 'package:quran_app/core/base/base_guard.dart';
 import 'package:quran_app/domain/device/interfaces/device_interface.dart';
 import 'package:quran_app/domain/quran/interfaces/quran_session_interface.dart';
+import 'package:quran_app/domain/quran/rules/quran_rules.dart';
 import 'package:quran_app/domain/settings/interfaces/settings_repository_interface.dart';
 import 'package:quran_app/infrastructure/config/app_storage.dart';
 import 'package:quran_app/infrastructure/platform/platform_voice_files.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
 import 'package:quran_app/infrastructure/quran/services/quran_session_service.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Registrations that are values rather than classes, opened once before
@@ -39,11 +40,12 @@ abstract class AppModule with BaseGuard {
   ) async => QuranSessionService(
     settings,
     await guardOr<QuranText?>(QuranText.load, null),
-    await guardOr(
+    (await guardOr(
       () => AudioCatalog.load(QuranSessionService.audioDir),
       AudioCatalog.empty,
-    ),
+    )).withReciters(QuranCom.reciters(except: QuranRules.ownCopies)),
     storage.voices,
     () async => kIsWeb || await device.isOnline(),
+    divisions: await guardOr<QuranDivisions?>(QuranDivisions.load, null),
   );
 }

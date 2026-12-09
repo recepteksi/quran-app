@@ -97,8 +97,8 @@ jobs:
           ref: ${{ needs.version.outputs.tag }}
       - uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/quran_kit
-          path: quran_kit
+          repository: ${{ github.repository_owner }}/quran-sync
+          path: quran_sync
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -170,7 +170,7 @@ jobs:
         run: rm -f android/upload.jks android/key.properties
 
   apple:
-    name: App Store (${{ matrix.platform }})
+    name: App Store
     needs: version
     if: vars.APPLE_CI_ENABLED == '1'
     runs-on: macos-26
@@ -194,8 +194,8 @@ jobs:
           ref: ${{ needs.version.outputs.tag }}
       - uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/quran_kit
-          path: quran_kit
+          repository: ${{ github.repository_owner }}/quran-sync
+          path: quran_sync
 
       # App Store Connect takes only builds from a release (not beta) Xcode.
       - name: Newest stable Xcode

@@ -6,7 +6,7 @@ flutter analyze
 dart run tool/check_structure.dart
 dart run tool/generate_project_map.dart
 flutter test
-(cd ../quran_kit && flutter test)
+(cd ../quran_sync && flutter test)
 ```
 
 ## What the tests cover (`test/` mirrors `lib/`)
@@ -27,7 +27,7 @@ flutter test
   tablet, desktop); taps through the real app (play, readers sheet, the listening sheet's
   speed and repeater, choosing a passage, downloading, colour theme, background, meal and word
   highlight switches, the language). Any overflow fails.
-- `quran_kit`: the repeater (an ayah N times then the next, a range, a pause before a
+- `quran_sync`: the repeater (an ayah N times then the next, a range, a pause before a
   repeat, no repeat / all N times), text-only repeat, speed, and the reader at seven window
   sizes with the smallest and largest text size.
 

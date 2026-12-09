@@ -1,4 +1,5 @@
 import 'package:quran_app/core/base/base_read_model.dart';
+import 'package:quran_app/core/constants/char_constants.dart';
 import 'package:quran_app/core/constants/value_constants.dart';
 import 'package:quran_app/domain/quran/enums/reading_speed_enum.dart';
 import 'package:quran_app/domain/quran/enums/repeat_mode_enum.dart';
@@ -19,6 +20,9 @@ import 'package:quran_app/domain/settings/rules/settings_rules.dart';
 /// before a repeat, and the range [repeatSurah]:[repeatFrom]-[repeatTo].
 /// Look: [colors], [background], [textScale] (all reading text),
 /// [arabicScale] (the Arabic beside the meal), [showMeal], [followWords].
+/// Meal: [translation], a quran.com translation id shown in place of the
+/// bundled meal (`SettingsRules.bundledMeal` = the bundled one), and its
+/// [translationName] as the settings page shows it.
 final class AppSettingsReadModel extends BaseReadModel {
   const AppSettingsReadModel({
     required this.language,
@@ -40,6 +44,8 @@ final class AppSettingsReadModel extends BaseReadModel {
     this.arabicScale = SettingsRules.normalTextScale,
     this.showMeal = true,
     this.followWords = true,
+    this.translation = SettingsRules.bundledMeal,
+    this.translationName = CharConstants.empty,
   });
 
   final String? reciter;
@@ -61,6 +67,8 @@ final class AppSettingsReadModel extends BaseReadModel {
   final double arabicScale;
   final bool showMeal;
   final bool followWords;
+  final int translation;
+  final String translationName;
 
   bool get whole => passage < ValueConstants.zero;
 
@@ -84,6 +92,8 @@ final class AppSettingsReadModel extends BaseReadModel {
     double? arabicScale,
     bool? showMeal,
     bool? followWords,
+    int? translation,
+    String? translationName,
   }) => AppSettingsReadModel(
     reciter: reciter ?? this.reciter,
     language: language ?? this.language,
@@ -104,6 +114,8 @@ final class AppSettingsReadModel extends BaseReadModel {
     arabicScale: arabicScale ?? this.arabicScale,
     showMeal: showMeal ?? this.showMeal,
     followWords: followWords ?? this.followWords,
+    translation: translation ?? this.translation,
+    translationName: translationName ?? this.translationName,
   );
 
   @override
@@ -127,5 +139,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     arabicScale,
     showMeal,
     followWords,
+    translation,
+    translationName,
   ];
 }

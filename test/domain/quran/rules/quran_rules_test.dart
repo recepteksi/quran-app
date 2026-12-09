@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_app/domain/quran/rules/quran_rules.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 Clip clip(int s, int from, int to, {String? passage}) => Clip(
   surah: s,

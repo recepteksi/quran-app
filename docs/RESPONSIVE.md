@@ -18,7 +18,7 @@ size and the web. Source: Flutter's adaptive and responsive guide
 - Touch targets at least `AppSizes.touch` (56) everywhere, also on desktop.
 - Text and boxes never stretch across a wide window: forms, lists and sheets are capped
   (`AppSizes.contentMaxWidth`) and centred. The reader text sizes itself to its box
-  (quran_kit) and the user's text size multiplies that.
+  (quran_sync) and the user's text size multiplies that.
 - Grids take their column count from the width (`SliverGridDelegateWithMaxCrossAxisExtent`),
   never a fixed count.
 - Respect the system text scale: no fixed heights around text; let rows wrap or scroll.

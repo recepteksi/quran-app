@@ -19,7 +19,7 @@ import 'package:quran_app/presentation/reader/pages/reader/widgets/reader_top_ba
 import 'package:quran_app/presentation/reader/pages/reader/widgets/reading_controls.dart';
 import 'package:quran_app/presentation/reader/pages/settings/settings_page.dart';
 import 'package:quran_app/presentation/reader/pages/voices/voices_page.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// The reading page's content. Keys: space or the media key = play/pause,
 /// ← → = previous / next ayah. The chosen background fills the screen

@@ -1,5 +1,5 @@
 import 'package:quran_app/core/constants/char_constants.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// The Quran feature's numbers and its passage rules.
 ///
@@ -9,9 +9,18 @@ import 'package:quran_kit/quran_kit.dart';
 /// passage as the pages show it: "Bakara 1-5", "İsrâ 31-40, 78-84",
 /// "Fâtiha 5-7 · Bakara 1-20", "Cuma" (a whole surah by its name alone).
 /// [downloadOrder] downloads from the surah being read to the end, then from
-/// the start.
+/// the start. [searchLimit] caps a search's results; [noJuz] is the juz
+/// count when the divisions could not be loaded. [ownCopies] are the
+/// quran.com recitations the app hosts itself (Alafasy, Husary, Minshawi as
+/// downloads), so quran.com's are not listed twice.
 abstract final class QuranRules {
   static const int surahCount = 114;
+
+  static const int searchLimit = 100;
+
+  static const int noJuz = 0;
+
+  static const List<int> ownCopies = <int>[7, 6, 9];
 
   static const int nameWidth = 3;
 
