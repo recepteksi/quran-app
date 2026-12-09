@@ -1,0 +1,44 @@
+name: quran_app
+description: "Quran: the whole Quran and passages with word highlighting, Turkish readers."
+publish_to: 'none'
+version: 1.2.0+10
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  # The Quran text, meal, player and reader widget, shared with Prayer Times TV.
+  quran_kit:
+    path: ../quran_kit
+  shared_preferences: ^2.5.3
+  path_provider: ^2.1.5
+  web: ^1.1.2
+  material_ui: ^1.1.0
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+  injectable: ^3.0.0
+  either_dart: ^1.0.0
+  equatable: ^3.0.0
+  meta: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  just_audio_platform_interface: ^4.6.0
+  injectable_generator: ^3.1.3
+  build_runner: ^2.16.1
+  bloc_test: ^10.0.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/quran_audio/

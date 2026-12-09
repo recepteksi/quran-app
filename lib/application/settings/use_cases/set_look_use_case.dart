@@ -1,0 +1,31 @@
+import 'package:injectable/injectable.dart';
+import 'package:quran_app/domain/settings/enums/reader_background_enum.dart';
+import 'package:quran_app/domain/settings/enums/reader_colors_enum.dart';
+import 'package:quran_app/domain/settings/interfaces/settings_repository_interface.dart';
+
+/// Keeps how the reading looks: the colour theme, the background, the text
+/// sizes (all text, and the Arabic), the meal and the word highlight. Only what is given changes.
+@injectable
+final class SetLookUseCase {
+  const SetLookUseCase(this._settings);
+
+  final SettingsRepositoryInterface _settings;
+
+  Future<void> call({
+    ReaderColorsEnum? colors,
+    ReaderBackgroundEnum? background,
+    double? textScale,
+    double? arabicScale,
+    bool? showMeal,
+    bool? followWords,
+  }) => _settings.write(
+    _settings.read().copyWith(
+      colors: colors,
+      background: background,
+      textScale: textScale,
+      arabicScale: arabicScale,
+      showMeal: showMeal,
+      followWords: followWords,
+    ),
+  );
+}

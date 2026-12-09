@@ -1,0 +1,4 @@
+/// Behind the text: a [plain] colour, the [sky] of the hour (night, dawn,
+/// day or dusk by the clock, as on Prayer Times TV), or one of those skies
+/// always.
+enum ReaderBackgroundEnum { plain, sky, night, dawn, day, dusk }

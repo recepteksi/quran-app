@@ -1,0 +1,109 @@
+# History
+
+## 2026-12-08 — 1.0.0+1
+- New project: the TV app's Quran screen as its own app, for a car head unit (1024x600) first,
+  then phones, tablets, desktops and the web. Name "Quran", id `com.recep.quran_app`.
+- `quran_kit` moved out of the TV project to `../quran_kit`, shared by both apps.
+- Architecture as in the TV app (DDD / Clean layers, `check_structure`, Cubit, get_it /
+  injectable, App* base widgets, ARB texts in Turkish and English).
+- Errors caught only in `BaseGuard` (core/base); global hooks for the rest.
+- Pages: reader (title, notice line, highlighted ayah and meal, controls), picker (passages,
+  surahs, starting ayah), voices (download / stop / delete per reader), settings (language,
+  update, version, credits).
+- Android updates through Google Drive (`tool/release.sh`, `docs/RELEASE.md`): owner uploaded
+  `Quran.apk` + `quran-update.json` to `prayer_times/quran_app/` (ids in `tool/drive_ids.env`);
+  1.0.0+1 rebuilt with the update link and pushed over both files (sha256 checked).
+- Gate green: analyze, structure, 45 tests. Built: Android APK, web, macOS. Checked on the
+  tablet emulator: starts, plays.
+
+## 2026-12-08 — Play Store build
+- `tool/build_play.sh`: app bundle for Google Play (internal testing first), without the Drive
+  updater's link and permissions. 1.0.0+1 built: `~/Desktop/quran-upload/Quran-1.0.0+1.aab`.
+
+## 2026-12-08 — 1.0.0+2
+- Self-update never runs when Google Play installed the app (`Updater.fromPlayStore`, installer
+  `com.android.vending`): no request, no download; Play alone updates it. Play bundle built:
+  `~/Desktop/quran-upload/Quran-1.0.0+2.aab`.
+
+## 2026-12-08 — 1.0.0+3
+- Own icon: the TV app's navy, gold, onion dome and crescent, with an open Quran on a rahle
+  instead of the prayer-time arches. Drawn by `tool/brand/make_icons.py` (Android legacy +
+  adaptive + themed, web, macOS, Play 512 px). Play bundle `Quran-1.0.0+3.aab`.
+
+## 2026-12-08 — 1.0.0+4
+- Reading speed 1× / 1.5× (button right of "next ayah", kept in settings). `quran_kit`:
+  `QuranPlayer.setSpeed`; the highlight reads the audio's own position, so it stays on the
+  word heard; `tick` waits and the text-only pace are scaled to the speed (tests in both).
+- Reader page also tested on a 360 px phone.
+
+## 2026-12-08 — listening and look (not built yet)
+- Listening sheet (the button right of "next ayah"; icon = repeat mode, badge = speed):
+  speed 0.75× / 1× / 1.25× / 1.5×; repeater: none, this ayah (N times each, then the next —
+  for memorising), a range of the surah or passage (slider + one-ayah steps), or all of it;
+  count (endless, 2–10) and a silence before each repeat (0–10 s). `quran_kit`:
+  `QuranPlayer.setRepeat` / `QuranRepeat`, loops on the ayah's exact end (audio and text-only).
+- Settings → appearance: Prayer Times TV's six colour themes, background (plain, sky of the
+  hour, night, dawn, day, dusk — the TV sky and mosque), text size 80–150 %, meal on/off, word
+  highlight on/off (`QuranReaderStyle.followWords` / `textScale`).
+- `docs/RESPONSIVE.md` (Flutter adaptive guide + Material 3 widths); every page test runs on
+  360x640, 390x844, 844x390, 1024x600, 1280x800, 1600x1000.
+
+## 2026-12-08 — the owner's icon
+- The owner's own design (`tool/brand/app_icon_master.png`: gold dome, crescent, open Quran on
+  a rahle, navy #051234) replaces the drawn icon everywhere: Android legacy, adaptive (emblem
+  in the safe zone) and themed monochrome, Play 512 px, web, macOS. `tool/brand/make_icons.py`.
+
+## 2026-12-08 — 1.0.0+5 (Play internal test)
+- Built with `tool/build_play.sh`: speed, repeater, look settings (themes, sky backgrounds,
+  text size, meal and word-highlight switches) and the owner's icon.
+- Play Store kit in `~/Desktop/PlayStore-Quran/` (texts, 512 icon, 1024x500 feature graphic,
+  8 phone and 4 tablet screenshots rendered from the app).
+
+## 2026-12-08 — 1.1.0+6
+- Picker: choosing a surah/ayah or passage goes straight back to the reader; a gold ring
+  turns around play/pause while the audio loads. The surah list opens at the surah being
+  read. The ayah dialog has a Cancel button.
+- Speed button on the controls ("1×", a tap moves to the next speed; gold when not 1×).
+- Background choices show a picture of each background.
+
+## 2026-12-08 — 1.1.1+7 (Play + first iOS build)
+- Voices page: the counter's placeholders were swapped ("0 of 0 MB files · 114"); fixed in the
+  Turkish template's placeholder order.
+- iPhone / Mac: Apple's player cannot open a Drive link, so `DeviceBridge.audioBlobUrl`
+  fetches the whole Opus file into a 3-file cache first (Ogg Opus itself plays on iOS 18+).
+  macOS got `network.client` (it could neither stream nor download). iOS: audio session
+  "music" (lock screen, silent switch), background audio, name "Quran", no-encryption key,
+  minimum iOS 18, the real app icon (`make_icons.py` now writes it).
+- Splash: the icon navy #051234 with the emblem on Android (pre-12 and 12+), iOS and web;
+  Flutter's window background is the app's #0E1626 (no white flash). `make_splash.py`.
+- Built `Quran-1.1.1+7.aab`/`.apk`/`.ipa` in `~/Desktop/quran-upload/`. The TestFlight upload
+  needs the App Store Connect app record for `com.recep.quranApp` (owner creates it).
+- App Store kit in `~/Desktop/AppStore-Quran/` (texts TR/EN, screenshots iPhone 6.9", iPad 13",
+  Mac 1440x900, taken on simulators / the Mac with sound never played).
+- macOS prepared for the Mac App Store: name "Quran", team 8PB3FJ7CPA, category Reference,
+  no-encryption key, minimum macOS 15, first window 1280x800 centred. Archive builds; the
+  upload waits for Xcode's account sign-in (Settings → Accounts).
+- Settings: background tile labels wrap to two lines (cut off on iPad).
+
+## 2026-12-09 — 1.1.1+8 (App Store: iOS + macOS)
+- Rebuilt with Xcode 27.2 (27B52); 27.1 was a beta, whose builds App Store review refuses.
+  iOS and macOS 1.1.1 (8) uploaded to App Store Connect. Screenshots for the 6.3" slot
+  (1206x2622) added to the kit. Android release builds are the AAB only from now on.
+
+## 2026-12-09 — 1.2.0+10 (Play AAB): App Review answer, car fixes
+- App Review (Guideline 2.1) asked for a recording and app details: reply text and two
+  walkthrough videos (iOS Simulator, macOS window) in `~/Desktop/AppStore-Quran/`, recorded by
+  `integration_test/review_walkthrough_test.dart`.
+- Fixed (quran_kit): choosing a new reading while one played could freeze the reading (a tick
+  during the fetch read the new range against the old clip: RangeError). Regression test added.
+- Speed: 0.5× and 2× added; the speed button opens a list to choose from (was: tap to cycle).
+- Settings: "Arabic text size" (the Arabic alone, the meal keeps its size) beside "Text size",
+  with a live preview.
+- Car screen (from a video of the head unit): larger icons (top bar 30, controls 32/40), a
+  larger speed label and reciter name, a thicker volume bar.
+- Android: "Open when the car starts" (off by default): boot receiver + screen-on watcher
+  (foreground service, special use) + "display over other apps", as in Prayer Times TV.
+  Play Console needs the foreground-service declaration for the special-use type.
+- Smaller: Android icons and splash as WebP (made by tool/brand/*.py), R8 code and resource
+  shrinking written out in build.gradle.kts, Play builds obfuscated with the Dart symbols kept
+  beside the bundle (`symbols-<version>/`). A phone downloads ~11.6 MB (was ~12.5 MB).

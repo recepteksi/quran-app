@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_background">#051234</color>
+    <!-- The splash: the icon's navy, then the app's own background behind Flutter. -->
+    <color name="splash_background">#051234</color>
+    <color name="app_background">#0E1626</color>
+</resources>

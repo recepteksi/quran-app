@@ -1,0 +1,97 @@
+import 'package:quran_app/application/device/use_cases/open_auto_start_permission_use_case.dart';
+import 'package:quran_app/application/device/use_cases/read_auto_start_use_case.dart';
+import 'package:quran_app/application/device/use_cases/set_auto_start_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/choose_passage_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/choose_reciter_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/choose_whole_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/control_reading_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/manage_voice_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/set_repeat_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/set_speed_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/set_volume_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/start_reading_use_case.dart';
+import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
+import 'package:quran_app/application/settings/use_cases/choose_language_use_case.dart';
+import 'package:quran_app/application/settings/use_cases/read_settings_use_case.dart';
+import 'package:quran_app/application/settings/use_cases/set_look_use_case.dart';
+import 'package:quran_app/application/update/use_cases/check_update_use_case.dart';
+import 'package:quran_app/domain/update/interfaces/update_service_interface.dart';
+import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
+import 'package:quran_app/infrastructure/quran/services/quran_session_service.dart';
+import 'package:quran_app/infrastructure/settings/repositories/settings_repository.dart';
+import 'package:quran_kit/quran_kit.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fakes.dart';
+
+/// The app's real parts over a recording player and fake files: the
+/// settings repository on a mock store, the Quran session with the real text
+/// and readers, every use case, and the Cubit.
+class TestApp {
+  TestApp._(
+    this.settings,
+    this.session,
+    this.player,
+    this.files,
+    this.update,
+    this.autoStart,
+  );
+
+  static Future<TestApp> open({
+    Map<String, Object> saved = const <String, Object>{},
+    VoiceFilesInterface? files,
+    UpdateServiceInterface? update,
+    FakeAutoStart? autoStart,
+    bool withText = true,
+  }) async {
+    SharedPreferences.setMockInitialValues(saved);
+    final SettingsRepository settings = SettingsRepository(
+      await SharedPreferences.getInstance(),
+    );
+    final AudioCatalog catalog = realCatalog();
+    final RecordingPlayer player = RecordingPlayer(catalog);
+    final QuranSessionService session = QuranSessionService(
+      settings,
+      withText ? await QuranText.load() : null,
+      catalog,
+      files,
+      () async => true,
+      player: player,
+    );
+    return TestApp._(
+      settings,
+      session,
+      player,
+      files,
+      update ?? FakeUpdateService(supported: false),
+      autoStart ?? FakeAutoStart(supported: false),
+    );
+  }
+
+  final SettingsRepository settings;
+  final QuranSessionService session;
+  final RecordingPlayer player;
+  final VoiceFilesInterface? files;
+  final UpdateServiceInterface update;
+  final FakeAutoStart autoStart;
+
+  ReaderCubit cubit() => ReaderCubit(
+    session,
+    ReadSettingsUseCase(settings),
+    StartReadingUseCase(session),
+    ControlReadingUseCase(session),
+    ChooseReciterUseCase(session),
+    ChoosePassageUseCase(session),
+    ChooseWholeUseCase(session),
+    ManageVoiceUseCase(session, settings),
+    SetVolumeUseCase(session, settings),
+    SetSpeedUseCase(session, settings),
+    SetRepeatUseCase(session, settings),
+    SetLookUseCase(settings),
+    ChooseLanguageUseCase(settings),
+    CheckUpdateUseCase(update),
+    ReadAutoStartUseCase(autoStart),
+    SetAutoStartUseCase(autoStart),
+    OpenAutoStartPermissionUseCase(autoStart),
+  );
+}

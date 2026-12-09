@@ -1,0 +1,267 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Quran",
+  "wholeFrom": "Tüm Kur'an · {name}",
+  "@wholeFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wholeQuran": "Tüm Kur'an",
+  "chooseReading": "Ne okunsun",
+  "passages": "Okunacak bölümler",
+  "passageCount": "{count} bölüm",
+  "@passageCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "noPassages": "{reader} için bölüm kaydı yok. Aşağıdan bir sure seçin.",
+  "@noPassages": {
+    "placeholders": {
+      "reader": {
+        "type": "String"
+      }
+    }
+  },
+  "surahs": "Tüm Kur'an, seçilen sureden",
+  "chooseAyah": "{surah}: hangi ayetten başlasın?",
+  "@chooseAyah": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "readers": "Okuyan",
+  "voices": "Sesler",
+  "voicesHelp": "İndirilen sesler internetsiz çalar. İndirilmeyenler internetten çalar.",
+  "webNoDownloads": "Tarayıcı sesleri internetten çalar; indirme uygulamadadır.",
+  "download": "İndir",
+  "stop": "Durdur",
+  "delete": "Sil",
+  "deleteConfirm": "{reader} ses dosyaları bu cihazdan silinsin mi?",
+  "@deleteConfirm": {
+    "placeholders": {
+      "reader": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Vazgeç",
+  "onDevice": "{total} dosyadan {count} tanesi bu cihazda · {size}",
+  "@onDevice": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloading": "İndiriliyor… {total} dosyadan {count} · {size}",
+  "@downloading": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadSize": "Toplam yaklaşık {size}",
+  "@downloadSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadFailed": "İndirme durdu: {reason}",
+  "@downloadFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "megabytes": "{value} MB",
+  "@megabytes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gigabytes": "{value} GB",
+  "@gigabytes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settings": "Ayarlar",
+  "language": "Dil",
+  "langTurkish": "Türkçe",
+  "langEnglish": "English",
+  "checkUpdate": "Güncellemeyi denetle",
+  "checking": "Denetleniyor…",
+  "updateNone": "En yeni sürüm yüklü.",
+  "updateInstalling": "{version} sürümü yükleniyor…",
+  "@updateInstalling": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updatePermission": "Android ayarlarında Quran için \"Bilinmeyen uygulamaları yükle\" iznini verin, sonra tekrar deneyin.",
+  "updateBlocked": "Bu cihaz uygulama güncellemesine izin vermiyor.",
+  "updateError": "Güncelleme denetlenemedi ({reason}).",
+  "@updateError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "version": "Sürüm {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "credits": "Metin: quran.com (Osmanlı hattı). Türkçe meal: Diyanet İşleri, Kur'an Yolu. İngilizce: Saheeh International. Yazı tipi: Amiri Quran (SIL OFL).",
+  "noticeLoading": "Okuma yükleniyor…",
+  "noticeNoSound": "Ses yok: internete bağlanın ya da sesleri indirin.",
+  "noticeTap": "Sesi başlatmak için ▶ düğmesine dokunun.",
+  "noticeStandIn": "Bu bölümü {reader} okuyor.",
+  "@noticeStandIn": {
+    "placeholders": {
+      "reader": {
+        "type": "String"
+      }
+    }
+  },
+  "idle": "Okumayı başlatmak için ▶ düğmesine basın.",
+  "noText": "Kur'an metni yüklenemedi.",
+  "play": "Oynat",
+  "pause": "Duraklat",
+  "previousAyah": "Önceki ayet",
+  "nextAyah": "Sonraki ayet",
+  "restart": "Bölümün başından",
+  "volume": "Ses düzeyi",
+  "speed": "Okuma hızı",
+  "speedNormal": "1×",
+  "speedFast": "1,5×",
+  "failureNetwork": "internet bağlantısı yok ya da sunucu yanıt vermedi",
+  "failureStorage": "cihaz belleği kullanılamadı",
+  "failureUpdateNotConfigured": "bu sürümde güncelleme ayarlı değil",
+  "failureUnexpected": "beklenmeyen bir hata",
+  "speedHalf": "0,5×",
+  "speedSlow": "0,75×",
+  "speedTwice": "2×",
+  "speedBrisk": "1,25×",
+  "listening": "Dinleme",
+  "repeat": "Tekrar",
+  "repeatOff": "Tekrar yok",
+  "repeatOffHint": "Okuma sonunda durur.",
+  "repeatAyah": "Bu ayet",
+  "repeatAyahHint": "Her ayet seçilen sayı kadar okunur, sonra sonrakine geçilir.",
+  "repeatRange": "Ayet aralığı",
+  "repeatRangeHint": "Seçilen ayetler baştan tekrar okunur.",
+  "repeatAll": "Tamamı",
+  "repeatAllHint": "Seçilen bölüm ya da sure bitince baştan başlar.",
+  "repeatTimes": "Kaç kez",
+  "repeatEndless": "Sürekli",
+  "repeatTimesValue": "{count} kez",
+  "@repeatTimesValue": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatGap": "Tekrar öncesi sessizlik",
+  "repeatGapNone": "Yok",
+  "repeatGapValue": "{seconds} sn",
+  "@repeatGapValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatRangeValue": "{from}–{to}. ayetler",
+  "@repeatRangeValue": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatRangeIdle": "Aralık seçmek için önce okumayı başlatın.",
+  "look": "Görünüm",
+  "colorsTheme": "Renk teması",
+  "colorsNavyGold": "Lacivert ve altın",
+  "colorsEmerald": "Zümrüt",
+  "colorsIznik": "İznik turkuazı",
+  "colorsSilver": "Gümüş",
+  "colorsRose": "Gül kurusu",
+  "colorsEarth": "Toprak",
+  "background": "Zemin",
+  "backgroundPlain": "Düz",
+  "backgroundSky": "Saate göre gökyüzü",
+  "backgroundNight": "Gece",
+  "backgroundDawn": "Şafak",
+  "backgroundDay": "Gündüz",
+  "backgroundDusk": "Akşam",
+  "textSize": "Yazı boyutu",
+  "arabicSize": "Arapça yazı boyutu",
+  "arabicSizeHint": "Yalnızca Arapçayı büyütür ya da küçültür; meal aynı kalır.",
+  "textSizeHint": "Arapça ve meal birlikte.",
+  "previewArabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+  "car": "Araç",
+  "autoStart": "Araç çalışınca aç",
+  "autoStartHint": "Araç ya da ekran açıldığında uygulama kendiliğinden açılır.",
+  "autoStartNotice": "Araç çalışınca Kur'an-ı Kerim'i açar",
+  "autoStartNeedsPermission": "Android'in uygulamayı kendiliğinden açabilmesi için \"Diğer uygulamaların üzerinde göster\" iznini açın.",
+  "autoStartAllow": "İzin ver",
+  "preview": "Önizleme",
+  "previewMeal": "Rahmân ve Rahîm olan Allah'ın adıyla",
+  "textSizeValue": "%{percent}",
+  "@textSizeValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "showMeal": "Meali göster",
+  "showMealHint": "Ayetin altında meali gösterir.",
+  "followWords": "Kelime takibi",
+  "followWordsHint": "Okunan kelimeyi vurgular.",
+  "rangeStartEarlier": "Başlangıç: önceki ayet",
+  "rangeStartLater": "Başlangıç: sonraki ayet",
+  "rangeEndEarlier": "Bitiş: önceki ayet",
+  "rangeEndLater": "Bitiş: sonraki ayet",
+  "close": "Kapat"
+}

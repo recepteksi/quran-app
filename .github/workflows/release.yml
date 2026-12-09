@@ -1,0 +1,276 @@
+name: Release
+
+# A push to main (the owner merging dev into main) is a release:
+#   1. the CI gate (ci.yml),
+#   2. the next version tag from the conventional commits since the last tag,
+#   3. Google Play (AAB to the PLAY_TRACK track, default internal),
+#   4. App Store Connect (iOS and macOS builds, ready for TestFlight / review),
+#   5. a GitHub release with the notes from distribution/whatsnew.
+# Each store job runs only when the owner has switched it on (repository variables
+# PLAY_CI_ENABLED / APPLE_CI_ENABLED = 1) and added its secrets (docs/RELEASE.md).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A release run is never cancelled half way (a store upload in flight).
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # the version tag and the GitHub release
+
+env:
+  FLUTTER_VERSION: '3.50.0'
+  # Store build numbers only rise; 1.2.0 (10) was built by hand, so CI starts above it.
+  BUILD_OFFSET: '10'
+
+jobs:
+  gate:
+    uses: ./.github/workflows/ci.yml
+
+  version:
+    name: Version tag
+    needs: gate
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.v.outputs.name }}
+      number: ${{ steps.v.outputs.number }}
+      tag: ${{ steps.v.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Next version
+        id: v
+        run: |
+          set -euo pipefail
+          number=$((GITHUB_RUN_NUMBER + BUILD_OFFSET))
+          existing="$(git tag --points-at HEAD --list 'v*' | head -n1 || true)"
+          if [ -n "$existing" ]; then
+            name="${existing#v}"
+          else
+            last="$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)"
+            if [ -z "$last" ]; then
+              # First release from CI: the version in pubspec.yaml.
+              name="$(sed -n 's/^version: \([0-9.]*\).*/\1/p' pubspec.yaml)"
+            else
+              IFS='.' read -r major minor patch <<<"${last#v}"
+              log="$(git log "$last"..HEAD --format='%s%n%b')"
+              if grep -qE '^[a-z]+(\([^)]*\))?!:|BREAKING CHANGE' <<<"$log"; then
+                major=$((major + 1)); minor=0; patch=0
+              elif grep -qE '^feat(\([^)]*\))?:' <<<"$log"; then
+                minor=$((minor + 1)); patch=0
+              else
+                patch=$((patch + 1))
+              fi
+              name="$major.$minor.$patch"
+            fi
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git tag -a "v$name" -m "v$name ($number)"
+            git push origin "v$name"
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "tag=v$name" >> "$GITHUB_OUTPUT"
+          echo "### Release $name ($number)" >> "$GITHUB_STEP_SUMMARY"
+
+  android:
+    name: Google Play (AAB)
+    needs: version
+    if: vars.PLAY_CI_ENABLED == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    env:
+      BUILD_NAME: ${{ needs.version.outputs.name }}
+      BUILD_NUMBER: ${{ needs.version.outputs.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          ref: ${{ needs.version.outputs.tag }}
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/quran_kit
+          path: quran_kit
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Restore the upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::ANDROID_KEYSTORE_BASE64 is empty"; exit 1; }
+          printf '%s' "$KEYSTORE_BASE64" | tr -d ' \t\r\n' | base64 -d > android/upload.jks
+          keytool -list -keystore android/upload.jks -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" >/dev/null \
+            || { echo "::error::keystore, store password or alias is wrong"; exit 1; }
+          printf 'storeFile=upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
+
+      - name: Version shown in the settings
+        run: sed -i "s/^const String appVersion = .*/const String appVersion = '$BUILD_NAME';/" lib/core/constants/app_version.dart
+
+      # Same build as tool/build_play.sh: no Drive update link, no install-packages
+      # permissions (-Pplay), obfuscated with the Dart symbols kept.
+      - name: Build the app bundle
+        run: |
+          flutter pub get
+          flutter build appbundle --release --android-project-arg=play=true \
+            --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER" \
+            --obfuscate --split-debug-info=build/symbols
+
+      - name: The bundle is signed with the upload key
+        env:
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          aab=build/app/outputs/bundle/release/app-release.aab
+          got=$(keytool -printcert -jarfile "$aab" | awk -F'SHA256: ' '/SHA256:/{print $2; exit}')
+          want=$(keytool -list -v -keystore android/upload.jks -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" \
+            | awk -F'SHA256: ' '/SHA256:/{print $2; exit}')
+          [ -n "$got" ] && [ "$got" = "$want" ] || { echo "::error::bundle not signed with the upload key"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ needs.version.outputs.name }}-${{ needs.version.outputs.number }}
+          path: |
+            app/build/app/outputs/bundle/release/app-release.aab
+            app/build/symbols
+          retention-days: 90
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.recep.quran_app
+          releaseFiles: app/build/app/outputs/bundle/release/app-release.aab
+          track: ${{ vars.PLAY_TRACK || 'internal' }}
+          status: completed
+          whatsNewDirectory: app/distribution/whatsnew
+
+      - name: Remove the signing files
+        if: always()
+        run: rm -f android/upload.jks android/key.properties
+
+  apple:
+    name: App Store (${{ matrix.platform }})
+    needs: version
+    if: vars.APPLE_CI_ENABLED == '1'
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, macos]
+    defaults:
+      run:
+        working-directory: app
+    env:
+      BUILD_NAME: ${{ needs.version.outputs.name }}
+      BUILD_NUMBER: ${{ needs.version.outputs.number }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          ref: ${{ needs.version.outputs.tag }}
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/quran_kit
+          path: quran_kit
+
+      # App Store Connect takes only builds from a release (not beta) Xcode.
+      - name: Newest stable Xcode
+        run: |
+          app="$(ls -d /Applications/Xcode_*.app | grep -iv beta | sort -V | tail -n1)"
+          sudo xcode-select -s "$app/Contents/Developer"
+          xcodebuild -version | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # Signing through the App Store Connect API key (automatic, cloud-managed
+      # certificates): no certificate or profile to keep in secrets.
+      - name: App Store Connect key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          [ -n "$ASC_KEY_P8" ] && [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER_ID" ] || { echo "::error::App Store Connect key secrets missing"; exit 1; }
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+
+      - name: Version shown in the settings
+        run: sed -i '' "s/^const String appVersion = .*/const String appVersion = '$BUILD_NAME';/" lib/core/constants/app_version.dart
+
+      - name: Archive and upload
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          flutter pub get
+          flutter build "$PLATFORM" --release --config-only \
+            --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER" \
+            --obfuscate --split-debug-info=build/symbols
+          (cd "$PLATFORM" && pod install)
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8"
+                -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          archive="$RUNNER_TEMP/Runner-$PLATFORM.xcarchive"
+          xcodebuild -workspace "$PLATFORM/Runner.xcworkspace" -scheme Runner -configuration Release \
+            -archivePath "$archive" archive "${auth[@]}" | tail -n 30
+          xcodebuild -exportArchive -archivePath "$archive" \
+            -exportOptionsPlist "$PLATFORM/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export-$PLATFORM" \
+            "${auth[@]}" | tail -n 30
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.platform }}-symbols-${{ needs.version.outputs.name }}-${{ needs.version.outputs.number }}
+          path: app/build/symbols
+          retention-days: 90
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+
+  github-release:
+    name: GitHub release
+    needs: [version, android, apple]
+    # Also when a store job is switched off (skipped), never when one failed.
+    if: always() && needs.version.result == 'success' && !contains(needs.*.result, 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.version.outputs.tag }}
+      - name: Release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+          NUMBER: ${{ needs.version.outputs.number }}
+        run: |
+          {
+            echo "## English"; cat distribution/whatsnew/whatsnew-en-US; echo
+            echo "## Türkçe"; cat distribution/whatsnew/whatsnew-tr-TR; echo
+            echo; echo "Build $NUMBER."
+          } > notes.md
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes-file notes.md
