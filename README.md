@@ -33,7 +33,7 @@ web, and laid out first for a **car's head unit** (1024x600), then phones, table
 ```bash
 # The shared package sits beside the app:
 #   GitHub/quran-app   (this repo)
-#   GitHub/quran_kit   (Quran text, reader widget, player)
+#   GitHub/quran_sync   (Quran text, reader widget, player)
 flutter pub get
 flutter run                                   # any connected device, or -d chrome / macos
 ```

@@ -44,7 +44,7 @@ a phone switching channels must uninstall first.
   run number + 10), Google Play, App Store Connect (iOS + macOS), a GitHub release.
   Release notes: `distribution/whatsnew/whatsnew-tr-TR` and `whatsnew-en-US` (at most 500
   characters each); update them in the release pull request.
-- CI checks out `<owner>/quran_kit` beside the app (the pubspec path `../quran_kit`), so that
+- CI checks out `<owner>/quran-sync` (folder `quran_sync`) beside the app (the pubspec path `../quran_sync`), so that
   repository must exist and be public (or the package comes from pub.dev).
 
 ### One-time setup (owner, in GitHub → Settings)

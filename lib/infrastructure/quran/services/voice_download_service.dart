@@ -9,7 +9,7 @@ import 'package:quran_app/domain/quran/interfaces/voice_downloads_interface.dart
 import 'package:quran_app/domain/quran/read_models/voice_state_read_model.dart';
 import 'package:quran_app/domain/quran/rules/quran_rules.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// Downloads readers' files to the device and deletes them.
 ///

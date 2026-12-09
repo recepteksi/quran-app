@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 import '../../../helpers/test_app.dart';
 

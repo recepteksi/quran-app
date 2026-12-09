@@ -1,5 +1,5 @@
 import 'package:quran_app/domain/quran/interfaces/voice_downloads_interface.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// The app's reading: the text, the readers, the player, the voices, and
 /// what is chosen (kept in the settings). [available] is false when the

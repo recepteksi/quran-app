@@ -13,8 +13,8 @@ dependencies:
     sdk: flutter
   intl: any
   # The Quran text, meal, player and reader widget, shared with Prayer Times TV.
-  quran_kit:
-    path: ../quran_kit
+  quran_sync:
+    path: ../quran_sync
   shared_preferences: ^2.5.3
   path_provider: ^2.1.5
   web: ^1.1.2

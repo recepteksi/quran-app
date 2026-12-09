@@ -18,7 +18,7 @@ import 'package:quran_app/presentation/base/ui/values/l10n/speed_copy.dart';
 import 'package:quran_app/presentation/base/ui/widgets/buttons/app_icon_button.dart';
 import 'package:quran_app/presentation/base/ui/widgets/text/app_text.dart';
 import 'package:quran_app/presentation/base/ui/widgets/tiles/app_choice_tile.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// Speed and the repeater, in one sheet. The repeater loops nothing, this
 /// ayah (N times each, then the next: for memorising), a range of the

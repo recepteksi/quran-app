@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/domain/settings/read_models/app_settings_read_model.dart';
 import 'package:quran_app/presentation/base/ui/values/app_palette.dart';
 import 'package:quran_app/presentation/base/ui/values/app_sizes.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// The look: dark, calm, one accent, flat (no shadows), in the colour theme
 /// `AppPalette.apply` set. [reader] passes the same colours and the user's
-/// reading choices (text sizes, meal, word highlight) to quran_kit's reader.
+/// reading choices (text sizes, meal, word highlight) to quran_sync's reader.
 abstract final class AppTheme {
   static QuranReaderStyle reader(AppSettingsReadModel s) => QuranReaderStyle(
     text: AppPalette.ink,

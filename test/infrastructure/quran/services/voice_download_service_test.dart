@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_app/core/constants/failure_message_key.dart';
 import 'package:quran_app/infrastructure/quran/services/voice_download_service.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 import '../../../domain/quran/rules/quran_rules_test.dart' show clip;
 import '../../../helpers/fakes.dart';

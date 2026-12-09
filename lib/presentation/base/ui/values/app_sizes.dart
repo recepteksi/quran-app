@@ -43,5 +43,5 @@ abstract final class AppSizes {
   static const double previewArabic = 28;
   static const double arabicLineHeight = 1.75;
   static const String arabicFont = 'AmiriQuran';
-  static const String arabicFontPackage = 'quran_kit';
+  static const String arabicFontPackage = 'quran_sync';
 }

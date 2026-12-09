@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
 import 'package:quran_app/presentation/quran_app.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 import '../../../../helpers/fakes.dart';
 import '../../../../helpers/screens.dart';

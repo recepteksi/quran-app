@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
 import 'package:quran_app/domain/quran/enums/reading_control_enum.dart';
 import 'package:quran_app/domain/quran/interfaces/quran_session_interface.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// Applies a [ReadingControlEnum]. Play with nothing loaded starts the
 /// chosen reading; play while a browser holds the sound back starts it.

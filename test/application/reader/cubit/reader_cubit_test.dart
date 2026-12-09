@@ -6,7 +6,7 @@ import 'package:quran_app/domain/quran/enums/reading_speed_enum.dart';
 import 'package:quran_app/domain/quran/enums/repeat_mode_enum.dart';
 import 'package:quran_app/domain/settings/enums/app_language_enum.dart';
 import 'package:quran_app/domain/update/enums/update_result_enum.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 import '../../../helpers/fakes.dart';
 import '../../../helpers/test_app.dart';

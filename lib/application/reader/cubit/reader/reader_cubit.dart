@@ -37,7 +37,7 @@ import 'package:quran_app/domain/settings/enums/reader_colors_enum.dart';
 import 'package:quran_app/domain/settings/read_models/app_settings_read_model.dart';
 import 'package:quran_app/domain/update/enums/update_result_enum.dart';
 import 'package:quran_app/domain/update/read_models/update_check_read_model.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 part 'reader_state.dart';
 
