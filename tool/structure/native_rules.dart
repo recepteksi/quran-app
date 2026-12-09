@@ -2,13 +2,14 @@ import 'dart:io';
 
 /// The native wiring a build cannot lose: the signing key, shared with Prayer
 /// Times TV (updates install only over the same key), and the permission the
-/// self-update needs.
+/// self-update needs. The key files exist only on the owner's Mac: CI (`CI` set) signs
+/// from secrets and checks the signature itself (.github/workflows/release.yml).
 List<String> nativeRules() => <String>[
   for (final String path in <String>[
     '../prayer-times-tv/android/prayer-times-release.jks',
     '../prayer-times-tv/android/key.properties',
   ])
-    if (!File(path).existsSync())
+    if (Platform.environment['CI'] == null && !File(path).existsSync())
       '$path  missing — updates only install over the same key',
   ..._manifest(),
 ];
