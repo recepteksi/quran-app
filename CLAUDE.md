@@ -19,7 +19,8 @@ owner); shared package: `../quran_sync`.
   and App Store Connect. CI (`ci.yml`): analyze, structure, project map, tests.
 - Next to publish (owner does the uploads): the package `quran_sync` (renamed from
   `quran_kit` 2026-12-09; GitHub repo `recepteksi/quran-sync`, later pub.dev; roadmap
-  `../quran_sync/doc/ROADMAP.md`), then `prayer-times-tv`.
+  `../quran_sync/doc/ROADMAP.md`); `prayer-times-tv` goes to GitHub repo
+  `recepteksi/prayer-times-app` (prepared 2026-12-10).
 - Reciters: Turkish readers first; never rip recordings from other apps or YouTube.
 - **Charity app, open source**: free, no ads, no money earned; the code will be public on
   GitHub for everyone to use (push only when the owner says, following `github-safety`). Owner's decision (2026-12-09): collect every
