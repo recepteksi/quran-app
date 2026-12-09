@@ -16,8 +16,9 @@ web, and laid out first for a **car's head unit** (1024x600), then phones, table
 
 ## Features
 - **Readers**: Tayyar Altıkulaç (default) and İsmail Biçer, each with all 114 surahs and
-  word-by-word timings; then 12 readers from quran.com (Alafasy, Husary, Minshawi, Sudais
-  and others), online only, also with word timings. More are being added (`docs/HISTORY.md`).
+  word-by-word timings; Fatih Collak, Bunyamin Topcuoglu and Abdulkadir Sehitoglu; Alafasy,
+  Husary and Minshawi (all downloadable); then 9 readers from quran.com (Sudais, Shuraym,
+  Abdul Basit and others), online only, also with word timings. More are being added (`docs/HISTORY.md`).
 - **What to read**: a passage, a juz, or the whole Quran from any surah and ayah; the place
   reached is kept across restarts.
 - **Search**: finds ayahs by their words, in the Arabic (without vowel marks) or the meal.

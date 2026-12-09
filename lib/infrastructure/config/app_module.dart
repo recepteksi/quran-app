@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:quran_app/core/base/base_guard.dart';
 import 'package:quran_app/domain/device/interfaces/device_interface.dart';
 import 'package:quran_app/domain/quran/interfaces/quran_session_interface.dart';
+import 'package:quran_app/domain/quran/rules/quran_rules.dart';
 import 'package:quran_app/domain/settings/interfaces/settings_repository_interface.dart';
 import 'package:quran_app/infrastructure/config/app_storage.dart';
 import 'package:quran_app/infrastructure/platform/platform_voice_files.dart';
@@ -42,7 +43,7 @@ abstract class AppModule with BaseGuard {
     (await guardOr(
       () => AudioCatalog.load(QuranSessionService.audioDir),
       AudioCatalog.empty,
-    )).withReciters(QuranCom.reciters()),
+    )).withReciters(QuranCom.reciters(except: QuranRules.ownCopies)),
     storage.voices,
     () async => kIsWeb || await device.isOnline(),
     divisions: await guardOr<QuranDivisions?>(QuranDivisions.load, null),
