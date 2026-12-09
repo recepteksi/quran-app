@@ -1,11 +1,16 @@
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:quran_app/application/device/use_cases/open_auto_start_permission_use_case.dart';
 import 'package:quran_app/application/device/use_cases/read_auto_start_use_case.dart';
 import 'package:quran_app/application/device/use_cases/set_auto_start_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/choose_passage_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/choose_reciter_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/choose_translation_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/choose_whole_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/control_reading_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/list_translations_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/manage_voice_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/search_quran_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/set_repeat_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/set_speed_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/set_volume_use_case.dart';
@@ -57,6 +62,8 @@ class TestApp {
       files,
       () async => true,
       player: player,
+      divisions: await QuranDivisions.load(),
+      translations: QuranTranslations(client: translationsClient()),
     );
     return TestApp._(
       settings,
@@ -93,5 +100,25 @@ class TestApp {
     ReadAutoStartUseCase(autoStart),
     SetAutoStartUseCase(autoStart),
     OpenAutoStartPermissionUseCase(autoStart),
+    SearchQuranUseCase(session),
+    ListTranslationsUseCase(session),
+    ChooseTranslationUseCase(session, settings),
   );
 }
+
+/// quran.com as the tests see it: two translations in the list; anything
+/// else is a 404 (the reader keeps the bundled meal).
+http.Client translationsClient() => MockClient((http.Request r) async {
+  final String path = r.url.path;
+  if (path.endsWith('/resources/translations')) {
+    return http.Response(
+      '{"translations":[{"id":52,"name":"Elmalılı Hamdi Yazır","author_name":"Elmalılı Hamdi Yazır","language_name":"turkish"},'
+      '{"id":131,"name":"Dr. Mustafa Khattab, The Clear Quran","author_name":"Dr. Mustafa Khattab","language_name":"english"}]}',
+      200,
+      headers: <String, String>{
+        'content-type': 'application/json; charset=utf-8',
+      },
+    );
+  }
+  return http.Response('', 404);
+});

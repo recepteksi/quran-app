@@ -404,4 +404,30 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get close => 'Kapat';
+
+  @override
+  String get searchHint => 'Arapça ya da meal içinde ara';
+
+  @override
+  String get noResults => 'Bulunamadı';
+
+  @override
+  String get juzs => 'Cüzler';
+
+  @override
+  String juzLabel(int n) {
+    return '$n. Cüz';
+  }
+
+  @override
+  String get translation => 'Meal';
+
+  @override
+  String get builtInMeal => 'Diyanet İşleri (uygulamayla gelen)';
+
+  @override
+  String get translationsOffline => 'Diğer mealler için internet gerekli.';
+
+  @override
+  String get clearSearch => 'Temizle';
 }

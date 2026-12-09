@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
+import 'package:quran_app/core/constants/value_constants.dart';
 import 'package:quran_app/domain/quran/read_models/reader_option_read_model.dart';
 import 'package:quran_app/presentation/base/ui/values/app_palette.dart';
 import 'package:quran_app/presentation/base/ui/values/app_spacing.dart';
@@ -9,7 +10,8 @@ import 'package:quran_app/presentation/base/ui/widgets/scaffold/app_scaffold.dar
 import 'package:quran_app/presentation/base/ui/widgets/text/app_text.dart';
 import 'package:quran_app/presentation/reader/pages/voices/widgets/voice_card.dart';
 
-/// What downloading is for, then one card per reader (none on the web).
+/// What downloading is for, then one card per reader with files to download
+/// (none on the web; quran.com readers are online only).
 class VoicesBody extends StatelessWidget {
   const VoicesBody({required this.state, super.key});
 
@@ -30,7 +32,8 @@ class VoicesBody extends StatelessWidget {
           const SizedBox(height: AppSpacing.m),
           if (state.voicesSupported)
             for (final ReaderOptionReadModel r in state.readers)
-              VoiceCard(reader: r, busy: state.downloadingId != null),
+              if (r.voice.total > ValueConstants.zero)
+                VoiceCard(reader: r, busy: state.downloadingId != null),
         ],
       ),
     );

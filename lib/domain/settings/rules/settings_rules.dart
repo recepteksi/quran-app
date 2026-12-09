@@ -2,7 +2,8 @@ import 'package:quran_app/domain/settings/enums/reader_background_enum.dart';
 import 'package:quran_app/domain/settings/enums/sky_phase_enum.dart';
 
 /// The bounds of the saved choices. [wholeQuran] as the passage index means
-/// "the whole Quran, from the chosen surah".
+/// "the whole Quran, from the chosen surah". [bundledMeal] as the
+/// translation means the meal bundled with the app, not a quran.com one.
 ///
 /// [textScales] are the reader's text sizes (1 = fitted to the screen);
 /// [repeatTimes] the repeat counts offered ([endless] = until stopped);
@@ -12,6 +13,8 @@ import 'package:quran_app/domain/settings/enums/sky_phase_enum.dart';
 /// 17, dusk until 20.
 abstract final class SettingsRules {
   static const int wholeQuran = -1;
+
+  static const int bundledMeal = 0;
 
   static const int firstSurah = 1;
 

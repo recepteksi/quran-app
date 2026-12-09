@@ -182,4 +182,42 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.runAsync(cubit.close);
   });
+
+  // The meal: quran.com's list in a sheet (fetched once, here from the fake
+  // quran.com); the choice is saved with its name, the tile shows it.
+  testWidgets('settings: choose a translation', (WidgetTester tester) async {
+    tester.view
+      ..physicalSize = screens.values.first
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final TestApp app = (await tester.runAsync(
+      () => TestApp.open(saved: <String, Object>{'lang': 'tr'}),
+    ))!;
+    final ReaderCubit cubit = app.cubit();
+    await tester.runAsync(cubit.start);
+    await tester.runAsync(cubit.loadTranslations);
+    await tester.pumpWidget(
+      BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
+    );
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Meal'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Diyanet İşleri (uygulamayla gelen)'), findsOneWidget);
+    await tester.tap(find.text('Meal'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dr. Mustafa Khattab, The Clear Quran'), findsOneWidget);
+    await tester.tap(find.text('Elmalılı Hamdi Yazır'));
+    await tester.pumpAndSettle();
+    expect(app.settings.read().translation, 52);
+    expect(app.settings.read().translationName, 'Elmalılı Hamdi Yazır');
+    expect(find.text('Elmalılı Hamdi Yazır'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(cubit.close);
+  });
 }

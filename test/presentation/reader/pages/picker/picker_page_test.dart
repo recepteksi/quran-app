@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,7 +12,9 @@ import '../../../../helpers/test_app.dart';
 
 /// The picker page on the screens the app is made for: the car's head
 /// unit first (Size(1024, 600)), phones, a tablet and a desktop window. Any
-/// overflow fails the test. The list opens at the surah being read.
+/// overflow fails the test. The list opens at the surah being read. The
+/// search reads every surah, so it starts from an empty asset cache (an
+/// earlier test's fake clock may hold a load that never finishes).
 void main() {
   for (final MapEntry<String, Size> screen in screens.entries) {
     testWidgets('picker: ${screen.key}', (WidgetTester tester) async {
@@ -63,4 +66,57 @@ void main() {
       await tester.runAsync(cubit.close);
     });
   }
+
+  testWidgets('picker: search and juz on the car screen', (
+    WidgetTester tester,
+  ) async {
+    rootBundle.clear();
+    tester.view
+      ..physicalSize = screens.values.first
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final TestApp app = (await tester.runAsync(
+      () => TestApp.open(saved: <String, Object>{'lang': 'tr'}),
+    ))!;
+    final ReaderCubit cubit = app.cubit();
+    await tester.runAsync(cubit.start);
+    await tester.pumpWidget(
+      BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
+    );
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.menu_book_outlined));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('30. Cüz'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('30. Cüz'));
+    await tester.pumpAndSettle();
+    expect(app.player.queue[app.player.first], const AyahRange(78, 1, 40));
+
+    await tester.tap(find.byIcon(Icons.menu_book_outlined));
+    await tester.pumpAndSettle();
+    const String query = "Allah'tır, tektir";
+    await tester.scrollUntilVisible(
+      find.byType(TextField),
+      -300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.runAsync(() => cubit.search(query));
+    await tester.enterText(find.byType(TextField), query);
+    await tester.runAsync(() => cubit.search(query));
+    await tester.pump();
+    expect(find.text('İhlâs 1'), findsOneWidget);
+    await tester.tap(find.text('İhlâs 1'));
+    await tester.pumpAndSettle();
+    expect(app.player.queue[app.player.first], const AyahRange(112, 1, 4));
+
+    await tester.tap(find.byIcon(Icons.menu_book_outlined));
+    await tester.pumpAndSettle();
+    expect((cubit.state as ReaderReadyState).searchQuery, isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(cubit.close);
+  });
 }

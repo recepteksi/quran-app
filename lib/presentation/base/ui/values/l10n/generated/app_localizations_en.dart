@@ -407,4 +407,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get searchHint => 'Search the Arabic or the translation';
+
+  @override
+  String get noResults => 'Nothing found';
+
+  @override
+  String get juzs => 'Juz';
+
+  @override
+  String juzLabel(int n) {
+    return 'Juz $n';
+  }
+
+  @override
+  String get translation => 'Translation';
+
+  @override
+  String get builtInMeal => 'Saheeh International (built in)';
+
+  @override
+  String get translationsOffline => 'Other translations need the internet.';
+
+  @override
+  String get clearSearch => 'Clear';
 }

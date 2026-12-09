@@ -9,9 +9,12 @@ import 'package:quran_app/application/device/use_cases/read_auto_start_use_case.
 import 'package:quran_app/application/device/use_cases/set_auto_start_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/choose_passage_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/choose_reciter_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/choose_translation_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/choose_whole_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/control_reading_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/list_translations_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/manage_voice_use_case.dart';
+import 'package:quran_app/application/quran/use_cases/search_quran_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/set_repeat_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/set_speed_use_case.dart';
 import 'package:quran_app/application/quran/use_cases/set_volume_use_case.dart';
@@ -31,6 +34,8 @@ import 'package:quran_app/domain/quran/enums/repeat_mode_enum.dart';
 import 'package:quran_app/domain/quran/enums/voice_action_enum.dart';
 import 'package:quran_app/domain/quran/interfaces/quran_session_interface.dart';
 import 'package:quran_app/domain/quran/read_models/reader_option_read_model.dart';
+import 'package:quran_app/domain/quran/read_models/search_result_read_model.dart';
+import 'package:quran_app/domain/quran/read_models/translation_option_read_model.dart';
 import 'package:quran_app/domain/settings/enums/app_language_enum.dart';
 import 'package:quran_app/domain/settings/enums/reader_background_enum.dart';
 import 'package:quran_app/domain/settings/enums/reader_colors_enum.dart';
@@ -51,7 +56,10 @@ part 'reader_state.dart';
 /// open-by-itself choice (Android); [refreshAutoStart] reads that again when
 /// the user comes back from Android's permission page.
 /// [setSpeed], [setRepeat] and [setLook] keep the listening and look
-/// choices; the state carries them all in `settings`.
+/// choices; the state carries them all in `settings`. [search] finds ayahs
+/// (a newer query wins over a slower older one); [loadTranslations] fetches
+/// quran.com's list once, [chooseTranslation] shows one in place of the
+/// bundled meal.
 @injectable
 class ReaderCubit extends Cubit<ReaderState> {
   ReaderCubit(
@@ -72,6 +80,9 @@ class ReaderCubit extends Cubit<ReaderState> {
     this._readAutoStart,
     this._setAutoStart,
     this._openAutoStartPermission,
+    this._searchQuran,
+    this._listTranslations,
+    this._chooseTranslation,
   ) : super(ReaderUnavailableState(language: _readSettings().language));
 
   static const Duration _idle = Duration(seconds: 1);
@@ -93,6 +104,9 @@ class ReaderCubit extends Cubit<ReaderState> {
   final ReadAutoStartUseCase _readAutoStart;
   final SetAutoStartUseCase _setAutoStart;
   final OpenAutoStartPermissionUseCase _openAutoStartPermission;
+  final SearchQuranUseCase _searchQuran;
+  final ListTranslationsUseCase _listTranslations;
+  final ChooseTranslationUseCase _chooseTranslation;
 
   Timer? _timer;
   StreamSubscription<void>? _voices;
@@ -101,6 +115,12 @@ class ReaderCubit extends Cubit<ReaderState> {
   bool _checking = false;
   UpdateCheckReadModel? _update;
   AutoStartReadModel _autoStart = AutoStartReadModel.off;
+  String _query = CharConstants.empty;
+  bool _searching = false;
+  List<SearchResultReadModel> _results = const <SearchResultReadModel>[];
+  List<TranslationOptionReadModel> _translations =
+      const <TranslationOptionReadModel>[];
+  bool _loadingTranslations = false;
 
   Future<void> start() async {
     if (!_quran.available) {
@@ -206,6 +226,31 @@ class ReaderCubit extends Cubit<ReaderState> {
     _refresh();
   }
 
+  Future<void> search(String query) async {
+    _query = query;
+    _searching = true;
+    _refresh();
+    final List<SearchResultReadModel> found = await _searchQuran(query);
+    if (query != _query) return;
+    _results = found;
+    _searching = false;
+    _refresh();
+  }
+
+  Future<void> loadTranslations() async {
+    if (_loadingTranslations || _translations.isNotEmpty) return;
+    _loadingTranslations = true;
+    _refresh();
+    _translations = await _listTranslations();
+    _loadingTranslations = false;
+    _refresh();
+  }
+
+  Future<void> chooseTranslation(int id, {required String name}) async {
+    await _chooseTranslation(id, name: name);
+    _refresh();
+  }
+
   Future<void> checkUpdate() => _check(force: true);
 
   Future<void> refreshAutoStart() async {
@@ -295,6 +340,15 @@ class ReaderCubit extends Cubit<ReaderState> {
         autoStartSupported: _readAutoStart.supported,
         autoStart: _autoStart,
         update: _update,
+        juzStarts: <AyahRef>[
+          for (int j = ValueConstants.one; j <= _quran.juzCount; j++)
+            _quran.juzStart(j),
+        ],
+        searchQuery: _query,
+        searching: _searching,
+        results: _results,
+        translations: _translations,
+        loadingTranslations: _loadingTranslations,
         revision: _revision,
       ),
     );

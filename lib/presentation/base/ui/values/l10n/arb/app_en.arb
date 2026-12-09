@@ -115,5 +115,13 @@
   "rangeStartLater": "Start: next ayah",
   "rangeEndEarlier": "End: previous ayah",
   "rangeEndLater": "End: next ayah",
-  "close": "Close"
+  "close": "Close",
+  "searchHint": "Search the Arabic or the translation",
+  "noResults": "Nothing found",
+  "juzs": "Juz",
+  "juzLabel": "Juz {n}",
+  "translation": "Translation",
+  "builtInMeal": "Saheeh International (built in)",
+  "translationsOffline": "Other translations need the internet.",
+  "clearSearch": "Clear"
 }

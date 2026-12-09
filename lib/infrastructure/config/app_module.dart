@@ -39,11 +39,12 @@ abstract class AppModule with BaseGuard {
   ) async => QuranSessionService(
     settings,
     await guardOr<QuranText?>(QuranText.load, null),
-    await guardOr(
+    (await guardOr(
       () => AudioCatalog.load(QuranSessionService.audioDir),
       AudioCatalog.empty,
-    ),
+    )).withReciters(QuranCom.reciters()),
     storage.voices,
     () async => kIsWeb || await device.isOnline(),
+    divisions: await guardOr<QuranDivisions?>(QuranDivisions.load, null),
   );
 }
