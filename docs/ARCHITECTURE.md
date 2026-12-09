@@ -20,7 +20,7 @@ core  <-  domain  <-  application  <-  infrastructure
   `ReaderCubit`; DI
   (`di/injection.dart`, get_it + injectable) and the global error hooks.
 - **infrastructure/<feature>**: `SettingsRepository` (shared_preferences),
-  `QuranSessionService` (quran_kit wired to the settings and downloads),
+  `QuranSessionService` (quran_sync wired to the settings and downloads),
   `VoiceDownloadService`, `DeviceService`, `UpdateService` (Android channel);
   `platform/` holds the io / web bridges; `config/AppModule` opens what must exist before
   the app runs.
@@ -73,5 +73,5 @@ A `Failure` carries a message key; `failure_copy.dart` turns it into words at th
 ## Gate
 ```bash
 flutter analyze && dart run tool/check_structure.dart && dart run tool/generate_project_map.dart \
-  && flutter test && (cd ../quran_kit && flutter test)
+  && flutter test && (cd ../quran_sync && flutter test)
 ```

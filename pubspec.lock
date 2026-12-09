@@ -796,10 +796,10 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.7.0"
-  quran_kit:
+  quran_sync:
     dependency: "direct main"
     description:
-      path: "../quran_kit"
+      path: "../quran_sync"
       relative: true
     source: path
     version: "0.1.0"

@@ -9,9 +9,9 @@ import 'package:quran_app/domain/settings/rules/settings_rules.dart';
 import 'package:quran_app/infrastructure/platform/device_bridge.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
 import 'package:quran_app/infrastructure/quran/services/voice_download_service.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
-/// quran_kit wired for the app: the text, the readers ([audioDir]
+/// quran_sync wired for the app: the text, the readers ([audioDir]
 /// index.json), the player and the voice downloads; the choices live in the
 /// settings.
 ///

@@ -8,7 +8,7 @@ import 'package:quran_app/infrastructure/config/app_storage.dart';
 import 'package:quran_app/infrastructure/platform/platform_voice_files.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
 import 'package:quran_app/infrastructure/quran/services/quran_session_service.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Registrations that are values rather than classes, opened once before

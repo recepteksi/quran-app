@@ -1,5 +1,5 @@
 import 'package:quran_app/core/constants/char_constants.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// The Quran feature's numbers and its passage rules.
 ///

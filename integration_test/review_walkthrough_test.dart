@@ -6,7 +6,7 @@ import 'package:quran_app/application/di/injection.dart';
 import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
 import 'package:quran_app/presentation/base/ui/widgets/tiles/app_choice_tile.dart';
 import 'package:quran_app/presentation/quran_app.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// Not a test of behaviour: a paced walk through the app's typical flow, run
 /// while the screen is recorded for App Review (reply kept in ~/Desktop/AppStore-Quran/).
@@ -28,7 +28,7 @@ void main() {
 
   testWidgets('App Review walkthrough', (WidgetTester tester) async {
     // As lib/main.dart, without its error hooks: the test harness owns those.
-    initQuranKit();
+    initQuranSync();
     await configureDependencies();
     await tester.pumpWidget(
       BlocProvider<ReaderCubit>(

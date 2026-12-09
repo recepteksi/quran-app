@@ -9,7 +9,7 @@ import 'package:quran_app/domain/update/enums/update_result_enum.dart';
 import 'package:quran_app/domain/update/interfaces/update_service_interface.dart';
 import 'package:quran_app/domain/update/read_models/update_check_read_model.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 
 /// The readers this app ships (assets/quran_audio/index.json).
 AudioCatalog realCatalog() => AudioCatalog.parse(

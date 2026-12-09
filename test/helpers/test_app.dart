@@ -19,7 +19,7 @@ import 'package:quran_app/domain/update/interfaces/update_service_interface.dart
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
 import 'package:quran_app/infrastructure/quran/services/quran_session_service.dart';
 import 'package:quran_app/infrastructure/settings/repositories/settings_repository.dart';
-import 'package:quran_kit/quran_kit.dart';
+import 'package:quran_sync/quran_sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';

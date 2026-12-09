@@ -3,7 +3,7 @@
 ## 2026-12-08 — 1.0.0+1
 - New project: the TV app's Quran screen as its own app, for a car head unit (1024x600) first,
   then phones, tablets, desktops and the web. Name "Quran", id `com.recep.quran_app`.
-- `quran_kit` moved out of the TV project to `../quran_kit`, shared by both apps.
+- `quran_sync` moved out of the TV project to `../quran_sync`, shared by both apps.
 - Architecture as in the TV app (DDD / Clean layers, `check_structure`, Cubit, get_it /
   injectable, App* base widgets, ARB texts in Turkish and English).
 - Errors caught only in `BaseGuard` (core/base); global hooks for the rest.
@@ -31,7 +31,7 @@
   adaptive + themed, web, macOS, Play 512 px). Play bundle `Quran-1.0.0+3.aab`.
 
 ## 2026-12-08 — 1.0.0+4
-- Reading speed 1× / 1.5× (button right of "next ayah", kept in settings). `quran_kit`:
+- Reading speed 1× / 1.5× (button right of "next ayah", kept in settings). `quran_sync`:
   `QuranPlayer.setSpeed`; the highlight reads the audio's own position, so it stays on the
   word heard; `tick` waits and the text-only pace are scaled to the speed (tests in both).
 - Reader page also tested on a 360 px phone.
@@ -40,7 +40,7 @@
 - Listening sheet (the button right of "next ayah"; icon = repeat mode, badge = speed):
   speed 0.75× / 1× / 1.25× / 1.5×; repeater: none, this ayah (N times each, then the next —
   for memorising), a range of the surah or passage (slider + one-ayah steps), or all of it;
-  count (endless, 2–10) and a silence before each repeat (0–10 s). `quran_kit`:
+  count (endless, 2–10) and a silence before each repeat (0–10 s). `quran_sync`:
   `QuranPlayer.setRepeat` / `QuranRepeat`, loops on the ayah's exact end (audio and text-only).
 - Settings → appearance: Prayer Times TV's six colour themes, background (plain, sky of the
   hour, night, dawn, day, dusk — the TV sky and mosque), text size 80–150 %, meal on/off, word
@@ -94,7 +94,7 @@
 - App Review (Guideline 2.1) asked for a recording and app details: reply text and two
   walkthrough videos (iOS Simulator, macOS window) in `~/Desktop/AppStore-Quran/`, recorded by
   `integration_test/review_walkthrough_test.dart`.
-- Fixed (quran_kit): choosing a new reading while one played could freeze the reading (a tick
+- Fixed (quran_sync): choosing a new reading while one played could freeze the reading (a tick
   during the fetch read the new range against the old clip: RangeError). Regression test added.
 - Speed: 0.5× and 2× added; the speed button opens a list to choose from (was: tap to cycle).
 - Settings: "Arabic text size" (the Arabic alone, the meal keeps its size) beside "Text size",
