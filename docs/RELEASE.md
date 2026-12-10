@@ -41,7 +41,8 @@ a phone switching channels must uninstall first.
   project map current, tests. On every push to `dev` and every pull request. Never deploys.
 - `.github/workflows/release.yml`: on a push to `main` (the owner merging the release pull
   request): the gate, the next tag `v<x.y.z>` from the conventional commits (build number =
-  run number + 10), Google Play, App Store Connect (iOS + macOS), a GitHub release.
+  run number + 10), the Android AAB (Google Play) and APK (Drive, self-updating), App Store
+  Connect (iOS + macOS), a GitHub release with the APK and the AAB attached.
   Release notes: `distribution/whatsnew/whatsnew-tr-TR` and `whatsnew-en-US` (at most 500
   characters each); update them in the release pull request.
 - CI checks out `<owner>/quran-sync` (folder `quran_sync`) beside the app (the pubspec path `../quran_sync`), so that
@@ -55,7 +56,10 @@ Secrets and variables → Actions:
 
 | Name | Kind | What |
 |---|---|---|
-| `PLAY_CI_ENABLED` | variable | `1` turns the Play job on |
+| `PLAY_CI_ENABLED` | variable | `1` uploads the AAB to Google Play |
+| `DRIVE_CI_ENABLED` | variable | `1` overwrites `Quran.apk` + `quran-update.json` on Drive (phones update themselves) |
+| `DRIVE_APK_ID`, `DRIVE_JSON_ID` | variable | the two Drive file ids from `tool/drive_ids.env`; `DRIVE_JSON_ID` is also built into the APK as its update link |
+| `DRIVE_SA_JSON` | secret | the Drive service account key (`~/.config/prayer-times-tv/drive-sa.json`) |
 | `PLAY_TRACK` | variable | `internal` (default), `alpha` (closed), `production` |
 | `ANDROID_KEYSTORE_BASE64` | secret | `base64 -i prayer-times-release.jks` (the upload key) |
 | `ANDROID_STORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | secret | from the TV app's `key.properties` |
@@ -64,5 +68,6 @@ Secrets and variables → Actions:
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | secret | App Store Connect → Users and Access → Integrations: an API key with the Admin role (Admin lets Xcode sign in the cloud; no certificate in secrets) |
 
 The jobs stay off until the variable is `1`, so `main` can be pushed before the secrets exist.
+The APK and the AAB are built when Play or Drive is on, and attached to the GitHub release.
 After a release reaches the stores, submitting for review / promoting to production stays a
 manual step in Play Console and App Store Connect.
