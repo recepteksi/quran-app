@@ -4,12 +4,12 @@ name: Release
 #   1. the CI gate (ci.yml),
 #   2. the next version tag from the conventional commits since the last tag,
 #   3. Android: the AAB (Google Play, to the PLAY_TRACK track, default internal) and the APK
-#      (self-updating copy: overwrites Quran.apk + quran-update.json on Drive),
+#      (for the GitHub release; no Drive update link, the app is not published on Drive),
 #   4. App Store Connect (iOS and macOS builds, ready for TestFlight / review),
 #   5. a GitHub release with the notes from distribution/whatsnew, the APK and the AAB attached.
 # Each target runs only when the owner has switched it on (repository variables
-# PLAY_CI_ENABLED / DRIVE_CI_ENABLED / APPLE_CI_ENABLED = 1) and added its secrets
-# (docs/RELEASE.md). The Android files are built when Play or Drive is on.
+# PLAY_CI_ENABLED / APPLE_CI_ENABLED = 1) and added its secrets (docs/RELEASE.md).
+# The Android files are always built (they need the ANDROID_* signing secrets).
 
 on:
   push:
@@ -83,7 +83,6 @@ jobs:
   android:
     name: Android (AAB + APK)
     needs: version
-    if: vars.PLAY_CI_ENABLED == '1' || vars.DRIVE_CI_ENABLED == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -149,19 +148,11 @@ jobs:
             | awk -F'SHA256: ' '/SHA256:/{print $2; exit}')
           [ -n "$got" ] && [ "$got" = "$want" ] || { echo "::error::bundle not signed with the upload key"; exit 1; }
 
-      # Same build as tool/release.sh: the Drive update link built in, so the app updates itself.
-      - name: Build the APK (Drive, self-updating)
-        env:
-          JSON_ID: ${{ vars.DRIVE_JSON_ID }}
+      # The APK for the GitHub release: the same build as the bundle (Play manifest, no
+      # install-packages permission, no Drive update link), as an installable file.
+      - name: Build the APK
         run: |
-          set -euo pipefail
-          if [ -z "$JSON_ID" ]; then
-            echo "::warning::DRIVE_JSON_ID is not set: the APK has no update button"
-            url=''
-          else
-            url="https://drive.usercontent.google.com/download?id=$JSON_ID&export=download&confirm=t"
-          fi
-          flutter build apk --release --dart-define=UPDATE_URL="$url" \
+          flutter build apk --release --android-project-arg=play=true \
             --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER" \
             --obfuscate --split-debug-info=build/symbols-apk
 
@@ -191,21 +182,6 @@ jobs:
             app/build/symbols
             app/build/symbols-apk
           retention-days: 90
-
-      - name: Upload to Drive (self-updating copies)
-        if: vars.DRIVE_CI_ENABLED == '1'
-        env:
-          DRIVE_SA_JSON: ${{ secrets.DRIVE_SA_JSON }}
-          APK_ID: ${{ vars.DRIVE_APK_ID }}
-          JSON_ID: ${{ vars.DRIVE_JSON_ID }}
-        run: |
-          set -euo pipefail
-          [ -n "$DRIVE_SA_JSON" ] || { echo "::error::DRIVE_SA_JSON is empty"; exit 1; }
-          [ -n "$APK_ID" ] && [ -n "$JSON_ID" ] || { echo "::error::DRIVE_APK_ID / DRIVE_JSON_ID are not set"; exit 1; }
-          key="$RUNNER_TEMP/drive-sa.json"
-          printf '%s' "$DRIVE_SA_JSON" > "$key"; chmod 600 "$key"
-          DRIVE_SA_KEY="$key" tool/push_drive.sh "../out/Quran-$BUILD_NAME.apk"
-          rm -f "$key"
 
       - name: Upload to Google Play
         if: vars.PLAY_CI_ENABLED == '1'
