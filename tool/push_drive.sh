@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Overwrites the Quran APK and quran-update.json on the owner's Drive in place
 # (ids and links stay). The service account signs in with its JSON key
-# (DRIVE_SA_KEY, default ~/.config/prayer-times-tv/drive-sa.json; never commit or
+# (DRIVE_SA_KEY, default ~/.config/quran-app/drive-sa.json; never commit or
 # print it). File ids: APK_ID / JSON_ID from the environment (the release
 # workflow's variables) or tool/drive_ids.env on the Mac:
 #   APK_ID=…   JSON_ID=…
@@ -11,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ -z ${APK_ID:-} || -z ${JSON_ID:-} ]]; then source tool/drive_ids.env; fi
-SA_KEY=${DRIVE_SA_KEY:-$HOME/.config/prayer-times-tv/drive-sa.json}
+SA_KEY=${DRIVE_SA_KEY:-$HOME/.config/quran-app/drive-sa.json}
 
 b64url() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
 

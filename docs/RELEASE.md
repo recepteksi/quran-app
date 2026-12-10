@@ -24,7 +24,7 @@ names, check its SHA-256 and install it. The link is built in with
    (APK first, then the manifest, both overwritten in place; ids and links stay).
 3. Add a line to `docs/HISTORY.md`.
 
-The service account key is `~/.config/prayer-times-tv/drive-sa.json` (never commit or print).
+The service account key is `~/.config/quran-app/drive-sa.json` (the Quran app's own Drive account in Cloud project `quran-app-517312`; never commit or print). The App Store Connect key is `~/.config/quran-app/AuthKey_74U36NFBUK.p8`.
 On a 403 / 429 from Google: stop and tell the owner.
 
 ## Google Play (owner uploads by hand)
@@ -59,7 +59,7 @@ Secrets and variables → Actions:
 | `PLAY_CI_ENABLED` | variable | `1` uploads the AAB to Google Play |
 | `DRIVE_CI_ENABLED` | variable | `1` overwrites `Quran.apk` + `quran-update.json` on Drive (phones update themselves) |
 | `DRIVE_APK_ID`, `DRIVE_JSON_ID` | variable | the two Drive file ids from `tool/drive_ids.env`; `DRIVE_JSON_ID` is also built into the APK as its update link |
-| `DRIVE_SA_JSON` | secret | the Drive service account key (`~/.config/prayer-times-tv/drive-sa.json`) |
+| `DRIVE_SA_JSON` | secret | the Quran app's Drive service account key (`~/.config/quran-app/drive-sa.json`) |
 | `PLAY_TRACK` | variable | `internal` (default), `alpha` (closed), `production` |
 | `ANDROID_KEYSTORE_BASE64` | secret | `base64 -i prayer-times-release.jks` (the upload key) |
 | `ANDROID_STORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | secret | from the TV app's `key.properties` |
