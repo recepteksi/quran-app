@@ -66,7 +66,7 @@ Secrets and variables → Actions:
 | `PLAY_TRACK` | variable | `internal` (default), `alpha` (closed), `production` |
 | `ANDROID_KEYSTORE_BASE64` | secret | `base64 -i prayer-times-release.jks` (the upload key) |
 | `ANDROID_STORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | secret | from the TV app's `key.properties` |
-| `PLAY_SERVICE_ACCOUNT_JSON` | secret | Play Console → Users and permissions: a service account with "Release apps" |
+| `PLAY_SERVICE_ACCOUNT_JSON` | secret | The app's own service account `drive-publisher@quran-app-517312` (key `~/.config/quran-app/drive-sa.json`; Play Console access to the app; its Cloud project needs the Google Play Android Developer API on). Not the TV app's `play-publisher` |
 | `APPLE_CI_ENABLED` | variable | `1` turns the iOS and macOS jobs on |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | secret | App Store Connect → Users and Access → Integrations: an API key with the Admin role (Admin lets Xcode sign in the cloud; no certificate in secrets) |
 
