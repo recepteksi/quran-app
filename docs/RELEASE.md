@@ -44,7 +44,7 @@ a phone switching channels must uninstall first.
 
 ## GitHub Actions (CI and store releases)
 - `.github/workflows/ci.yml`: lint (`flutter analyze`), generated code current, structure rules,
-  project map current, tests. On every push to `dev` and every pull request. Never deploys.
+  project map current, tests. Once per pull request (not again after the merge). Never deploys.
 - `.github/workflows/release.yml`: on a push to `main` (the owner merging the release pull
   request): the gate, the next tag `v<x.y.z>` from the conventional commits (build number =
   run number + 10), the Android AAB (Google Play) and APK, App Store Connect (iOS + macOS),
