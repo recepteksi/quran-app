@@ -136,3 +136,11 @@
 - Readers: the code already lists the TV app's eight readers plus quran.com's; installed
   copies get them with the next release (1.2.0 on `main` predates them).
 - Gate green: 54 tests.
+
+## 2026-12-11 — quran_sync ready for pub.dev; CI once
+- quran_sync 0.3.0 bundles no translation (copyrighted): the Turkish and English meals moved
+  to the unpublished `quran_meals` package (`../quran_sync/meals`); the app loads them with
+  `QuranText.load(meals: quranMeals)`, so the offline meal is unchanged. Credits name the
+  Tanzil Project (its licence asks for the source and a link). The Windows and Linux audio
+  libraries are now listed in the app (quran_sync leaves them to apps).
+- CI runs once per pull request (no second run after the merge into `dev`).

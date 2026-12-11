@@ -40,7 +40,7 @@
   "updateBlocked": "This device does not allow app updates.",
   "updateError": "Could not check for an update ({reason}).",
   "version": "Version {version}",
-  "credits": "Text: quran.com (Uthmani). Turkish meal: Diyanet İşleri, Kur'an Yolu. English: Saheeh International. Font: Amiri Quran (SIL OFL).",
+  "credits": "Text: Tanzil Project (tanzil.net), Uthmani, via quran.com. Turkish meal: Diyanet İşleri, Kur'an Yolu. English: Saheeh International. Font: Amiri Quran (SIL OFL).",
   "noticeLoading": "Loading the recitation…",
   "noticeNoSound": "No sound: connect to the internet or download the voices.",
   "noticeTap": "Tap ▶ to start the sound.",

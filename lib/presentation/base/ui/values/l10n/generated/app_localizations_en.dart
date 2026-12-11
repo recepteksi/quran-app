@@ -162,7 +162,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get credits =>
-      'Text: quran.com (Uthmani). Turkish meal: Diyanet İşleri, Kur\'an Yolu. English: Saheeh International. Font: Amiri Quran (SIL OFL).';
+      'Text: Tanzil Project (tanzil.net), Uthmani, via quran.com. Turkish meal: Diyanet İşleri, Kur\'an Yolu. English: Saheeh International. Font: Amiri Quran (SIL OFL).';
 
   @override
   String get noticeLoading => 'Loading the recitation…';
