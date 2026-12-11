@@ -62,8 +62,11 @@ A `Failure` carries a message key; `failure_copy.dart` turns it into words at th
   `_state`, `_page`, `_body`).
 - Pages use the app's own widgets: `AppScaffold`, `AppAppBar`, `AppText`, `AppButton`,
   `AppIconButton`, `AppChoiceTile`; no `elevation` in pages.
-- No bare numbers or empty strings in pages and base widgets (`AppSizes`, `AppSpacing`,
-  `AppRadii`, `ValueConstants`, `CharConstants`); colours only in `AppPalette`.
+- No bare numbers or empty strings in pages, base widgets and drawings (`AppSizes`,
+  `AppSpacing`, `AppRadii`, `ValueConstants`, `CharConstants`); colours only in `AppPalette`.
+  A value only one class uses is a named `static const` at the top of that class (a painter's
+  `_mosqueWidth`, `_moonAlpha`), and the code uses the name, so every number says what it is
+  (owner, 2026-12-11). Fractions like `.45` count as numbers too.
 - No Turkish in code; every ARB key used; docs in English.
 - `getIt` only in `main.dart`, `di/` and pages; every injectable class annotated.
 - Tests mirror `lib/`; every page and sheet is tested on the six windows of

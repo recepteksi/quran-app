@@ -119,3 +119,20 @@
   114 surahs); quran.com's copies of them are left out (`QuranRules.ownCopies`), 9 remain.
   `index.json` rebuilt (same file in both apps).
 - Gate green: 54 tests.
+
+## 2026-12-11 — Backgrounds, named buttons, named numbers (no release yet)
+- Owner: the backgrounds looked all the same. Each sky now has its own colours and light:
+  night black-blue with a crescent, dawn indigo to rose with a fading crescent, day blue with
+  the sun, dusk purple to red with the sun setting behind the mosque. Skies take only a touch
+  of the colour theme (`AppPalette.skyTinted`), so they stay apart under every theme. Two new
+  backgrounds: a faint eight-pointed-star pattern ("Desen") and a mihrab arch with a lamp
+  ("Mihrap"), both in the theme's accent.
+- Ease of use (research: older users find labelled buttons faster than bare icons; tooltips
+  need a hover): the reading page's top buttons carry a short word (`barRead`, `barReader`,
+  `barDownloads`, `barSettings`) from 640 px wide; narrow phones keep icons alone. Nothing else added: the owner
+  wants the app simple.
+- Rule (owner): every number is named. Drawings lost their exemption; each painter keeps its
+  measures as `static const` at the top. `check_structure` also catches `.45` fractions now.
+- Readers: the code already lists the TV app's eight readers plus quran.com's; installed
+  copies get them with the next release (1.2.0 on `main` predates them).
+- Gate green: 54 tests.

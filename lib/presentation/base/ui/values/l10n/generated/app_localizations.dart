@@ -248,6 +248,30 @@ abstract class AppLocalizations {
   /// **'Ayarlar'**
   String get settings;
 
+  /// No description provided for @barRead.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sure'**
+  String get barRead;
+
+  /// No description provided for @barReader.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okuyan'**
+  String get barReader;
+
+  /// No description provided for @barDownloads.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndir'**
+  String get barDownloads;
+
+  /// No description provided for @barSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get barSettings;
+
   /// No description provided for @language.
   ///
   /// In tr, this message translates to:
@@ -655,6 +679,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Akşam'**
   String get backgroundDusk;
+
+  /// No description provided for @backgroundPattern.
+  ///
+  /// In tr, this message translates to:
+  /// **'Desen'**
+  String get backgroundPattern;
+
+  /// No description provided for @backgroundMihrab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mihrap'**
+  String get backgroundMihrab;
 
   /// No description provided for @textSize.
   ///

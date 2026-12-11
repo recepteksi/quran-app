@@ -9,7 +9,10 @@ import 'package:quran_app/domain/settings/enums/reader_colors_enum.dart';
 /// [background] is behind everything, [surface] the tiles, cards and
 /// sheets; [ink] the text, [muted] the secondary text, [onAccent] text on
 /// the accent; [line] the hairlines. The sky backgrounds use the `sky…`
-/// gradients, glows and [star]; [mosque] is the silhouette on the horizon.
+/// gradients, glows and [star], the [moon] at night and dawn and the [sun]
+/// by day and at dusk; [mosque] is the silhouette on the horizon.
+/// [skyTinted] gives a sky colour only a touch of the theme, so each sky
+/// keeps its own look (dawn rose, day blue, dusk red) under every theme.
 abstract final class AppPalette {
   static const Color ink = Color(0xFFF3EEDF);
   static const Color muted = Color(0xA6F3EEDF);
@@ -19,21 +22,25 @@ abstract final class AppPalette {
   static const Color mosque = Color(0xFF02040A);
   static const Color none = Color(0x00000000);
 
-  static const Color nightTop = Color(0xFF05080F);
-  static const Color nightBottom = Color(0xFF0D1830);
-  static const Color dawnTop = Color(0xFF0A1226);
-  static const Color dawnBottom = Color(0xFF2A2440);
-  static const Color dawnGlow = Color(0x55C98B5B);
-  static const Color dayTop = Color(0xFF0B1A33);
-  static const Color dayBottom = Color(0xFF1C3A5E);
-  static const Color dayGlow = Color(0x226E9CC8);
-  static const Color duskTop = Color(0xFF080D1D);
-  static const Color duskBottom = Color(0xFF2B2038);
-  static const Color duskGlow = Color(0x66C0794E);
+  static const Color nightTop = Color(0xFF02050C);
+  static const Color nightBottom = Color(0xFF0B1834);
+  static const Color nightGlow = Color(0x1A8FA8D8);
+  static const Color dawnTop = Color(0xFF151B3D);
+  static const Color dawnBottom = Color(0xFF5A3454);
+  static const Color dawnGlow = Color(0x88E8A070);
+  static const Color dayTop = Color(0xFF0B3350);
+  static const Color dayBottom = Color(0xFF256480);
+  static const Color dayGlow = Color(0x40CDEBF5);
+  static const Color duskTop = Color(0xFF1B1034);
+  static const Color duskBottom = Color(0xFF6A2C2A);
+  static const Color duskGlow = Color(0xA0E5793A);
+  static const Color moon = Color(0xFFF4EBCF);
+  static const Color sun = Color(0xFFFFD27A);
 
   static const Color _background = Color(0xFF0E1626);
   static const Color _surface = Color(0xFF16213A);
   static const double _tintAmount = .6;
+  static const double _skyTintAmount = .25;
 
   static const Map<ReaderColorsEnum, (Color, Color?)> themes =
       <ReaderColorsEnum, (Color, Color?)>{
@@ -67,4 +74,7 @@ abstract final class AppPalette {
 
   static Color tinted(Color c) =>
       _tint == null ? c : Color.lerp(c, _tint, _tintAmount)!;
+
+  static Color skyTinted(Color c) =>
+      _tint == null ? c : Color.lerp(c, _tint, _skyTintAmount)!;
 }

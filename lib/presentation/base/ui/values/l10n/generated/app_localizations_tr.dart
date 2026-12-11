@@ -109,6 +109,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settings => 'Ayarlar';
 
   @override
+  String get barRead => 'Sure';
+
+  @override
+  String get barReader => 'Okuyan';
+
+  @override
+  String get barDownloads => 'İndir';
+
+  @override
+  String get barSettings => 'Ayarlar';
+
+  @override
   String get language => 'Dil';
 
   @override
@@ -330,6 +342,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backgroundDusk => 'Akşam';
+
+  @override
+  String get backgroundPattern => 'Desen';
+
+  @override
+  String get backgroundMihrab => 'Mihrap';
 
   @override
   String get textSize => 'Yazı boyutu';
