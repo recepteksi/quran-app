@@ -44,7 +44,7 @@ a phone switching channels must uninstall first.
 
 ## GitHub Actions (CI and store releases)
 - `.github/workflows/ci.yml`: lint (`flutter analyze`), generated code current, structure rules,
-  project map current, tests. On every push to `dev` and every pull request. Never deploys.
+  project map current, tests. Once per pull request (not again after the merge). Never deploys.
 - `.github/workflows/release.yml`: on a push to `main` (the owner merging the release pull
   request): the gate, the next tag `v<x.y.z>` from the conventional commits (build number =
   run number + 10), the Android AAB (Google Play) and APK, App Store Connect (iOS + macOS),
@@ -66,10 +66,24 @@ Secrets and variables → Actions:
 | `PLAY_TRACK` | variable | `internal` (default), `alpha` (closed), `production` |
 | `ANDROID_KEYSTORE_BASE64` | secret | `base64 -i prayer-times-release.jks` (the upload key) |
 | `ANDROID_STORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | secret | from the TV app's `key.properties` |
-| `PLAY_SERVICE_ACCOUNT_JSON` | secret | Play Console → Users and permissions: a service account with "Release apps" |
+| `PLAY_SERVICE_ACCOUNT_JSON` | secret | The app's own service account `drive-publisher@quran-app-517312` (key `~/.config/quran-app/drive-sa.json`; Play Console access to the app; its Cloud project needs the Google Play Android Developer API on). Not the TV app's `play-publisher` |
 | `APPLE_CI_ENABLED` | variable | `1` turns the iOS and macOS jobs on |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | secret | App Store Connect → Users and Access → Integrations: an API key with the Admin role (Admin lets Xcode sign in the cloud; no certificate in secrets) |
 
 The jobs stay off until the variable is `1`, so `main` can be pushed before the secrets exist.
 After a release reaches the stores, submitting for review / promoting to production stays a
 manual step in Play Console and App Store Connect.
+
+### When the upload fails
+- Play: **"The caller does not have permission"** — Google refuses the service account. In
+  Play Console → Users and permissions, invite the service account's e-mail (the
+  `client_email` in its JSON key), give it this app with "Release to testing tracks" (and
+  "Release to production" if `PLAY_TRACK` is production), then re-run the job. The Google
+  Cloud project of the key must have the "Google Play Android Developer API" enabled.
+  Still refused after granting it? Check that the invited e-mail is exactly the key's
+  `client_email`; new access can take up to a day to reach the API (a small edit to the
+  app's store listing, saved and undone, is said to speed it up).
+- App Store: read the failed step's log (`gh run view <run id> --log-failed`); a missing
+  `app/build/symbols` is only a result of the build failing earlier.
+- App Store: **"No `Podfile' found"** — the iOS and macOS plugins are Swift packages (no
+  CocoaPods); the job must not run `pod install` (removed 2026-12-11).

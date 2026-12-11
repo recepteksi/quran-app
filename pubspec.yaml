@@ -13,8 +13,13 @@ dependencies:
     sdk: flutter
   intl: any
   # The Quran text, meal, player and reader widget, shared with Prayer Times TV.
-  quran_sync:
-    path: ../quran_sync
+  quran_sync: ^0.3.0
+  # The Turkish and English meals for offline reading (kept out of the published package).
+  quran_meals:
+    path: ../quran_sync/meals
+  # Audio on Windows and Linux (quran_sync leaves the native libraries to the app).
+  media_kit_libs_windows_audio: ^1.0.9
+  media_kit_libs_linux: ^1.2.1
   shared_preferences: ^2.5.3
   path_provider: ^2.1.5
   web: ^1.1.2

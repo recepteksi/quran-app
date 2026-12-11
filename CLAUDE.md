@@ -10,12 +10,10 @@ owner); shared package: `../quran_sync`.
 - Code, comments, docs in English; UI words only in the ARB files (Turkish template + English).
 - Car screen first (1024x600), touch targets at least 56 px; calm dark design, one gold accent.
 - Releases: Google Play (AAB only, no APK unless asked) and the App Store (iOS + macOS).
-- **Git (owner, 2026-12-11, replaces the 2026-12-09 "no remote command" rule): Claude may send
-  a version with git itself, so the account is never blocked again:** first do every git command
-  locally (branches, commits, merges, checks), and only then the remote ones (push, `gh pr
-  create`, `gh pr merge`), one at a time, at least 2 minutes apart, never in parallel, chains or
-  loops, no polling (`--watch`, repeated checks). Few writes a day (single digits); stop at the
-  first 403/429/"abuse"/"rate limit" and tell the owner. Load the `github-safety` skill first.
+- **Git (owner, 2026-12-11 evening): Claude does the local git work (branches, commits, local
+  merges, checks) and writes the remote commands in its reply, in order; the owner runs every
+  remote one (push, PR create / merge, run logs), spaced out.** Claude runs none, so the
+  account is never blocked again (suspended twice in 2026-11).
   Flow (from Recipely): `main` = releases only, `dev` = working
   branch (no dev environment). Both protected (`.github/rulesets/protect-main-dev.json`,
   `.githooks/pre-commit` refuses commits on them): work on `feat|fix|refactor|chore/<name>` from

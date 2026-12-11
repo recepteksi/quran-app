@@ -9,6 +9,7 @@ import 'package:quran_app/infrastructure/config/app_storage.dart';
 import 'package:quran_app/infrastructure/platform/platform_voice_files.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
 import 'package:quran_app/infrastructure/quran/services/quran_session_service.dart';
+import 'package:quran_meals/quran_meals.dart';
 import 'package:quran_sync/quran_sync.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,7 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// the app runs: the key-value store, the voice folder and the Quran
 /// session.
 ///
-/// The session gets the text and the readers' list loaded here; a part that
+/// The session gets the text (with the offline meals) and the readers' list loaded here; a part that
 /// cannot load leaves the app working without it (no text: a message; no
 /// readers: text only; no voice folder: streaming only). The web always
 /// streams; a device streams only while online.
@@ -39,7 +40,7 @@ abstract class AppModule with BaseGuard {
     DeviceInterface device,
   ) async => QuranSessionService(
     settings,
-    await guardOr<QuranText?>(QuranText.load, null),
+    await guardOr<QuranText?>(() => QuranText.load(meals: quranMeals), null),
     (await guardOr(
       () => AudioCatalog.load(QuranSessionService.audioDir),
       AudioCatalog.empty,
