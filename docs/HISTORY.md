@@ -148,3 +148,8 @@
   ("The caller does not have permission": the service account needs access in Play Console);
   iOS and macOS stopped with exit code 1 (log to read). Workflow actions moved to the Node 24
   majors (checkout, setup-java, upload/download-artifact v5).
+
+## 2026-12-11 — quran_sync from pub.dev
+- quran_sync 0.3.0 is published on pub.dev (pub.dev/packages/quran_sync); the app now uses
+  `quran_sync: ^0.3.0` instead of the path. The offline meals stay a path package
+  (`../quran_sync/meals`, never published), so CI still checks the quran-sync repo out.
