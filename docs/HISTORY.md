@@ -144,3 +144,7 @@
   Tanzil Project (its licence asks for the source and a link). The Windows and Linux audio
   libraries are now listed in the app (quran_sync leaves them to apps).
 - CI runs once per pull request (no second run after the merge into `dev`).
+- First CI release (PR #8): the Android files built, but Google Play refused the upload
+  ("The caller does not have permission": the service account needs access in Play Console);
+  iOS and macOS stopped with exit code 1 (log to read). Workflow actions moved to the Node 24
+  majors (checkout, setup-java, upload/download-artifact v5).
