@@ -80,5 +80,10 @@ manual step in Play Console and App Store Connect.
   `client_email` in its JSON key), give it this app with "Release to testing tracks" (and
   "Release to production" if `PLAY_TRACK` is production), then re-run the job. The Google
   Cloud project of the key must have the "Google Play Android Developer API" enabled.
+  Still refused after granting it? Check that the invited e-mail is exactly the key's
+  `client_email`; new access can take up to a day to reach the API (a small edit to the
+  app's store listing, saved and undone, is said to speed it up).
 - App Store: read the failed step's log (`gh run view <run id> --log-failed`); a missing
   `app/build/symbols` is only a result of the build failing earlier.
+- App Store: **"No `Podfile' found"** — the iOS and macOS plugins are Swift packages (no
+  CocoaPods); the job must not run `pod install` (removed 2026-12-11).
