@@ -56,7 +56,9 @@ abstract final class SettingsRules {
 
   static SkyPhaseEnum? phaseOf(ReaderBackgroundEnum background, int hour) =>
       switch (background) {
-        ReaderBackgroundEnum.plain => null,
+        ReaderBackgroundEnum.plain ||
+        ReaderBackgroundEnum.pattern ||
+        ReaderBackgroundEnum.mihrab => null,
         ReaderBackgroundEnum.night => SkyPhaseEnum.night,
         ReaderBackgroundEnum.dawn => SkyPhaseEnum.dawn,
         ReaderBackgroundEnum.day => SkyPhaseEnum.day,

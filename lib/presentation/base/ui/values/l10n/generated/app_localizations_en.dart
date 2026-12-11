@@ -109,6 +109,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
+  String get barRead => 'Surah';
+
+  @override
+  String get barReader => 'Reader';
+
+  @override
+  String get barDownloads => 'Download';
+
+  @override
+  String get barSettings => 'Settings';
+
+  @override
   String get language => 'Language';
 
   @override
@@ -332,6 +344,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backgroundDusk => 'Dusk';
+
+  @override
+  String get backgroundPattern => 'Pattern';
+
+  @override
+  String get backgroundMihrab => 'Mihrab';
 
   @override
   String get textSize => 'Text size';

@@ -3,10 +3,12 @@ import 'source_file.dart';
 /// No magic literals: an empty string, a bare number in a widget, a colour
 /// hex outside the palette (rule 7).
 ///
-/// Holders of named values — `core/constants/`, `*_rules.dart`,
-/// `presentation/base/ui/values/`, and drawings (`widgets/canvas/`, where a
-/// number is a position, as in Prayer Times TV) — are where the literals are
-/// allowed to be written, and a line that IS a declaration names its own number. A hex in
+/// Holders of named values — `core/constants/`, `*_rules.dart` and
+/// `presentation/base/ui/values/` — are where the literals are allowed to be
+/// written, and a line that IS a declaration names its own number. Drawings
+/// (`widgets/canvas/`) are no exception (owner, 2026-12-11): each number is a
+/// `static const` at the top of the painter, named for what it is, and the
+/// code uses the name. A leading-dot fraction (`.45`) is a number too. A hex in
 /// infrastructure is data being parsed, not a colour being chosen.
 List<String> literalRules(List<SourceFile> lib) {
   final List<String> problems = <String>[];
@@ -15,6 +17,7 @@ List<String> literalRules(List<SourceFile> lib) {
     if (_holdsValues(file.path)) continue;
     final bool widget =
         file.isUnder('lib/presentation/base/ui/widgets/') ||
+        file.path.contains('/widgets/canvas/') ||
         file.path.contains('/pages/');
 
     for (int i = 0; i < file.lines.length; i++) {
@@ -46,15 +49,14 @@ List<String> literalRules(List<SourceFile> lib) {
   return problems;
 }
 
-final RegExp _number = RegExp(r'(?<![\w.$])\d+(\.\d+)?(?![\w.])');
+final RegExp _number = RegExp(r'(?<![\w.$])(\d+(\.\d+)?|\.\d+)(?![\w.])');
 
 final RegExp _hex = RegExp('0x[0-9A-Fa-f]{6,8}');
 
 bool _holdsValues(String path) =>
     path.contains('core/constants/') ||
     (path.contains('/rules/') && path.endsWith('_rules.dart')) ||
-    path.contains('base/ui/values/') ||
-    path.contains('/widgets/canvas/');
+    path.contains('base/ui/values/');
 
 bool _isDeclaration(String line) {
   final String trimmed = line.trimLeft();

@@ -10,4 +10,6 @@ String backgroundCopy(AppLocalizations t, ReaderBackgroundEnum background) =>
       ReaderBackgroundEnum.dawn => t.backgroundDawn,
       ReaderBackgroundEnum.day => t.backgroundDay,
       ReaderBackgroundEnum.dusk => t.backgroundDusk,
+      ReaderBackgroundEnum.pattern => t.backgroundPattern,
+      ReaderBackgroundEnum.mihrab => t.backgroundMihrab,
     };

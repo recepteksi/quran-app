@@ -41,6 +41,12 @@ void main() {
 
       expect(find.text('İsmail Biçer'), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow), findsOneWidget);
+      // The top bar names its buttons where there is room; icons alone on
+      // a narrow phone.
+      expect(
+        find.text('İndir'),
+        screen.value.width >= 640 ? findsOneWidget : findsNothing,
+      );
       await tester.tap(find.byIcon(Icons.play_arrow));
       await tester.pump();
       expect(app.player.startedPaused, isFalse);
