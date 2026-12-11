@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @credits.
   ///
   /// In tr, this message translates to:
-  /// **'Metin: quran.com (Osmanlı hattı). Türkçe meal: Diyanet İşleri, Kur\'an Yolu. İngilizce: Saheeh International. Yazı tipi: Amiri Quran (SIL OFL).'**
+  /// **'Metin: Tanzil Projesi (tanzil.net), Osmanlı hattı, quran.com üzerinden. Türkçe meal: Diyanet İşleri, Kur\'an Yolu. İngilizce: Saheeh International. Yazı tipi: Amiri Quran (SIL OFL).'**
   String get credits;
 
   /// No description provided for @noticeLoading.

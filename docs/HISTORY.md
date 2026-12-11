@@ -136,3 +136,15 @@
 - Readers: the code already lists the TV app's eight readers plus quran.com's; installed
   copies get them with the next release (1.2.0 on `main` predates them).
 - Gate green: 54 tests.
+
+## 2026-12-11 — quran_sync ready for pub.dev; CI once
+- quran_sync 0.3.0 bundles no translation (copyrighted): the Turkish and English meals moved
+  to the unpublished `quran_meals` package (`../quran_sync/meals`); the app loads them with
+  `QuranText.load(meals: quranMeals)`, so the offline meal is unchanged. Credits name the
+  Tanzil Project (its licence asks for the source and a link). The Windows and Linux audio
+  libraries are now listed in the app (quran_sync leaves them to apps).
+- CI runs once per pull request (no second run after the merge into `dev`).
+- First CI release (PR #8): the Android files built, but Google Play refused the upload
+  ("The caller does not have permission": the service account needs access in Play Console);
+  iOS and macOS stopped with exit code 1 (log to read). Workflow actions moved to the Node 24
+  majors (checkout, setup-java, upload/download-artifact v5).

@@ -42,7 +42,7 @@ jobs:
       number: ${{ steps.v.outputs.number }}
       tag: ${{ steps.v.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Next version
@@ -92,15 +92,15 @@ jobs:
       BUILD_NAME: ${{ needs.version.outputs.name }}
       BUILD_NUMBER: ${{ needs.version.outputs.number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: app
           ref: ${{ needs.version.outputs.tag }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/quran-sync
           path: quran_sync
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -174,7 +174,7 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk "../out/Quran-$BUILD_NAME.apk"
           cp build/app/outputs/bundle/release/app-release.aab "../out/Quran-$BUILD_NAME.aab"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: android-${{ needs.version.outputs.name }}-${{ needs.version.outputs.number }}
           path: |
@@ -217,11 +217,11 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: app
           ref: ${{ needs.version.outputs.tag }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/quran-sync
           path: quran_sync
@@ -270,7 +270,7 @@ jobs:
             -exportOptionsPlist "$PLATFORM/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export-$PLATFORM" \
             "${auth[@]}" | tail -n 30
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: ${{ matrix.platform }}-symbols-${{ needs.version.outputs.name }}-${{ needs.version.outputs.number }}
@@ -288,10 +288,10 @@ jobs:
     if: always() && needs.version.result == 'success' && !contains(needs.*.result, 'failure')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ needs.version.outputs.tag }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         if: needs.android.result == 'success'
         with:
           name: android-${{ needs.version.outputs.name }}-${{ needs.version.outputs.number }}

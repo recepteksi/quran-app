@@ -44,7 +44,7 @@ a phone switching channels must uninstall first.
 
 ## GitHub Actions (CI and store releases)
 - `.github/workflows/ci.yml`: lint (`flutter analyze`), generated code current, structure rules,
-  project map current, tests. On every push to `dev` and every pull request. Never deploys.
+  project map current, tests. Once per pull request (not again after the merge). Never deploys.
 - `.github/workflows/release.yml`: on a push to `main` (the owner merging the release pull
   request): the gate, the next tag `v<x.y.z>` from the conventional commits (build number =
   run number + 10), the Android AAB (Google Play) and APK, App Store Connect (iOS + macOS),
@@ -73,3 +73,12 @@ Secrets and variables → Actions:
 The jobs stay off until the variable is `1`, so `main` can be pushed before the secrets exist.
 After a release reaches the stores, submitting for review / promoting to production stays a
 manual step in Play Console and App Store Connect.
+
+### When the upload fails
+- Play: **"The caller does not have permission"** — Google refuses the service account. In
+  Play Console → Users and permissions, invite the service account's e-mail (the
+  `client_email` in its JSON key), give it this app with "Release to testing tracks" (and
+  "Release to production" if `PLAY_TRACK` is production), then re-run the job. The Google
+  Cloud project of the key must have the "Google Play Android Developer API" enabled.
+- App Store: read the failed step's log (`gh run view <run id> --log-failed`); a missing
+  `app/build/symbols` is only a result of the build failing earlier.

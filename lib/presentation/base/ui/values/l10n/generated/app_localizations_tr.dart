@@ -162,7 +162,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get credits =>
-      'Metin: quran.com (Osmanlı hattı). Türkçe meal: Diyanet İşleri, Kur\'an Yolu. İngilizce: Saheeh International. Yazı tipi: Amiri Quran (SIL OFL).';
+      'Metin: Tanzil Projesi (tanzil.net), Osmanlı hattı, quran.com üzerinden. Türkçe meal: Diyanet İşleri, Kur\'an Yolu. İngilizce: Saheeh International. Yazı tipi: Amiri Quran (SIL OFL).';
 
   @override
   String get noticeLoading => 'Okuma yükleniyor…';
