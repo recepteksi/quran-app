@@ -1,4 +1,10 @@
-# Android release (updates through Google Drive)
+# Android release
+
+**Not published on Drive (owner, 2026-12-10):** the Quran app ships through Google Play and
+the App Store; the APK is only attached to the GitHub release. The Drive self-update below is
+kept in the code but not used.
+
+## Drive self-update (not used)
 
 The Android app updates itself like the TV app: `UpdateService` asks the Kotlin `Updater`
 (`MainActivity` channel `quran_app/update`) to read `quran-update.json`, download the APK it
@@ -41,7 +47,8 @@ a phone switching channels must uninstall first.
   project map current, tests. On every push to `dev` and every pull request. Never deploys.
 - `.github/workflows/release.yml`: on a push to `main` (the owner merging the release pull
   request): the gate, the next tag `v<x.y.z>` from the conventional commits (build number =
-  run number + 10), Google Play, App Store Connect (iOS + macOS), a GitHub release.
+  run number + 10), the Android AAB (Google Play) and APK, App Store Connect (iOS + macOS),
+  a GitHub release with the APK and the AAB attached.
   Release notes: `distribution/whatsnew/whatsnew-tr-TR` and `whatsnew-en-US` (at most 500
   characters each); update them in the release pull request.
 - CI checks out `<owner>/quran-sync` (folder `quran_sync`) beside the app (the pubspec path `../quran_sync`), so that
@@ -55,7 +62,7 @@ Secrets and variables → Actions:
 
 | Name | Kind | What |
 |---|---|---|
-| `PLAY_CI_ENABLED` | variable | `1` turns the Play job on |
+| `PLAY_CI_ENABLED` | variable | `1` uploads the AAB to Google Play (the AAB and APK are always built) |
 | `PLAY_TRACK` | variable | `internal` (default), `alpha` (closed), `production` |
 | `ANDROID_KEYSTORE_BASE64` | secret | `base64 -i prayer-times-release.jks` (the upload key) |
 | `ANDROID_STORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | secret | from the TV app's `key.properties` |

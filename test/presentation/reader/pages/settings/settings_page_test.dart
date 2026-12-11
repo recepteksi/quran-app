@@ -56,6 +56,16 @@ void main() {
       await tester.tap(find.text('Gece'));
       await tester.pumpAndSettle();
       expect(app.settings.read().background, ReaderBackgroundEnum.night);
+      await tester.scrollUntilVisible(
+        find.text('Mihrap'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text('Mihrap'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Mihrap'));
+      await tester.pumpAndSettle();
+      expect(app.settings.read().background, ReaderBackgroundEnum.mihrab);
       // Sizes: the Arabic alone grows (the meal keeps its size), saved.
       await tester.scrollUntilVisible(
         find.text('Arapça yazı boyutu'),
