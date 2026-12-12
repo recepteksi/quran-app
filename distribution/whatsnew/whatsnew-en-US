@@ -1,7 +1,4 @@
-- Search the Quran: Arabic or the meal
-- Start reading at any juz
-- Choose the meal: built in, or many translations from quran.com
-- New readers: Fatih Çollak, Bünyamin Topçuoğlu, Abdulkadir Şehitoğlu, Alafasy, Husary, Minshawi, and more online
-- Opens by itself when the car starts (optional, Android)
-- Reading speed from 0.5× to 2×, separate Arabic size
-- New backgrounds: sky of the hour, pattern, mihrab
+- A phone call pauses the reading; it goes on when the call ends
+- Another app playing sound pauses the reading; press ▶ to go on
+- Unplugging headphones or Bluetooth pauses the reading
+- Navigation prompts briefly lower the volume
