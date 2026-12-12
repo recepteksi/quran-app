@@ -1,7 +1,4 @@
-- Kur'an'da arama: Arapça ya da meal içinde
-- Okumaya istediğiniz cüzden başlayın
-- Meal seçimi: uygulamadaki meal ya da quran.com'daki birçok meal
-- Yeni okuyucular: Fatih Çollak, Bünyamin Topçuoğlu, Abdulkadir Şehitoğlu, Afâsî, Husarî, Minşâvî ve internetten daha fazlası
-- Araç çalışınca kendiliğinden açılır (isteğe bağlı, Android)
-- Okuma hızı 0,5× ile 2× arası, Arapça yazı boyutu ayrı
-- Yeni zeminler: saate göre gökyüzü, desen, mihrap
+- Telefon çalarsa okuma duruyor, görüşme bitince kaldığı yerden devam ediyor
+- Başka bir uygulama ses çalınca okuma duraklıyor; ▶ ile devam edersiniz
+- Kulaklık veya Bluetooth bağlantısı kesilince okuma duraklıyor
+- Navigasyon uyarılarında ses kısa süre kısılıyor
