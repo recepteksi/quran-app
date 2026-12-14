@@ -55,3 +55,4 @@ app.*.map.json
 *.p8
 *.p12
 *.mobileprovision
+pubspec_overrides.yaml

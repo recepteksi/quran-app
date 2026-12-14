@@ -5,11 +5,11 @@ import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
 import 'package:quran_app/domain/quran/enums/reading_control_enum.dart';
 import 'package:quran_app/domain/quran/enums/reading_notice_enum.dart';
 import 'package:quran_app/presentation/base/ui/values/app_palette.dart';
+import 'package:quran_app/presentation/base/ui/values/app_radii.dart';
 import 'package:quran_app/presentation/base/ui/values/app_spacing.dart';
 import 'package:quran_app/presentation/base/ui/values/app_theme.dart';
 import 'package:quran_app/presentation/base/ui/values/l10n/generated/app_localizations.dart';
 import 'package:quran_app/presentation/base/ui/values/l10n/notice_copy.dart';
-import 'package:quran_app/presentation/base/ui/widgets/canvas/photo_box.dart';
 import 'package:quran_app/presentation/base/ui/widgets/scaffold/app_scaffold.dart';
 import 'package:quran_app/presentation/base/ui/widgets/text/app_text.dart';
 import 'package:quran_app/presentation/reader/pages/picker/picker_page.dart';
@@ -66,17 +66,28 @@ class ReaderBody extends StatelessWidget {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
-                  child: PhotoBox(
-                    on: s.photo != null,
-                    child: QuranReaderView(
-                      text: s.text,
-                      position: s.position,
-                      lang: s.quranLang,
-                      style: AppTheme.reader(s.settings),
-                      idle: Center(
-                        child: AppText(
-                          t.idle,
-                          style: const TextStyle(color: AppPalette.muted),
+                  child: QuranReaderView(
+                    text: s.text,
+                    position: s.position,
+                    lang: s.quranLang,
+                    style: AppTheme.reader(s.settings, photo: s.photo != null),
+                    idle: Center(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: s.photo == null
+                              ? AppPalette.none
+                              : AppPalette.photoBox,
+                          borderRadius: BorderRadius.circular(AppRadii.panel),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.m,
+                            vertical: AppSpacing.s,
+                          ),
+                          child: AppText(
+                            t.idle,
+                            style: const TextStyle(color: AppPalette.muted),
+                          ),
                         ),
                       ),
                     ),
@@ -84,6 +95,7 @@ class ReaderBody extends StatelessWidget {
                 ),
               ),
               ReadingControls(
+                boxed: s.photo != null,
                 playing: s.playing,
                 loading: s.notice == ReadingNoticeEnum.loading,
                 repeat: s.settings.repeat,

@@ -1,6 +1,6 @@
 # Project map
 
-**GENERATED — do not edit.** `dart run tool/generate_project_map.dart` rewrites it; `dart run tool/check_structure.dart` fails while it is stale. Rules: [CLAUDE.md](CLAUDE.md). 146 source files.
+**GENERATED — do not edit.** `dart run tool/generate_project_map.dart` rewrites it; `dart run tool/check_structure.dart` fails while it is stale. Rules: [CLAUDE.md](CLAUDE.md). 145 source files.
 
 `core` → nothing · `domain` → core · `application` → domain · `infrastructure` → domain · `presentation` → application, domain. `main.dart` and `application/di/` are the composition root.
 
@@ -27,7 +27,7 @@ Kind folders hold one suffix each: entities · value_objects · read_models · e
 - `infrastructure/config/` _(2)_
 - `infrastructure/network/` _(0)_
 - `infrastructure/platform/` _(11)_
-- `presentation/base/` _(30)_ — ui
+- `presentation/base/` _(29)_ — ui
 - `presentation/debug/` _(0)_
 - `presentation/router/` _(0)_
 - `presentation/base/ui/widgets/` — app_bar, buttons, canvas, scaffold, text, tiles

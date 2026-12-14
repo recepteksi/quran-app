@@ -69,7 +69,8 @@ part 'reader_state.dart';
 /// bundled meal. [openPhotos] reads the site's background photos and fetches
 /// their previews (kept on the device, [photoPreviews]); [choosePhoto]
 /// downloads one and shows it behind the reading (null: none);
-/// [clearPhotos] deletes every downloaded preview and photo.
+/// [clearPhotos] deletes every downloaded preview and photo but the one in
+/// use.
 @injectable
 class ReaderCubit extends Cubit<ReaderState> {
   ReaderCubit(
@@ -429,9 +430,9 @@ class ReaderCubit extends Cubit<ReaderState> {
   }
 
   Future<void> clearPhotos() async {
-    await _clearBackgrounds();
-    _photo = null;
-    _photoPreviews.clear();
+    _clearBackgrounds();
+    final String kept = _readSettings().photo;
+    _photoPreviews.removeWhere((String id, _) => id != kept);
     _refresh();
   }
 

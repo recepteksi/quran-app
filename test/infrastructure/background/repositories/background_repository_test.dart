@@ -48,4 +48,14 @@ void main() {
     expect(photos.files, isEmpty);
     expect(repo.saved('blue'), isNull);
   });
+
+  test('clear keeps the photo in use', () async {
+    final (BackgroundRepository repo, FakePhotoFiles photos) = await open();
+    final BackgroundOptionReadModel blue = (await repo.catalog()).single;
+    await repo.save(blue);
+    photos.files['other-s.jpg'] = photos.files['blue-l.jpg']!;
+    repo.clear(keep: 'blue');
+    expect(photos.files.keys.toSet(), <String>{'blue-l.jpg', 'blue-p.jpg'});
+    expect(repo.saved('blue'), isNotNull);
+  });
 }
