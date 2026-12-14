@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
+import 'package:quran_app/presentation/base/ui/widgets/tiles/app_choice_tile.dart';
 import 'package:quran_app/presentation/quran_app.dart';
 import 'package:quran_sync/quran_sync.dart';
 
@@ -100,10 +101,20 @@ void main() {
     await tester.tap(find.text('30. Cüz'));
     await tester.pumpAndSettle();
     expect(app.player.queue[app.player.first], const AyahRange(78, 1, 40));
+    expect(app.settings.read().juz, 30);
 
     await openReaderMenu(tester);
     await tester.tap(find.byIcon(Icons.menu_book_outlined));
     await tester.pumpAndSettle();
+    expect(
+      find.text('30. Cüz'),
+      findsOneWidget,
+      reason: 'the picker opens at the chosen juz',
+    );
+    final Iterable<AppChoiceTile> marked = tester
+        .widgetList<AppChoiceTile>(find.byType(AppChoiceTile))
+        .where((AppChoiceTile c) => c.selected);
+    expect(marked.map((AppChoiceTile c) => c.label), <String>['30. Cüz']);
     const String query = "Allah'tır, tektir";
     await tester.scrollUntilVisible(
       find.byType(TextField),
@@ -118,6 +129,7 @@ void main() {
     await tester.tap(find.text('İhlâs 1'));
     await tester.pumpAndSettle();
     expect(app.player.queue[app.player.first], const AyahRange(112, 1, 4));
+    expect(app.settings.read().juz, 0, reason: 'a search result is no juz');
 
     await openReaderMenu(tester);
     await tester.tap(find.byIcon(Icons.menu_book_outlined));

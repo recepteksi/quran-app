@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/domain/quran/enums/reading_control_enum.dart';
 import 'package:quran_app/domain/quran/enums/repeat_mode_enum.dart';
 import 'package:quran_app/presentation/base/ui/values/app_palette.dart';
+import 'package:quran_app/presentation/base/ui/values/app_radii.dart';
 import 'package:quran_app/presentation/base/ui/values/app_sizes.dart';
 import 'package:quran_app/presentation/base/ui/values/app_spacing.dart';
 import 'package:quran_app/presentation/base/ui/values/l10n/generated/app_localizations.dart';
@@ -12,7 +13,8 @@ import 'package:quran_app/presentation/base/ui/widgets/buttons/app_icon_button.d
 /// the listening options (speed, repeat, volume): their icon shows the
 /// [repeat] mode, gold while an ayah or range repeats. On a narrow phone the
 /// row shrinks a little to fit. While the audio [loading], a gold ring turns
-/// around play/pause.
+/// around play/pause. Over a photo ([boxed]) the bar sits on its own
+/// see-through box.
 class ReadingControls extends StatelessWidget {
   const ReadingControls({
     required this.playing,
@@ -22,6 +24,7 @@ class ReadingControls extends StatelessWidget {
     required this.onMenu,
     required this.onListening,
     super.key,
+    this.boxed = false,
   });
 
   final bool playing;
@@ -30,6 +33,7 @@ class ReadingControls extends StatelessWidget {
   final ValueChanged<ReadingControlEnum> onControl;
   final VoidCallback onMenu;
   final VoidCallback onListening;
+  final bool boxed;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +105,23 @@ class ReadingControls extends StatelessWidget {
         vertical: AppSpacing.xxs,
       ),
       child: Center(
-        child: FittedBox(fit: BoxFit.scaleDown, child: buttons),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: boxed
+              ? DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppPalette.photoBox,
+                    borderRadius: BorderRadius.circular(AppRadii.panel),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s,
+                    ),
+                    child: buttons,
+                  ),
+                )
+              : buttons,
+        ),
       ),
     );
   }

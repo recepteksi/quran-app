@@ -440,4 +440,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clearSearch => 'Temizle';
+
+  @override
+  String get photos => 'Fotoğraf';
+
+  @override
+  String get photosTitle => 'Fotoğraf zemin';
+
+  @override
+  String get photosHelp =>
+      'Fotoğraflar internetten seçildiğinde indirilir; uygulamada yer kaplamaz.';
+
+  @override
+  String get photoNone => 'Fotoğraf yok';
+
+  @override
+  String get photoMosques => 'Camiler';
+
+  @override
+  String get photoInteriors => 'Cami içleri';
+
+  @override
+  String get photoNature => 'Doğa';
+
+  @override
+  String get photoHaram => 'Kâbe ve Harem';
+
+  @override
+  String get photoOther => 'Diğer';
+
+  @override
+  String get photosLoading => 'Fotoğraflar yükleniyor…';
+
+  @override
+  String get photosOffline => 'Fotoğraf listesi için internet gerekli.';
+
+  @override
+  String get photosClear => 'İndirilen zeminleri sil';
+
+  @override
+  String photoFailed(String name) {
+    return '$name indirilemedi. İnternet bağlantısını kontrol edin.';
+  }
 }

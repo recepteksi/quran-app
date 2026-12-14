@@ -5,6 +5,7 @@ import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
 import 'package:quran_app/domain/quran/enums/reading_control_enum.dart';
 import 'package:quran_app/domain/quran/enums/reading_notice_enum.dart';
 import 'package:quran_app/presentation/base/ui/values/app_palette.dart';
+import 'package:quran_app/presentation/base/ui/values/app_radii.dart';
 import 'package:quran_app/presentation/base/ui/values/app_spacing.dart';
 import 'package:quran_app/presentation/base/ui/values/app_theme.dart';
 import 'package:quran_app/presentation/base/ui/values/l10n/generated/app_localizations.dart';
@@ -58,6 +59,7 @@ class ReaderBody extends StatelessWidget {
         autofocus: true,
         child: AppScaffold(
           background: s.settings.background,
+          photo: s.photo,
           body: Column(
             children: <Widget>[
               NoticeLine(text: noticeCopy(t, s.notice, s.standInName)),
@@ -68,17 +70,32 @@ class ReaderBody extends StatelessWidget {
                     text: s.text,
                     position: s.position,
                     lang: s.quranLang,
-                    style: AppTheme.reader(s.settings),
+                    style: AppTheme.reader(s.settings, photo: s.photo != null),
                     idle: Center(
-                      child: AppText(
-                        t.idle,
-                        style: const TextStyle(color: AppPalette.muted),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: s.photo == null
+                              ? AppPalette.none
+                              : AppPalette.photoBox,
+                          borderRadius: BorderRadius.circular(AppRadii.panel),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.m,
+                            vertical: AppSpacing.s,
+                          ),
+                          child: AppText(
+                            t.idle,
+                            style: const TextStyle(color: AppPalette.muted),
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
               ReadingControls(
+                boxed: s.photo != null,
                 playing: s.playing,
                 loading: s.notice == ReadingNoticeEnum.loading,
                 repeat: s.settings.repeat,
