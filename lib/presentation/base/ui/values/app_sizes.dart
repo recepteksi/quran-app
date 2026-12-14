@@ -28,6 +28,7 @@ abstract final class AppSizes {
   static const double swatchMaxWidth = 200;
   static const double swatch = 28;
   static const double previewTile = 120;
+  static const int previewCacheWidth = 480;
   static const double iconSmall = 20;
   static const double badgeText = 11;
   static const double optionWidth = 104;

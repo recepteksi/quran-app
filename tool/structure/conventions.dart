@@ -12,6 +12,7 @@ abstract final class Conventions {
   ];
 
   static const List<String> features = <String>[
+    'background',
     'device',
     'quran',
     'reader',

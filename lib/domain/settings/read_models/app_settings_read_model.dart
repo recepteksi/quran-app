@@ -25,6 +25,8 @@ import 'package:quran_app/domain/settings/rules/settings_rules.dart';
 /// [translationName] as the settings page shows it. [juz] is the juz the
 /// whole-Quran reading was started at from the juz list (0 = it was started
 /// at a surah, an ayah or a search result), so the picker marks that juz.
+/// [photo] is the id of a downloaded background photo shown instead of
+/// [background]; empty = none.
 final class AppSettingsReadModel extends BaseReadModel {
   const AppSettingsReadModel({
     required this.language,
@@ -49,6 +51,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     this.translation = SettingsRules.bundledMeal,
     this.translationName = CharConstants.empty,
     this.juz = ValueConstants.zero,
+    this.photo = CharConstants.empty,
   });
 
   final String? reciter;
@@ -73,6 +76,9 @@ final class AppSettingsReadModel extends BaseReadModel {
   final int translation;
   final String translationName;
   final int juz;
+  final String photo;
+
+  bool get hasPhoto => photo.isNotEmpty;
 
   bool get whole => passage < ValueConstants.zero;
 
@@ -99,6 +105,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     int? translation,
     String? translationName,
     int? juz,
+    String? photo,
   }) => AppSettingsReadModel(
     reciter: reciter ?? this.reciter,
     language: language ?? this.language,
@@ -122,6 +129,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     translation: translation ?? this.translation,
     translationName: translationName ?? this.translationName,
     juz: juz ?? this.juz,
+    photo: photo ?? this.photo,
   );
 
   @override
@@ -148,5 +156,6 @@ final class AppSettingsReadModel extends BaseReadModel {
     translation,
     translationName,
     juz,
+    photo,
   ];
 }

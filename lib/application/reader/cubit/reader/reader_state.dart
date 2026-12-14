@@ -28,6 +28,11 @@ final class ReaderUnavailableState extends ReaderState {
 /// [readers] lists every reader with their voices on this device. [update]
 /// is the last update check ([checking] while one runs). [autoStart]: the
 /// app opens by itself when the device starts ([autoStartSupported]: Android).
+/// [photo] is the background photo in use (null: the built-in background);
+/// [photoChoices] the site's photos, [photoSaving] the id being downloaded,
+/// [photoFailed] the id whose download failed last, [photoListLoading] while
+/// the list is fetched; the previews are on the
+/// cubit (`ReaderCubit.photoPreviews`), so the state never holds their bytes.
 /// [juzStarts] is where each juz begins (empty when unknown). [results] are
 /// the ayahs found for [searchQuery] ([searching] while it runs);
 /// [translations] quran.com's meals ([loadingTranslations] while fetched,
@@ -69,6 +74,11 @@ final class ReaderReadyState extends ReaderState {
     required this.translations,
     required this.loadingTranslations,
     required this.revision,
+    required this.photo,
+    required this.photoChoices,
+    required this.photoSaving,
+    required this.photoFailed,
+    required this.photoListLoading,
   });
 
   final QuranText text;
@@ -103,6 +113,11 @@ final class ReaderReadyState extends ReaderState {
   final List<TranslationOptionReadModel> translations;
   final bool loadingTranslations;
   final int revision;
+  final BackgroundImagesReadModel? photo;
+  final List<BackgroundOptionReadModel> photoChoices;
+  final String? photoSaving;
+  final String? photoFailed;
+  final bool photoListLoading;
 
   int ayahCount(int surah) => text.ayahCount(surah);
 
@@ -137,5 +152,10 @@ final class ReaderReadyState extends ReaderState {
     translations,
     loadingTranslations,
     revision,
+    photo,
+    photoChoices,
+    photoSaving,
+    photoFailed,
+    photoListLoading,
   ];
 }
