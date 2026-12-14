@@ -8,7 +8,10 @@ import 'package:quran_sync/quran_sync.dart';
 /// `AppPalette.apply` set. [reader] passes the same colours and the user's
 /// reading choices (text sizes, meal, word highlight) to quran_sync's reader.
 abstract final class AppTheme {
-  static QuranReaderStyle reader(AppSettingsReadModel s) => QuranReaderStyle(
+  static QuranReaderStyle reader(
+    AppSettingsReadModel s, {
+    bool photo = false,
+  }) => QuranReaderStyle(
     text: AppPalette.ink,
     muted: AppPalette.muted,
     accent: AppPalette.accent,
@@ -16,6 +19,7 @@ abstract final class AppTheme {
     followWords: s.followWords,
     textScale: s.textScale,
     arabicScale: s.arabicScale,
+    partBox: photo ? AppPalette.photoBox : null,
   );
 
   static ThemeData get dark => ThemeData(

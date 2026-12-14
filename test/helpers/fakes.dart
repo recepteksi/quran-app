@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:either_dart/either.dart';
 import 'package:quran_app/core/constants/failure_message_key.dart';
@@ -8,6 +9,7 @@ import 'package:quran_app/domain/device/read_models/auto_start_read_model.dart';
 import 'package:quran_app/domain/update/enums/update_result_enum.dart';
 import 'package:quran_app/domain/update/interfaces/update_service_interface.dart';
 import 'package:quran_app/domain/update/read_models/update_check_read_model.dart';
+import 'package:quran_app/infrastructure/platform/photo_files_interface.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
 import 'package:quran_sync/quran_sync.dart';
 
@@ -154,3 +156,118 @@ const UpdateCheckReadModel upToDate = UpdateCheckReadModel(
   result: UpdateResultEnum.none,
   detail: '1.0.0',
 );
+
+/// Background photos in memory: [catalog] is the photo list the "site"
+/// gives (null = offline), every download succeeds unless its URL is in
+/// [failing]; [downloads] counts them.
+class FakePhotoFiles implements PhotoFilesInterface {
+  FakePhotoFiles({this.catalog, this.failing = const <String>{}});
+
+  String? catalog;
+  final Set<String> failing;
+  final Map<String, Uint8List> files = <String, Uint8List>{};
+  int downloads = 0;
+
+  @override
+  Future<String> text(String url) async =>
+      catalog ?? (throw StateError('offline'));
+
+  @override
+  Uint8List? read(String name) => files[name];
+
+  @override
+  Future<void> download(String url, String name) async {
+    downloads++;
+    if (failing.contains(url)) throw StateError('HTTP 404');
+    files[name] = Uint8List.fromList(onePixelPng);
+  }
+
+  @override
+  void delete(String name) => files.remove(name);
+
+  @override
+  Iterable<String> names() => files.keys.toList();
+
+  @override
+  void clear() => files.clear();
+}
+
+/// The smallest real picture (a 1×1 PNG), so pictures decode in tests.
+const List<int> onePixelPng = <int>[
+  0x89,
+  0x50,
+  0x4E,
+  0x47,
+  0x0D,
+  0x0A,
+  0x1A,
+  0x0A,
+  0x00,
+  0x00,
+  0x00,
+  0x0D,
+  0x49,
+  0x48,
+  0x44,
+  0x52,
+  0x00,
+  0x00,
+  0x00,
+  0x01,
+  0x00,
+  0x00,
+  0x00,
+  0x01,
+  0x08,
+  0x06,
+  0x00,
+  0x00,
+  0x00,
+  0x1F,
+  0x15,
+  0xC4,
+  0x89,
+  0x00,
+  0x00,
+  0x00,
+  0x0D,
+  0x49,
+  0x44,
+  0x41,
+  0x54,
+  0x78,
+  0x9C,
+  0x63,
+  0xF8,
+  0xCF,
+  0xC0,
+  0xF0,
+  0x1F,
+  0x00,
+  0x05,
+  0x00,
+  0x01,
+  0xFF,
+  0x89,
+  0x99,
+  0x3D,
+  0x1D,
+  0x00,
+  0x00,
+  0x00,
+  0x00,
+  0x49,
+  0x45,
+  0x4E,
+  0x44,
+  0xAE,
+  0x42,
+  0x60,
+  0x82,
+];
+
+/// A photo list as the site gives it: one mosque photo, `blue`.
+const String photoCatalog =
+    '{"images":[{"id":"blue","category":"mosque",'
+    '"name":{"tr":"Mavi Cami","en":"Blue Mosque"},"credit":"Test · CC0",'
+    '"preview":"blue-s.jpg","landscape":"blue-l.jpg","portrait":"blue-p.jpg"}]}';

@@ -442,4 +442,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear';
+
+  @override
+  String get photos => 'Photo';
+
+  @override
+  String get photosTitle => 'Photo background';
+
+  @override
+  String get photosHelp =>
+      'Photos are downloaded when chosen; the app carries none.';
+
+  @override
+  String get photoNone => 'No photo';
+
+  @override
+  String get photoMosques => 'Mosques';
+
+  @override
+  String get photoInteriors => 'Mosque interiors';
+
+  @override
+  String get photoNature => 'Nature';
+
+  @override
+  String get photoHaram => 'Kaaba and Haram';
+
+  @override
+  String get photoOther => 'Other';
+
+  @override
+  String get photosLoading => 'Loading photos…';
+
+  @override
+  String get photosOffline => 'The photo list needs the internet.';
+
+  @override
+  String get photosClear => 'Delete downloaded backgrounds';
+
+  @override
+  String photoFailed(String name) {
+    return 'Could not download $name. Check the internet connection.';
+  }
 }

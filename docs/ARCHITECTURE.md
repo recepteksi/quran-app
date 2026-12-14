@@ -28,7 +28,7 @@ core  <-  domain  <-  application  <-  infrastructure
   settings), each `<page>_page.dart` + `body/<page>_body.dart` + `widgets/`. Words only from
   the ARB files (`app_tr.arb` is the template, `app_en.arb` the second language).
 
-Features: quran, reader, settings, device, update.
+Features: quran, reader, settings, device, update, background.
 
 ## State
 One `ReaderCubit` for the whole app. It owns the **one timer** (it calls the player's
