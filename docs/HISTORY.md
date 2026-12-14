@@ -153,3 +153,12 @@
 - quran_sync 0.3.0 is published on pub.dev (pub.dev/packages/quran_sync); the app now uses
   `quran_sync: ^0.3.0` instead of the path. The offline meals stay a path package
   (`../quran_sync/meals`, never published), so CI still checks the quran-sync repo out.
+
+## 2026-12-14 — a simpler reading screen (owner's feedback)
+- The top bar (title, reader, and the surah / reader / download / settings buttons) is gone: one bottom bar holds
+  menu, ⏮ ⏯ ⏭ and the listening button. The menu (`ReaderMenuSheet`) shows what is read and by
+  whom, then the reading, reader, voices, "from the start" and settings. Volume moved into the
+  listening sheet with speed and repeat; the speed button and the volume slider left the bar.
+- Meal list: only translations in the app language (Turkish app → Turkish meals), no language
+  line under each. The bundled Turkish meal is named after Diyanet's Kur'an Yolu meal (it
+  is not the same as quran.com's older Diyanet translation).

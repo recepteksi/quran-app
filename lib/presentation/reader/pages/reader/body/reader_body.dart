@@ -13,15 +13,17 @@ import 'package:quran_app/presentation/base/ui/widgets/scaffold/app_scaffold.dar
 import 'package:quran_app/presentation/base/ui/widgets/text/app_text.dart';
 import 'package:quran_app/presentation/reader/pages/picker/picker_page.dart';
 import 'package:quran_app/presentation/reader/pages/reader/modal_bottom_sheet/listening_sheet.dart';
+import 'package:quran_app/presentation/reader/pages/reader/modal_bottom_sheet/reader_menu_sheet.dart';
 import 'package:quran_app/presentation/reader/pages/reader/modal_bottom_sheet/readers_sheet.dart';
 import 'package:quran_app/presentation/reader/pages/reader/widgets/notice_line.dart';
-import 'package:quran_app/presentation/reader/pages/reader/widgets/reader_top_bar.dart';
 import 'package:quran_app/presentation/reader/pages/reader/widgets/reading_controls.dart';
 import 'package:quran_app/presentation/reader/pages/settings/settings_page.dart';
 import 'package:quran_app/presentation/reader/pages/voices/voices_page.dart';
 import 'package:quran_sync/quran_sync.dart';
 
-/// The reading page's content. Keys: space or the media key = play/pause,
+/// The reading page's content: a notice line, the reader, and one bar at
+/// the bottom (`ReadingControls`; everything else is behind its menu
+/// button, the owner's "simple app", 2026-12-14). Keys: space or the media key = play/pause,
 /// ← → = previous / next ayah. The chosen background fills the screen
 /// behind it. Without the Quran text: a message only.
 class ReaderBody extends StatelessWidget {
@@ -58,14 +60,6 @@ class ReaderBody extends StatelessWidget {
           background: s.settings.background,
           body: Column(
             children: <Widget>[
-              ReaderTopBar(
-                title: s.whole ? t.wholeFrom(s.title) : s.title,
-                reader: s.readerName,
-                onPick: () => open(const PickerPage()),
-                onReaders: () => ReadersSheet.show(context),
-                onVoices: () => open(const VoicesPage()),
-                onSettings: () => open(const SettingsPage()),
-              ),
               NoticeLine(text: noticeCopy(t, s.notice, s.standInName)),
               Expanded(
                 child: Padding(
@@ -87,12 +81,20 @@ class ReaderBody extends StatelessWidget {
               ReadingControls(
                 playing: s.playing,
                 loading: s.notice == ReadingNoticeEnum.loading,
-                volume: s.volume,
-                speed: s.settings.speed,
                 repeat: s.settings.repeat,
                 onControl: control,
-                onVolume: cubit.setVolume,
-                onSpeed: cubit.setSpeed,
+                onMenu: () => ReaderMenuSheet.show(
+                  context,
+                  ReaderMenuSheet(
+                    title: s.whole ? t.wholeFrom(s.title) : s.title,
+                    reader: s.readerName,
+                    onPick: () => open(const PickerPage()),
+                    onReaders: () => ReadersSheet.show(context),
+                    onVoices: () => open(const VoicesPage()),
+                    onRestart: () => control(ReadingControlEnum.restart),
+                    onSettings: () => open(const SettingsPage()),
+                  ),
+                ),
                 onListening: () => ListeningSheet.show(context),
               ),
             ],

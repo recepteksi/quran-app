@@ -9,6 +9,7 @@ import 'package:quran_app/presentation/base/ui/values/app_palette.dart';
 import 'package:quran_app/presentation/quran_app.dart';
 
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/reader_menu.dart';
 import '../../../../helpers/screens.dart';
 import '../../../../helpers/test_app.dart';
 
@@ -35,6 +36,8 @@ void main() {
         BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
       );
       await tester.pump();
+
+      await openReaderMenu(tester);
 
       await tester.tap(find.byIcon(Icons.settings_outlined));
       await tester.pumpAndSettle();
@@ -133,6 +136,7 @@ void main() {
       BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
     );
     await tester.pump();
+    await openReaderMenu(tester);
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
     final Finder toggle = find.widgetWithText(
@@ -184,6 +188,7 @@ void main() {
       BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
     );
     await tester.pump();
+    await openReaderMenu(tester);
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
@@ -210,6 +215,7 @@ void main() {
       BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
     );
     await tester.pump();
+    await openReaderMenu(tester);
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
@@ -218,10 +224,14 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
-    expect(find.text('Diyanet İşleri (uygulamayla gelen)'), findsOneWidget);
+    expect(
+      find.text("Diyanet İşleri · Kur'an Yolu Meali (uygulamayla gelen)"),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Meal'));
     await tester.pumpAndSettle();
-    expect(find.text('Dr. Mustafa Khattab, The Clear Quran'), findsOneWidget);
+    // Turkish app: only Turkish meals, no English one.
+    expect(find.text('Dr. Mustafa Khattab, The Clear Quran'), findsNothing);
     await tester.tap(find.text('Elmalılı Hamdi Yazır'));
     await tester.pumpAndSettle();
     expect(app.settings.read().translation, 52);

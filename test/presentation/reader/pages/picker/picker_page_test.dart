@@ -7,6 +7,7 @@ import 'package:quran_app/presentation/quran_app.dart';
 import 'package:quran_sync/quran_sync.dart';
 
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/reader_menu.dart';
 import '../../../../helpers/screens.dart';
 import '../../../../helpers/test_app.dart';
 
@@ -41,6 +42,8 @@ void main() {
       );
       await tester.pump();
 
+      await openReaderMenu(tester);
+
       await tester.tap(find.byIcon(Icons.menu_book_outlined));
       await tester.pumpAndSettle();
       final ReaderReadyState s = cubit.state as ReaderReadyState;
@@ -60,6 +63,7 @@ void main() {
       );
       await tester.tap(find.text('Haşr 18-24'));
       await tester.pumpAndSettle();
+      await openReaderMenu(tester);
       expect(find.text('Haşr 18-24'), findsOneWidget);
       expect(app.player.queue.first, const AyahRange(59, 18, 24));
       await tester.pumpWidget(const SizedBox.shrink());
@@ -84,6 +88,7 @@ void main() {
       BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
     );
     await tester.pump();
+    await openReaderMenu(tester);
     await tester.tap(find.byIcon(Icons.menu_book_outlined));
     await tester.pumpAndSettle();
 
@@ -96,6 +101,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(app.player.queue[app.player.first], const AyahRange(78, 1, 40));
 
+    await openReaderMenu(tester);
     await tester.tap(find.byIcon(Icons.menu_book_outlined));
     await tester.pumpAndSettle();
     const String query = "Allah'tır, tektir";
@@ -113,6 +119,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(app.player.queue[app.player.first], const AyahRange(112, 1, 4));
 
+    await openReaderMenu(tester);
     await tester.tap(find.byIcon(Icons.menu_book_outlined));
     await tester.pumpAndSettle();
     expect((cubit.state as ReaderReadyState).searchQuery, isEmpty);
