@@ -9,6 +9,7 @@ import 'package:quran_app/presentation/base/ui/values/app_spacing.dart';
 import 'package:quran_app/presentation/base/ui/values/app_theme.dart';
 import 'package:quran_app/presentation/base/ui/values/l10n/generated/app_localizations.dart';
 import 'package:quran_app/presentation/base/ui/values/l10n/notice_copy.dart';
+import 'package:quran_app/presentation/base/ui/widgets/canvas/photo_box.dart';
 import 'package:quran_app/presentation/base/ui/widgets/scaffold/app_scaffold.dart';
 import 'package:quran_app/presentation/base/ui/widgets/text/app_text.dart';
 import 'package:quran_app/presentation/reader/pages/picker/picker_page.dart';
@@ -58,21 +59,25 @@ class ReaderBody extends StatelessWidget {
         autofocus: true,
         child: AppScaffold(
           background: s.settings.background,
+          photo: s.photo,
           body: Column(
             children: <Widget>[
               NoticeLine(text: noticeCopy(t, s.notice, s.standInName)),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
-                  child: QuranReaderView(
-                    text: s.text,
-                    position: s.position,
-                    lang: s.quranLang,
-                    style: AppTheme.reader(s.settings),
-                    idle: Center(
-                      child: AppText(
-                        t.idle,
-                        style: const TextStyle(color: AppPalette.muted),
+                  child: PhotoBox(
+                    on: s.photo != null,
+                    child: QuranReaderView(
+                      text: s.text,
+                      position: s.position,
+                      lang: s.quranLang,
+                      style: AppTheme.reader(s.settings),
+                      idle: Center(
+                        child: AppText(
+                          t.idle,
+                          style: const TextStyle(color: AppPalette.muted),
+                        ),
                       ),
                     ),
                   ),

@@ -126,5 +126,18 @@
   "translation": "Translation",
   "builtInMeal": "Saheeh International (built in)",
   "translationsOffline": "Other translations need the internet.",
-  "clearSearch": "Clear"
+  "clearSearch": "Clear",
+  "photos": "Photo",
+  "photosTitle": "Photo background",
+  "photosHelp": "Photos are downloaded when chosen; the app carries none.",
+  "photoNone": "No photo",
+  "photoMosques": "Mosques",
+  "photoInteriors": "Mosque interiors",
+  "photoNature": "Nature",
+  "photoHaram": "Kaaba and Haram",
+  "photoOther": "Other",
+  "photosLoading": "Loading photos…",
+  "photosOffline": "The photo list needs the internet.",
+  "photosClear": "Delete downloaded backgrounds",
+  "photoFailed": "Could not download {name}. Check the internet connection."
 }

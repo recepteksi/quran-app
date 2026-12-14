@@ -22,7 +22,8 @@ import 'package:quran_app/domain/settings/rules/settings_rules.dart';
 /// [arabicScale] (the Arabic beside the meal), [showMeal], [followWords].
 /// Meal: [translation], a quran.com translation id shown in place of the
 /// bundled meal (`SettingsRules.bundledMeal` = the bundled one), and its
-/// [translationName] as the settings page shows it.
+/// [translationName] as the settings page shows it. [photo] is the id of a
+/// downloaded background photo shown instead of [background]; empty = none.
 final class AppSettingsReadModel extends BaseReadModel {
   const AppSettingsReadModel({
     required this.language,
@@ -46,6 +47,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     this.followWords = true,
     this.translation = SettingsRules.bundledMeal,
     this.translationName = CharConstants.empty,
+    this.photo = CharConstants.empty,
   });
 
   final String? reciter;
@@ -69,6 +71,9 @@ final class AppSettingsReadModel extends BaseReadModel {
   final bool followWords;
   final int translation;
   final String translationName;
+  final String photo;
+
+  bool get hasPhoto => photo.isNotEmpty;
 
   bool get whole => passage < ValueConstants.zero;
 
@@ -94,6 +99,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     bool? followWords,
     int? translation,
     String? translationName,
+    String? photo,
   }) => AppSettingsReadModel(
     reciter: reciter ?? this.reciter,
     language: language ?? this.language,
@@ -116,6 +122,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     followWords: followWords ?? this.followWords,
     translation: translation ?? this.translation,
     translationName: translationName ?? this.translationName,
+    photo: photo ?? this.photo,
   );
 
   @override
@@ -141,5 +148,6 @@ final class AppSettingsReadModel extends BaseReadModel {
     followWords,
     translation,
     translationName,
+    photo,
   ];
 }

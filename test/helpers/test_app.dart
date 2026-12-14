@@ -1,5 +1,10 @@
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:quran_app/application/background/use_cases/choose_background_use_case.dart';
+import 'package:quran_app/application/background/use_cases/clear_backgrounds_use_case.dart';
+import 'package:quran_app/application/background/use_cases/list_backgrounds_use_case.dart';
+import 'package:quran_app/application/background/use_cases/load_background_preview_use_case.dart';
+import 'package:quran_app/application/background/use_cases/read_background_use_case.dart';
 import 'package:quran_app/application/device/use_cases/open_auto_start_permission_use_case.dart';
 import 'package:quran_app/application/device/use_cases/read_auto_start_use_case.dart';
 import 'package:quran_app/application/device/use_cases/set_auto_start_use_case.dart';
@@ -21,6 +26,8 @@ import 'package:quran_app/application/settings/use_cases/read_settings_use_case.
 import 'package:quran_app/application/settings/use_cases/set_look_use_case.dart';
 import 'package:quran_app/application/update/use_cases/check_update_use_case.dart';
 import 'package:quran_app/domain/update/interfaces/update_service_interface.dart';
+import 'package:quran_app/infrastructure/background/repositories/background_repository.dart';
+import 'package:quran_app/infrastructure/config/app_storage.dart';
 import 'package:quran_app/infrastructure/platform/voice_files_interface.dart';
 import 'package:quran_app/infrastructure/quran/services/quran_session_service.dart';
 import 'package:quran_app/infrastructure/settings/repositories/settings_repository.dart';
@@ -41,6 +48,8 @@ class TestApp {
     this.files,
     this.update,
     this.autoStart,
+    this.photos,
+    this.backgrounds,
   );
 
   static Future<TestApp> open({
@@ -48,12 +57,13 @@ class TestApp {
     VoiceFilesInterface? files,
     UpdateServiceInterface? update,
     FakeAutoStart? autoStart,
+    FakePhotoFiles? photos,
     bool withText = true,
   }) async {
     SharedPreferences.setMockInitialValues(saved);
-    final SettingsRepository settings = SettingsRepository(
-      await SharedPreferences.getInstance(),
-    );
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final SettingsRepository settings = SettingsRepository(prefs);
+    final FakePhotoFiles photoFiles = photos ?? FakePhotoFiles();
     final AudioCatalog catalog = realCatalog();
     final RecordingPlayer player = RecordingPlayer(catalog);
     final QuranSessionService session = QuranSessionService(
@@ -73,6 +83,11 @@ class TestApp {
       files,
       update ?? FakeUpdateService(supported: false),
       autoStart ?? FakeAutoStart(supported: false),
+      photoFiles,
+      BackgroundRepository(
+        AppStorage(voices: files, photos: photoFiles),
+        prefs,
+      ),
     );
   }
 
@@ -82,6 +97,8 @@ class TestApp {
   final VoiceFilesInterface? files;
   final UpdateServiceInterface update;
   final FakeAutoStart autoStart;
+  final FakePhotoFiles photos;
+  final BackgroundRepository backgrounds;
 
   ReaderCubit cubit() => ReaderCubit(
     session,
@@ -104,6 +121,11 @@ class TestApp {
     SearchQuranUseCase(session),
     ListTranslationsUseCase(session),
     ChooseTranslationUseCase(session, settings),
+    ListBackgroundsUseCase(backgrounds),
+    LoadBackgroundPreviewUseCase(backgrounds),
+    ChooseBackgroundUseCase(backgrounds, settings),
+    ReadBackgroundUseCase(backgrounds, settings),
+    ClearBackgroundsUseCase(backgrounds, settings),
   );
 }
 

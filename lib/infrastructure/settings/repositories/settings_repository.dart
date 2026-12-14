@@ -46,6 +46,7 @@ final class SettingsRepository extends BaseRepository
   static const String _followWords = 'followWords';
   static const String _translation = 'translation';
   static const String _translationName = 'translationName';
+  static const String _photo = 'photo';
 
   final SharedPreferences _prefs;
 
@@ -141,6 +142,7 @@ final class SettingsRepository extends BaseRepository
       followWords: _get<bool>(_followWords) ?? true,
       translation: _get<int>(_translation) ?? SettingsRules.bundledMeal,
       translationName: _get<String>(_translationName) ?? CharConstants.empty,
+      photo: _get<String>(_photo) ?? CharConstants.empty,
     );
   }
 
@@ -173,6 +175,7 @@ final class SettingsRepository extends BaseRepository
           _prefs.setBool(_followWords, s.followWords),
           _prefs.setInt(_translation, s.translation),
           _prefs.setString(_translationName, s.translationName),
+          _prefs.setString(_photo, s.photo),
         ]);
         return s;
       }, const StorageFailure(FailureMessageKey.storage));

@@ -21,6 +21,8 @@ abstract final class AppPalette {
   static const Color star = Color(0xFFFFFFFF);
   static const Color mosque = Color(0xFF02040A);
   static const Color none = Color(0x00000000);
+  static const Color photoShade = Color(0x59000000);
+  static const Color photoBox = Color(0x99000000);
 
   static const Color nightTop = Color(0xFF02050C);
   static const Color nightBottom = Color(0xFF0B1834);

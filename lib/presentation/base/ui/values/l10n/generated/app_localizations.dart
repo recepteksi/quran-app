@@ -859,6 +859,84 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Temizle'**
   String get clearSearch;
+
+  /// No description provided for @photos.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf'**
+  String get photos;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf zemin'**
+  String get photosTitle;
+
+  /// No description provided for @photosHelp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar internetten seçildiğinde indirilir; uygulamada yer kaplamaz.'**
+  String get photosHelp;
+
+  /// No description provided for @photoNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf yok'**
+  String get photoNone;
+
+  /// No description provided for @photoMosques.
+  ///
+  /// In tr, this message translates to:
+  /// **'Camiler'**
+  String get photoMosques;
+
+  /// No description provided for @photoInteriors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cami içleri'**
+  String get photoInteriors;
+
+  /// No description provided for @photoNature.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğa'**
+  String get photoNature;
+
+  /// No description provided for @photoHaram.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kâbe ve Harem'**
+  String get photoHaram;
+
+  /// No description provided for @photoOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get photoOther;
+
+  /// No description provided for @photosLoading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar yükleniyor…'**
+  String get photosLoading;
+
+  /// No description provided for @photosOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf listesi için internet gerekli.'**
+  String get photosOffline;
+
+  /// No description provided for @photosClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndirilen zeminleri sil'**
+  String get photosClear;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} indirilemedi. İnternet bağlantısını kontrol edin.'**
+  String photoFailed(String name);
 }
 
 class _AppLocalizationsDelegate
