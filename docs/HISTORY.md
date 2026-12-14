@@ -1,5 +1,15 @@
 # History
 
+## 2026-12-14 — Photo backgrounds, juz stays marked
+- Settings → Background → **Photo**: real photos from Prayer Times' site catalog
+  (`prayer-times-tv.vercel.app/backgrounds/backgrounds.json`, 31 Pexels photos). Previews download
+  when the page opens and stay; the full-size crops only when chosen; "Delete downloaded
+  backgrounds" keeps the photo in use. Nothing bundled.
+- Over a photo each part has its own see-through box (surah name, Arabic name, Arabic, meal:
+  `quran_sync` 0.3.2 `partBox`; the button bar and idle hint here), checked from the car screen to
+  phones; the Arabic's marks and highlight stay inside its box.
+- The reading list keeps a juz chosen from the juz list marked and opens at it (setting `juz`).
+
 ## 2026-12-08 — 1.0.0+1
 - New project: the TV app's Quran screen as its own app, for a car head unit (1024x600) first,
   then phones, tablets, desktops and the web. Name "Quran", id `com.recep.quran_app`.

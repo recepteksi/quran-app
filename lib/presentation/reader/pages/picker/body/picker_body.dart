@@ -25,8 +25,9 @@ import 'package:quran_sync/quran_sync.dart';
 /// The reader's passages (or a note that there are none), then the surahs;
 /// a surah asks which ayah to start at. A choice goes straight back to the
 /// reading page; the reading starts there (it does not wait for the audio).
-/// When a surah is being read, the list opens with its row in the middle
-/// (the grid's columns worked out as `SliverGrid` does). A search box on
+/// When the whole Quran is being read, the list opens with the chosen row in
+/// the middle — the juz it was started at from the juz list, else the surah
+/// being read — marked (the grid's columns worked out as `SliverGrid` does). A search box on
 /// top finds ayahs by their words; while it holds text only the results
 /// show, and a result reads from that ayah. The juz list starts the whole
 /// Quran at a juz. Typing takes the list back to the top, where the
@@ -43,6 +44,10 @@ class PickerBody extends StatefulWidget {
 class _PickerBodyState extends State<PickerBody> {
   final ScrollController _scroll = ScrollController();
   final GlobalKey _surahs = GlobalKey();
+  final GlobalKey _juzs = GlobalKey();
+
+  int get _juz =>
+      widget.state.whole ? widget.state.settings.juz : ValueConstants.zero;
 
   @override
   void initState() {
@@ -63,7 +68,9 @@ class _PickerBodyState extends State<PickerBody> {
   }
 
   void _showCurrent() {
-    final RenderObject? grid = _surahs.currentContext?.findRenderObject();
+    final bool byJuz = _juz > ValueConstants.zero;
+    final RenderObject? grid = (byJuz ? _juzs : _surahs).currentContext
+        ?.findRenderObject();
     if (!_scroll.hasClients || grid is! RenderSliver) return;
     final SliverConstraints c = grid.constraints;
     final double inner = c.crossAxisExtent - AppSpacing.m * ValueConstants.two;
@@ -72,7 +79,8 @@ class _PickerBodyState extends State<PickerBody> {
       (inner / (AppSizes.tileMaxWidth + AppSpacing.s)).ceil(),
     );
     final int row =
-        (widget.state.selectedSurah - ValueConstants.one) ~/ columns;
+        ((byJuz ? _juz : widget.state.selectedSurah) - ValueConstants.one) ~/
+        columns;
     final ScrollPosition p = _scroll.position;
     final double top =
         c.precedingScrollExtent +
@@ -136,14 +144,21 @@ class _PickerBodyState extends State<PickerBody> {
             if (s.juzStarts.isNotEmpty) ...<Widget>[
               SectionTitle(text: t.juzs),
               ChoiceGrid(
+                key: _juzs,
                 labels: <String>[
                   for (int j = ValueConstants.one; j <= s.juzStarts.length; j++)
                     t.juzLabel(j),
                 ],
-                selected: ValueConstants.minusOne,
+                selected: _juz - ValueConstants.one,
                 onTap: (int i) {
                   final AyahRef at = s.juzStarts[i];
-                  unawaited(cubit.chooseWhole(at.surah, ayah: at.ayah));
+                  unawaited(
+                    cubit.chooseWhole(
+                      at.surah,
+                      ayah: at.ayah,
+                      juz: i + ValueConstants.one,
+                    ),
+                  );
                   back();
                 },
               ),
@@ -155,7 +170,7 @@ class _PickerBodyState extends State<PickerBody> {
                 for (int i = ValueConstants.zero; i < s.surahNames.length; i++)
                   '${i + ValueConstants.one}${CharConstants.dot}${CharConstants.space}${s.surahNames[i]}',
               ],
-              selected: s.whole
+              selected: s.whole && _juz == ValueConstants.zero
                   ? s.selectedSurah - ValueConstants.one
                   : ValueConstants.minusOne,
               onTap: (int i) async {

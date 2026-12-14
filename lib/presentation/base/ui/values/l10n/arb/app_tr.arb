@@ -281,5 +281,19 @@
   "translation": "Meal",
   "builtInMeal": "Diyanet İşleri · Kur'an Yolu Meali (uygulamayla gelen)",
   "translationsOffline": "Diğer mealler için internet gerekli.",
-  "clearSearch": "Temizle"
+  "clearSearch": "Temizle",
+  "photos": "Fotoğraf",
+  "photosTitle": "Fotoğraf zemin",
+  "photosHelp": "Fotoğraflar internetten seçildiğinde indirilir; uygulamada yer kaplamaz.",
+  "photoNone": "Fotoğraf yok",
+  "photoMosques": "Camiler",
+  "photoInteriors": "Cami içleri",
+  "photoNature": "Doğa",
+  "photoHaram": "Kâbe ve Harem",
+  "photoOther": "Diğer",
+  "photosLoading": "Fotoğraflar yükleniyor…",
+  "photosOffline": "Fotoğraf listesi için internet gerekli.",
+  "photosClear": "İndirilen zeminleri sil",
+  "photoFailed": "{name} indirilemedi. İnternet bağlantısını kontrol edin.",
+  "@photoFailed": {"placeholders": {"name": {"type": "String"}}}
 }
