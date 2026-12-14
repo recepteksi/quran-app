@@ -137,6 +137,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i667.SettingsRepositoryInterface>(),
       ),
     );
+    gh.factory<_i437.ChooseWholeUseCase>(
+      () => _i437.ChooseWholeUseCase(
+        gh<_i10.QuranSessionInterface>(),
+        gh<_i667.SettingsRepositoryInterface>(),
+      ),
+    );
     gh.factory<_i290.ManageVoiceUseCase>(
       () => _i290.ManageVoiceUseCase(
         gh<_i10.QuranSessionInterface>(),
@@ -166,9 +172,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i29.ChooseReciterUseCase>(
       () => _i29.ChooseReciterUseCase(gh<_i10.QuranSessionInterface>()),
-    );
-    gh.factory<_i437.ChooseWholeUseCase>(
-      () => _i437.ChooseWholeUseCase(gh<_i10.QuranSessionInterface>()),
     );
     gh.factory<_i538.ControlReadingUseCase>(
       () => _i538.ControlReadingUseCase(gh<_i10.QuranSessionInterface>()),

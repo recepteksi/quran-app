@@ -169,8 +169,12 @@ class ReaderCubit extends Cubit<ReaderState> {
     _refresh();
   }
 
-  Future<void> chooseWhole(int surah, {required int ayah}) async {
-    await _chooseWhole(surah, ayah: ayah);
+  Future<void> chooseWhole(
+    int surah, {
+    required int ayah,
+    int juz = ValueConstants.zero,
+  }) async {
+    await _chooseWhole(surah, ayah: ayah, juz: juz);
     _refresh();
   }
 

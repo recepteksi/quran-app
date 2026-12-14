@@ -90,7 +90,7 @@ class TestApp {
     ControlReadingUseCase(session),
     ChooseReciterUseCase(session),
     ChoosePassageUseCase(session),
-    ChooseWholeUseCase(session),
+    ChooseWholeUseCase(session, settings),
     ManageVoiceUseCase(session, settings),
     SetVolumeUseCase(session, settings),
     SetSpeedUseCase(session, settings),
