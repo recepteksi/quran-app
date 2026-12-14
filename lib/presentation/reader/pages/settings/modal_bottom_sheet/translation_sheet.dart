@@ -12,7 +12,7 @@ import 'package:quran_app/presentation/base/ui/values/l10n/generated/app_localiz
 import 'package:quran_app/presentation/base/ui/widgets/text/app_text.dart';
 
 /// Picks the meal: the bundled one first, then quran.com's translations
-/// (the app language's own on top), fetched when the sheet opens. Offline
+/// in the app language only, fetched when the sheet opens. Offline
 /// it says the list needs the internet. Scrolls; never taller than the
 /// window.
 class TranslationSheet extends StatelessWidget {
@@ -86,7 +86,7 @@ class TranslationSheet extends StatelessWidget {
               )
             else
               for (final TranslationOptionReadModel o in state.translations)
-                tile(o.id, o.name, o.language),
+                tile(o.id, o.name, null),
           ],
         ),
       );

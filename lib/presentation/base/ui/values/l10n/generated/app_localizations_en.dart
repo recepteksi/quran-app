@@ -109,16 +109,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
-  String get barRead => 'Surah';
-
-  @override
-  String get barReader => 'Reader';
-
-  @override
-  String get barDownloads => 'Download';
-
-  @override
-  String get barSettings => 'Settings';
+  String get menu => 'Menu';
 
   @override
   String get language => 'Language';

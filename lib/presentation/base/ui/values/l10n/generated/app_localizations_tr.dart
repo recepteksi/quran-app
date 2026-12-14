@@ -109,16 +109,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settings => 'Ayarlar';
 
   @override
-  String get barRead => 'Sure';
-
-  @override
-  String get barReader => 'Okuyan';
-
-  @override
-  String get barDownloads => 'İndir';
-
-  @override
-  String get barSettings => 'Ayarlar';
+  String get menu => 'Menü';
 
   @override
   String get language => 'Dil';
@@ -441,7 +432,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get translation => 'Meal';
 
   @override
-  String get builtInMeal => 'Diyanet İşleri (uygulamayla gelen)';
+  String get builtInMeal =>
+      'Diyanet İşleri · Kur\'an Yolu Meali (uygulamayla gelen)';
 
   @override
   String get translationsOffline => 'Diğer mealler için internet gerekli.';
