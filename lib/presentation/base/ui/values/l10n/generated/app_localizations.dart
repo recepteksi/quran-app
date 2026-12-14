@@ -248,29 +248,11 @@ abstract class AppLocalizations {
   /// **'Ayarlar'**
   String get settings;
 
-  /// No description provided for @barRead.
+  /// No description provided for @menu.
   ///
   /// In tr, this message translates to:
-  /// **'Sure'**
-  String get barRead;
-
-  /// No description provided for @barReader.
-  ///
-  /// In tr, this message translates to:
-  /// **'Okuyan'**
-  String get barReader;
-
-  /// No description provided for @barDownloads.
-  ///
-  /// In tr, this message translates to:
-  /// **'İndir'**
-  String get barDownloads;
-
-  /// No description provided for @barSettings.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ayarlar'**
-  String get barSettings;
+  /// **'Menü'**
+  String get menu;
 
   /// No description provided for @language.
   ///
@@ -863,7 +845,7 @@ abstract class AppLocalizations {
   /// No description provided for @builtInMeal.
   ///
   /// In tr, this message translates to:
-  /// **'Diyanet İşleri (uygulamayla gelen)'**
+  /// **'Diyanet İşleri · Kur\'an Yolu Meali (uygulamayla gelen)'**
   String get builtInMeal;
 
   /// No description provided for @translationsOffline.

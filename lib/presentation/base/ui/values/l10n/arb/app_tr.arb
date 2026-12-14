@@ -114,10 +114,7 @@
     }
   },
   "settings": "Ayarlar",
-  "barRead": "Sure",
-  "barReader": "Okuyan",
-  "barDownloads": "İndir",
-  "barSettings": "Ayarlar",
+  "menu": "Menü",
   "language": "Dil",
   "langTurkish": "Türkçe",
   "langEnglish": "English",
@@ -282,7 +279,7 @@
     }
   },
   "translation": "Meal",
-  "builtInMeal": "Diyanet İşleri (uygulamayla gelen)",
+  "builtInMeal": "Diyanet İşleri · Kur'an Yolu Meali (uygulamayla gelen)",
   "translationsOffline": "Diğer mealler için internet gerekli.",
   "clearSearch": "Temizle"
 }

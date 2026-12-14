@@ -20,7 +20,7 @@ import 'package:quran_app/presentation/base/ui/widgets/text/app_text.dart';
 import 'package:quran_app/presentation/base/ui/widgets/tiles/app_choice_tile.dart';
 import 'package:quran_sync/quran_sync.dart';
 
-/// Speed and the repeater, in one sheet. The repeater loops nothing, this
+/// Volume, speed and the repeater, in one sheet. The repeater loops nothing, this
 /// ayah (N times each, then the next: for memorising), a range of the
 /// surah or passage being read (slider and one-ayah steps for long
 /// surahs), or all of it; with a count and a silence before each repeat.
@@ -87,6 +87,24 @@ class _ListeningSheetState extends State<ListeningSheet> {
               icon: Icons.close,
               tooltip: t.close,
               onPressed: () => Navigator.of(context).pop(),
+            ),
+          ],
+        ),
+        _title(t.volume),
+        Row(
+          children: <Widget>[
+            Icon(
+              state.volume == ValueConstants.zeroDouble
+                  ? Icons.volume_off
+                  : Icons.volume_up,
+              size: AppSizes.iconControl,
+              color: AppPalette.muted,
+            ),
+            Expanded(
+              child: Semantics(
+                label: t.volume,
+                child: Slider(value: state.volume, onChanged: cubit.setVolume),
+              ),
             ),
           ],
         ),

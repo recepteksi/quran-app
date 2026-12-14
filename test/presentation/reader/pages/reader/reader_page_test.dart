@@ -7,6 +7,7 @@ import 'package:quran_app/presentation/reader/pages/reader/modal_bottom_sheet/li
 import 'package:quran_sync/quran_sync.dart';
 
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/reader_menu.dart';
 import '../../../../helpers/screens.dart';
 import '../../../../helpers/test_app.dart';
 
@@ -39,17 +40,14 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('İsmail Biçer'), findsOneWidget);
+      // One bar only: what is read and by whom are in the menu.
+      expect(find.text('İsmail Biçer'), findsNothing);
       expect(find.byIcon(Icons.play_arrow), findsOneWidget);
-      // The top bar names its buttons where there is room; icons alone on
-      // a narrow phone.
-      expect(
-        find.text('İndir'),
-        screen.value.width >= 640 ? findsOneWidget : findsNothing,
-      );
       await tester.tap(find.byIcon(Icons.play_arrow));
       await tester.pump();
       expect(app.player.startedPaused, isFalse);
+      await openReaderMenu(tester);
+      expect(find.text('İsmail Biçer'), findsOneWidget);
       await tester.tap(find.byIcon(Icons.record_voice_over_outlined));
       await tester.pumpAndSettle();
       expect(find.text('Tayyar Altıkulaç'), findsOneWidget);
@@ -59,9 +57,13 @@ void main() {
       // The listening sheet: speed and the repeater, reachable on every window.
       await tester.tap(find.byTooltip('Dinleme'));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(inSheet('1,5×'));
+      await tester.pumpAndSettle();
       await tester.tap(inSheet('1,5×'));
       await tester.pumpAndSettle();
       expect(app.player.speed.value, 1.5);
+      await tester.ensureVisible(inSheet('Bu ayet'));
+      await tester.pumpAndSettle();
       await tester.tap(inSheet('Bu ayet'));
       await tester.pumpAndSettle();
       expect(app.player.repeat.value?.mode, QuranRepeatMode.ayah);
@@ -95,27 +97,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(ListeningSheet), findsNothing);
 
-      // The speed button on the controls shows the speed; a tap opens every
-      // speed to choose from (0.5× to 2×), a choice closes the list.
-      final Finder speed = find.descendant(
-        of: find.byTooltip('Okuma hızı'),
-        matching: find.text('1,5×'),
+      // The volume is in the same sheet.
+      await tester.tap(find.byTooltip('Dinleme'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byType(ListeningSheet),
+          matching: find.byType(Slider),
+        ),
+        findsWidgets,
       );
-      expect(speed, findsOneWidget, reason: 'the speed on the controls');
-      await tester.tap(speed);
+      await tester.tapAt(const Offset(4, 4));
       await tester.pumpAndSettle();
-      final Finder menu = find.byType(MenuItemButton);
-      expect(menu, findsNWidgets(6), reason: 'six speeds to choose from');
-      await tester.tap(find.widgetWithText(MenuItemButton, '2×'));
-      await tester.pumpAndSettle();
-      expect(app.player.speed.value, 2);
-      expect(menu, findsNothing, reason: 'the list closes after a choice');
-      await tester.tap(find.text('2×'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(MenuItemButton, '0,5×'));
-      await tester.pumpAndSettle();
-      expect(app.player.speed.value, 0.5);
-      expect(find.text('0,5×'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.runAsync(cubit.close);
     });

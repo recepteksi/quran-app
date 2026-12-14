@@ -5,6 +5,7 @@ import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
 import 'package:quran_app/presentation/quran_app.dart';
 
 import '../../../../helpers/fakes.dart';
+import '../../../../helpers/reader_menu.dart';
 import '../../../../helpers/screens.dart';
 import '../../../../helpers/test_app.dart';
 
@@ -31,6 +32,8 @@ void main() {
         BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
       );
       await tester.pump();
+
+      await openReaderMenu(tester);
 
       await tester.tap(find.byIcon(Icons.download_outlined));
       await tester.pumpAndSettle();
