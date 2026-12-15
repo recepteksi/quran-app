@@ -44,8 +44,17 @@ class RecordingPlayer extends QuranPlayer {
     rangeIndex.value = start;
   }
 
+  /// The reading reaches [ayah] of queue entry [i].
+  void reach(int i, int ayah) {
+    rangeIndex.value = i;
+    position.value = ReadingPosition(queue[i].surah, ayah);
+  }
+
   @override
-  Future<void> jumpTo(int i) async => jumped = i;
+  Future<void> jumpTo(int i) async {
+    jumped = i;
+    reach(i, queue[i].from);
+  }
 
   @override
   Future<void> stop() async {}

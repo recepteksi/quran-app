@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:quran_app/core/constants/char_constants.dart';
 import 'package:quran_app/domain/quran/enums/repeat_mode_enum.dart';
 import 'package:quran_app/domain/quran/interfaces/quran_session_interface.dart';
@@ -18,12 +20,18 @@ import 'package:quran_sync/quran_sync.dart';
 /// The first reader (Altıkulaç, the default) reads what the chosen one
 /// lacks. Browsers that play Opus fetch the Opus file into memory (Drive
 /// refuses `<audio src>`); iPhone and Mac fetch it into a small cache (their
-/// player cannot open a Drive link). Streaming waits for `isOnline`. In the whole
-/// Quran each surah reached is saved, so the reading goes on from there
-/// after a restart. Without the text (`AppModule` could not load it) the
+/// player cannot open a Drive link). Streaming waits for `isOnline`. Without the text (`AppModule` could not load it) the
 /// session is not [available]. Juz starts come from [QuranDivisions] (none
 /// when they could not be loaded); translations from quran.com through
 /// [QuranTranslations] (the bundled meal when offline).
+///
+/// Every ayah reached is saved (whole Quran and passages), so the reading goes
+/// on from there after the app is closed or the power goes. [start] trims the
+/// queue entry it begins in to that ayah ([_entire] = the untrimmed one, put
+/// back when the reading leaves it); [previousAyah] and [restart] reach the
+/// ayahs before it. Between a choice and [start] nothing is saved
+/// ([_following]): the old reading may still move. A range repeat
+/// begins at its first ayah.
 class QuranSessionService implements QuranSessionInterface {
   QuranSessionService(
     this._settings,
@@ -47,7 +55,8 @@ class QuranSessionService implements QuranSessionInterface {
     if (DeviceBridge.fetchesWhole()) {
       this.player.resolveOnline = _inMemory;
     }
-    this.player.rangeIndex.addListener(_saveProgress);
+    this.player.rangeIndex.addListener(_onRange);
+    this.player.position.addListener(_savePlace);
     if (available) applyTranslation();
   }
 
@@ -71,6 +80,9 @@ class QuranSessionService implements QuranSessionInterface {
   final Map<String, List<Passage>> _passages = <String, List<Passage>>{};
   List<AyahRange> _queue = const <AyahRange>[];
   List<int> _owner = const <int>[];
+  int _trimmed = 0;
+  AyahRange? _entire;
+  bool _following = false;
 
   AppSettingsReadModel get _s => _settings.read();
 
@@ -94,6 +106,17 @@ class QuranSessionService implements QuranSessionInterface {
           gapMs: s.repeatGap * SettingsRules.msPerSecond,
         ),
       );
+    final AyahRange? entire = _entire;
+    final int i = player.rangeIndex.value;
+    if (entire != null &&
+        i == _trimmed &&
+        s.repeat == RepeatModeEnum.range &&
+        s.repeatSurah == entire.surah &&
+        s.repeatFrom < _queue[i].from) {
+      _untrim();
+      _startAt(i, s.repeatFrom);
+      unawaited(player.jumpTo(i));
+    }
   }
 
   Future<List<int>> _wordCounts(AyahRange r) async => <int>[
@@ -162,6 +185,7 @@ class QuranSessionService implements QuranSessionInterface {
     final List<AyahRange> queue = <AyahRange>[];
     final List<int> owner = <int>[];
     int start = 0;
+    int from = SettingsRules.firstAyah;
     if (whole) {
       final int first = s.surah.clamp(
         SettingsRules.firstSurah,
@@ -173,15 +197,12 @@ class QuranSessionService implements QuranSessionInterface {
       );
       for (final SurahInfo surah in text.surahs) {
         queue.add(
-          AyahRange(
-            surah.number,
-            surah.number == first ? ayah : SettingsRules.firstAyah,
-            surah.ayahCount,
-          ),
+          AyahRange(surah.number, SettingsRules.firstAyah, surah.ayahCount),
         );
         owner.add(surah.number);
       }
       start = first - 1;
+      from = ayah;
     } else {
       final int first = _passageIndex;
       for (int k = 0; k < passages.length; k++) {
@@ -191,9 +212,24 @@ class QuranSessionService implements QuranSessionInterface {
           owner.add(i);
         }
       }
+      final int at = passages[first].ranges.indexWhere(
+        (AyahRange r) => r.contains(s.surah, s.ayah),
+      );
+      if (at >= 0) {
+        start = at;
+        from = s.ayah;
+      }
+    }
+    if (s.repeat == RepeatModeEnum.range &&
+        s.repeatSurah == queue[start].surah &&
+        from >= s.repeatFrom &&
+        from <= s.repeatTo) {
+      from = s.repeatFrom;
     }
     _queue = queue;
     _owner = owner;
+    _startAt(start, from);
+    _following = true;
     await player.play(
       queue,
       reciterId: reciter?.id ?? CharConstants.empty,
@@ -210,20 +246,66 @@ class QuranSessionService implements QuranSessionInterface {
       i--;
     }
     if (player.userPaused.value) player.togglePause();
+    if (i == _trimmed) _untrim();
     await player.jumpTo(i);
   }
 
-  void _saveProgress() {
+  @override
+  AyahRange? get currentRange => player.rangeIndex.value == _trimmed
+      ? (player.isActive ? _entire : null) ?? player.currentRange
+      : player.currentRange;
+
+  void _startAt(int index, int ayah) {
+    final AyahRange r = _queue[index];
+    _trimmed = index;
+    _entire = ayah > r.from && ayah <= r.to ? r : null;
+    if (_entire != null) _queue[index] = AyahRange(r.surah, ayah, r.to);
+  }
+
+  void _onRange() {
+    if (player.rangeIndex.value != _trimmed) _untrim();
+    _savePlace();
+  }
+
+  void _untrim() {
+    final AyahRange? entire = _entire;
+    if (entire == null) return;
+    _queue[_trimmed] = entire;
+    _entire = null;
+  }
+
+  void _savePlace() {
+    final ReadingPosition? p = player.position.value;
     final int i = player.rangeIndex.value;
-    if (!whole || i >= _queue.length) return;
-    final int surah = _queue[i].surah;
-    if (surah != _s.surah) {
-      _settings.write(_s.copyWith(surah: surah, ayah: SettingsRules.firstAyah));
+    if (!_following || p == null || i >= _queue.length) return;
+    if (!_queue[i].contains(p.surah, p.ayah)) return;
+    final AppSettingsReadModel s = _s;
+    final int passage = whole ? s.passage : _owner[i];
+    if (s.surah == p.surah && s.ayah == p.ayah && s.passage == passage) {
+      return;
     }
+    _settings.write(s.copyWith(passage: passage, surah: p.surah, ayah: p.ayah));
+  }
+
+  @override
+  Future<void> previousAyah() async {
+    final ReadingPosition? p = player.position.value;
+    final int i = player.rangeIndex.value;
+    if (p == null ||
+        _entire == null ||
+        i != _trimmed ||
+        p.ayah > _queue[i].from) {
+      player.previousAyah();
+      return;
+    }
+    _untrim();
+    _startAt(i, p.ayah - 1);
+    await player.jumpTo(i);
   }
 
   @override
   void chooseReciter(String id) {
+    _following = false;
     final AppSettingsReadModel s = _s;
     final Reciter? next = catalog.reciter(id);
     if (whole || next == null) {
@@ -247,12 +329,21 @@ class QuranSessionService implements QuranSessionInterface {
   }
 
   @override
-  void choosePassage(int index) => _settings.write(_s.copyWith(passage: index));
+  void choosePassage(int index) {
+    _following = false;
+    final AyahRange first = passages[index].ranges.first;
+    _settings.write(
+      _s.copyWith(passage: index, surah: first.surah, ayah: first.from),
+    );
+  }
 
   @override
-  void chooseWhole(int surah, {required int ayah}) => _settings.write(
-    _s.copyWith(passage: SettingsRules.wholeQuran, surah: surah, ayah: ayah),
-  );
+  void chooseWhole(int surah, {required int ayah}) {
+    _following = false;
+    _settings.write(
+      _s.copyWith(passage: SettingsRules.wholeQuran, surah: surah, ayah: ayah),
+    );
+  }
 
   @override
   int get juzCount => _divisions?.juzCount ?? QuranRules.noJuz;

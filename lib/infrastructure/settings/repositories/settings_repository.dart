@@ -20,7 +20,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The saved choices in the platform's key-value store (a file on devices,
 /// localStorage on the web). Until a language is chosen, the device's is
 /// used when it is Turkish, else English. A value that is not one of the
-/// offered choices (an old or broken entry) reads as the default.
+/// offered choices (an old or broken entry) reads as the default. Only what
+/// changed is written: the place in the reading is saved at every ayah.
 @LazySingleton(as: SettingsRepositoryInterface)
 final class SettingsRepository extends BaseRepository
     implements SettingsRepositoryInterface {
@@ -73,6 +74,12 @@ final class SettingsRepository extends BaseRepository
     final T? v = _get<T>(key);
     return v != null && offered.contains(v) ? v : fallback;
   }
+
+  Future<bool> _put<T extends Object>(
+    String key,
+    T value,
+    Future<bool> Function(String key, T value) set,
+  ) => _prefs.get(key) == value ? Future<bool>.value(true) : set(key, value);
 
   int _ayahOf(String key) => (_get<int>(key) ?? SettingsRules.firstAyah).clamp(
     SettingsRules.firstAyah,
@@ -157,29 +164,29 @@ final class SettingsRepository extends BaseRepository
           if (reciter == null)
             _prefs.remove(_reciter)
           else
-            _prefs.setString(_reciter, reciter),
-          _prefs.setString(_languageKey, s.language.name),
-          _prefs.setInt(_passage, s.passage),
-          _prefs.setInt(_surah, s.surah),
-          _prefs.setInt(_ayah, s.ayah),
-          _prefs.setDouble(_volume, s.volume),
-          _prefs.setString(_speed, s.speed.name),
-          _prefs.setString(_repeat, s.repeat.name),
-          _prefs.setInt(_repeatTimes, s.repeatTimes),
-          _prefs.setInt(_repeatGap, s.repeatGap),
-          _prefs.setInt(_repeatSurah, s.repeatSurah),
-          _prefs.setInt(_repeatFrom, s.repeatFrom),
-          _prefs.setInt(_repeatTo, s.repeatTo),
-          _prefs.setString(_colors, s.colors.name),
-          _prefs.setString(_background, s.background.name),
-          _prefs.setDouble(_textScale, s.textScale),
-          _prefs.setDouble(_arabicScale, s.arabicScale),
-          _prefs.setBool(_showMeal, s.showMeal),
-          _prefs.setBool(_followWords, s.followWords),
-          _prefs.setInt(_translation, s.translation),
-          _prefs.setString(_translationName, s.translationName),
-          _prefs.setInt(_juz, s.juz),
-          _prefs.setString(_photo, s.photo),
+            _put(_reciter, reciter, _prefs.setString),
+          _put(_languageKey, s.language.name, _prefs.setString),
+          _put(_passage, s.passage, _prefs.setInt),
+          _put(_surah, s.surah, _prefs.setInt),
+          _put(_ayah, s.ayah, _prefs.setInt),
+          _put(_volume, s.volume, _prefs.setDouble),
+          _put(_speed, s.speed.name, _prefs.setString),
+          _put(_repeat, s.repeat.name, _prefs.setString),
+          _put(_repeatTimes, s.repeatTimes, _prefs.setInt),
+          _put(_repeatGap, s.repeatGap, _prefs.setInt),
+          _put(_repeatSurah, s.repeatSurah, _prefs.setInt),
+          _put(_repeatFrom, s.repeatFrom, _prefs.setInt),
+          _put(_repeatTo, s.repeatTo, _prefs.setInt),
+          _put(_colors, s.colors.name, _prefs.setString),
+          _put(_background, s.background.name, _prefs.setString),
+          _put(_textScale, s.textScale, _prefs.setDouble),
+          _put(_arabicScale, s.arabicScale, _prefs.setDouble),
+          _put(_showMeal, s.showMeal, _prefs.setBool),
+          _put(_followWords, s.followWords, _prefs.setBool),
+          _put(_translation, s.translation, _prefs.setInt),
+          _put(_translationName, s.translationName, _prefs.setString),
+          _put(_juz, s.juz, _prefs.setInt),
+          _put(_photo, s.photo, _prefs.setString),
         ]);
         return s;
       }, const StorageFailure(FailureMessageKey.storage));
