@@ -356,7 +356,7 @@ class ReaderCubit extends Cubit<ReaderState> {
         playing: p.isActive && !p.userPaused.value && !p.needsGesture.value,
         volume: p.volume.value,
         settings: s,
-        range: p.currentRange,
+        range: _quran.currentRange,
         notice: _notice(p, chosen, heard),
         standInName: heard?.name(_quran.lang) ?? CharConstants.empty,
         readers: <ReaderOptionReadModel>[

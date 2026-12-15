@@ -8,8 +8,10 @@ import 'package:quran_sync/quran_sync.dart';
 /// [passages] are the chosen reader's own passage recordings; [whole] is
 /// true when the whole Quran is read (chosen, or the reader has no
 /// passages). [start] reads the chosen passage (then the next ones) or the
-/// whole Quran from the chosen surah; `paused` shows the first ayah and
-/// waits. [restart] goes back to the start of the current passage or surah.
+/// whole Quran from the ayah last reached; `paused` shows it and waits.
+/// [restart] goes back to the start of the current passage or surah,
+/// [previousAyah] one ayah. [currentRange] is the surah or passage part being
+/// read, whole, also when the reading started inside it.
 /// [titleOf] names what queue entry `index` belongs to; [choiceName] names
 /// the current choice. Choosing another reader keeps the passage when they
 /// recorded it too; else the whole Quran is read from where it starts.
@@ -50,6 +52,10 @@ abstract interface class QuranSessionInterface {
   Future<void> start({required bool paused});
 
   Future<void> restart();
+
+  Future<void> previousAyah();
+
+  AyahRange? get currentRange;
 
   void chooseReciter(String id);
 
