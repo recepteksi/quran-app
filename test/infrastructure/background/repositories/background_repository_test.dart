@@ -43,10 +43,10 @@ void main() {
     await repo.preview(blue);
     expect(photos.downloads, 1);
     expect(await repo.save(blue), isTrue);
-    expect(repo.saved('blue'), isNotNull);
+    expect(await repo.saved('blue'), isNotNull);
     repo.clear();
     expect(photos.files, isEmpty);
-    expect(repo.saved('blue'), isNull);
+    expect(await repo.saved('blue'), isNull);
   });
 
   test('clear keeps the photo in use', () async {
@@ -54,8 +54,8 @@ void main() {
     final BackgroundOptionReadModel blue = (await repo.catalog()).single;
     await repo.save(blue);
     photos.files['other-s.jpg'] = photos.files['blue-l.jpg']!;
-    repo.clear(keep: 'blue');
+    repo.clear(keep: <String>{'blue'});
     expect(photos.files.keys.toSet(), <String>{'blue-l.jpg', 'blue-p.jpg'});
-    expect(repo.saved('blue'), isNotNull);
+    expect(await repo.saved('blue'), isNotNull);
   });
 }

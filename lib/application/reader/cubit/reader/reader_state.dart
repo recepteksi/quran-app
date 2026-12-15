@@ -31,7 +31,8 @@ final class ReaderUnavailableState extends ReaderState {
 /// [photo] is the background photo in use (null: the built-in background);
 /// [photoChoices] the site's photos, [photoSaving] the id being downloaded,
 /// [photoFailed] the id whose download failed last, [photoListLoading] while
-/// the list is fetched; the previews are on the
+/// the list is fetched, [photoDownload] how many photos are on the device
+/// (null until the download of them all began); the previews are on the
 /// cubit (`ReaderCubit.photoPreviews`), so the state never holds their bytes.
 /// [juzStarts] is where each juz begins (empty when unknown). [results] are
 /// the ayahs found for [searchQuery] ([searching] while it runs);
@@ -79,6 +80,7 @@ final class ReaderReadyState extends ReaderState {
     required this.photoSaving,
     required this.photoFailed,
     required this.photoListLoading,
+    required this.photoDownload,
   });
 
   final QuranText text;
@@ -118,6 +120,7 @@ final class ReaderReadyState extends ReaderState {
   final String? photoSaving;
   final String? photoFailed;
   final bool photoListLoading;
+  final BackgroundDownloadReadModel? photoDownload;
 
   int ayahCount(int surah) => text.ayahCount(surah);
 
@@ -157,5 +160,6 @@ final class ReaderReadyState extends ReaderState {
     photoSaving,
     photoFailed,
     photoListLoading,
+    photoDownload,
   ];
 }

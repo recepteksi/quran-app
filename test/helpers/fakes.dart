@@ -182,7 +182,7 @@ class FakePhotoFiles implements PhotoFilesInterface {
       catalog ?? (throw StateError('offline'));
 
   @override
-  Uint8List? read(String name) => files[name];
+  Future<Uint8List?> read(String name) async => files[name];
 
   @override
   Future<void> download(String url, String name) async {
@@ -196,9 +196,6 @@ class FakePhotoFiles implements PhotoFilesInterface {
 
   @override
   Iterable<String> names() => files.keys.toList();
-
-  @override
-  void clear() => files.clear();
 }
 
 /// The smallest real picture (a 1×1 PNG), so pictures decode in tests.

@@ -129,7 +129,7 @@
   "clearSearch": "Clear",
   "photos": "Photo",
   "photosTitle": "Photo background",
-  "photosHelp": "Photos are downloaded when chosen; the app carries none.",
+  "photosHelp": "Photos are downloaded once when this page opens (about 40 MB), then open without the internet.",
   "photoNone": "No photo",
   "photoMosques": "Mosques",
   "photoInteriors": "Mosque interiors",
@@ -138,6 +138,10 @@
   "photoOther": "Other",
   "photosLoading": "Loading photos…",
   "photosOffline": "The photo list needs the internet.",
+  "photosUpdate": "Update photos",
+  "photosDownloading": "Downloading photos: {done} / {total}",
+  "photosReady": "All {total} photos are on this device; they open without the internet.",
+  "photosPartly": "{done} / {total} photos are on this device. Connect to the internet and choose \"Update photos\" for the rest.",
   "photosClear": "Delete downloaded backgrounds",
   "photoFailed": "Could not download {name}. Check the internet connection."
 }

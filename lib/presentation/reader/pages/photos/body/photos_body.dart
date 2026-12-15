@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/application/reader/cubit/reader/reader_cubit.dart';
 import 'package:quran_app/domain/background/enums/background_category_enum.dart';
+import 'package:quran_app/domain/background/read_models/background_download_read_model.dart';
 import 'package:quran_app/domain/background/read_models/background_option_read_model.dart';
 import 'package:quran_app/domain/settings/enums/app_language_enum.dart';
 import 'package:quran_app/presentation/base/ui/values/app_button_kind_enum.dart';
@@ -12,6 +13,7 @@ import 'package:quran_app/presentation/base/ui/values/app_sizes.dart';
 import 'package:quran_app/presentation/base/ui/values/app_spacing.dart';
 import 'package:quran_app/presentation/base/ui/values/l10n/generated/app_localizations.dart';
 import 'package:quran_app/presentation/base/ui/values/l10n/photo_category_copy.dart';
+import 'package:quran_app/presentation/base/ui/values/l10n/photo_download_copy.dart';
 import 'package:quran_app/presentation/base/ui/widgets/app_bar/app_app_bar.dart';
 import 'package:quran_app/presentation/base/ui/widgets/buttons/app_button.dart';
 import 'package:quran_app/presentation/base/ui/widgets/scaffold/app_scaffold.dart';
@@ -20,9 +22,9 @@ import 'package:quran_app/presentation/reader/pages/photos/widgets/photo_grid.da
 import 'package:quran_app/presentation/reader/pages/photos/widgets/photo_section_title.dart';
 import 'package:quran_app/presentation/reader/pages/photos/widgets/photo_tile.dart';
 
-/// What the photos are, "No photo", then the site's photos grouped by
+/// What the photos are and how many are on the device, "No photo", then the site's photos grouped by
 /// subject (a note while the list loads or when it needs the internet), a
-/// line when the last download failed, and "Delete downloaded
+/// line when the last download failed, "Update photos" and "Delete downloaded
 /// backgrounds". The page shows the chosen photo behind it.
 class PhotosBody extends StatelessWidget {
   const PhotosBody({required this.state, super.key});
@@ -58,6 +60,14 @@ class PhotosBody extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.l),
             children: <Widget>[
               AppText(t.photosHelp, style: muted),
+              if (state.photoDownload case final BackgroundDownloadReadModel d)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.s),
+                  child: AppText(
+                    photoDownloadCopy(t, d),
+                    style: TextStyle(color: AppPalette.accent),
+                  ),
+                ),
               const SizedBox(height: AppSpacing.m),
               PhotoGrid(
                 tiles: <Widget>[
@@ -107,6 +117,14 @@ class PhotosBody extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: AppSpacing.xl),
+              AppButton(
+                label: t.photosUpdate,
+                kind: AppButtonKindEnum.tonal,
+                onPressed: busy || state.photoListLoading
+                    ? null
+                    : cubit.updatePhotos,
+              ),
+              const SizedBox(height: AppSpacing.s),
               AppButton(
                 label: t.photosClear,
                 kind: AppButtonKindEnum.tonal,

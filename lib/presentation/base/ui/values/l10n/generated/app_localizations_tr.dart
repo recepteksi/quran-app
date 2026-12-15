@@ -449,7 +449,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get photosHelp =>
-      'Fotoğraflar internetten seçildiğinde indirilir; uygulamada yer kaplamaz.';
+      'Fotoğraflar bu sayfa açılınca bir kez indirilir (yaklaşık 40 MB), sonra internetsiz de açılır.';
 
   @override
   String get photoNone => 'Fotoğraf yok';
@@ -474,6 +474,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get photosOffline => 'Fotoğraf listesi için internet gerekli.';
+
+  @override
+  String get photosUpdate => 'Fotoğrafları güncelle';
+
+  @override
+  String photosDownloading(int done, int total) {
+    return 'Fotoğraflar indiriliyor: $done / $total';
+  }
+
+  @override
+  String photosReady(int total) {
+    return '$total fotoğrafın hepsi bu cihazda; internetsiz de açılır.';
+  }
+
+  @override
+  String photosPartly(int done, int total) {
+    return '$done / $total fotoğraf bu cihazda. Kalanlar için internete bağlanıp \"Fotoğrafları güncelle\" seçin.';
+  }
 
   @override
   String get photosClear => 'İndirilen zeminleri sil';

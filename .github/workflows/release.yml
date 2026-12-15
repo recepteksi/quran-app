@@ -264,8 +264,17 @@ jobs:
           auth=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8"
                 -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           archive="$RUNNER_TEMP/Runner-$PLATFORM.xcarchive"
+          # Only the export signs (cloud-managed distribution certificate). A development-signed
+          # archive would make a new certificate on every runner until the account's limit is
+          # reached. iOS: unsigned; macOS: ad hoc, which keeps the sandbox entitlements.
+          if [ "$PLATFORM" = ios ]; then
+            signing=(CODE_SIGNING_ALLOWED=NO)
+          else
+            signing=(CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=-)
+          fi
           xcodebuild -workspace "$PLATFORM/Runner.xcworkspace" -scheme Runner -configuration Release \
-            -archivePath "$archive" archive "${auth[@]}" | tail -n 30
+            -destination "generic/platform=$([ "$PLATFORM" = ios ] && echo iOS || echo macOS)" \
+            -archivePath "$archive" archive "${signing[@]}" | tail -n 30
           xcodebuild -exportArchive -archivePath "$archive" \
             -exportOptionsPlist "$PLATFORM/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export-$PLATFORM" \
             "${auth[@]}" | tail -n 30
@@ -280,6 +289,31 @@ jobs:
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+
+  apple-texts:
+    name: App Store texts (What's New, What to Test)
+    needs: [version, apple]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      # One wait, one look (no polling): Apple lists an uploaded build after a few minutes.
+      - name: Give Apple time to list the build
+        run: sleep 600
+      - name: Fill the texts from distribution/whatsnew
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_FILE: ${{ runner.temp }}/asc.p8
+          BUNDLE_ID: com.recep.quranApp
+          NAME: ${{ needs.version.outputs.name }}
+          BUILD: ${{ needs.version.outputs.number }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$ASC_KEY" > "$ASC_KEY_FILE"
+          trap 'rm -f "$ASC_KEY_FILE"' EXIT
+          ruby tool/app_store_notes.rb
 
   github-release:
     name: GitHub release

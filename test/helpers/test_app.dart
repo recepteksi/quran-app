@@ -2,9 +2,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:quran_app/application/background/use_cases/choose_background_use_case.dart';
 import 'package:quran_app/application/background/use_cases/clear_backgrounds_use_case.dart';
+import 'package:quran_app/application/background/use_cases/download_backgrounds_use_case.dart';
 import 'package:quran_app/application/background/use_cases/list_backgrounds_use_case.dart';
 import 'package:quran_app/application/background/use_cases/load_background_preview_use_case.dart';
 import 'package:quran_app/application/background/use_cases/read_background_use_case.dart';
+import 'package:quran_app/application/background/use_cases/update_backgrounds_use_case.dart';
 import 'package:quran_app/application/device/use_cases/open_auto_start_permission_use_case.dart';
 import 'package:quran_app/application/device/use_cases/read_auto_start_use_case.dart';
 import 'package:quran_app/application/device/use_cases/set_auto_start_use_case.dart';
@@ -126,6 +128,8 @@ class TestApp {
     ChooseBackgroundUseCase(backgrounds, settings),
     ReadBackgroundUseCase(backgrounds, settings),
     ClearBackgroundsUseCase(backgrounds, settings),
+    DownloadBackgroundsUseCase(backgrounds),
+    UpdateBackgroundsUseCase(backgrounds, settings),
   );
 }
 
