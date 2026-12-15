@@ -1,6 +1,6 @@
 # History
 
-## 2026-12-15 — The reading goes on from the ayah reached (not released)
+## 2026-12-15 — The reading goes on from the ayah reached (1.6.0)
 - Every ayah reached is saved (whole Quran and passages), not only the surah: the app reopens there,
   paused. ⏮ and "restart" still reach the ayahs before it, and the repeater can use the whole surah; a
   range repeat begins at its first ayah. Settings writes only what changed. Checked on an emulator
