@@ -26,7 +26,7 @@ final class ControlReadingUseCase {
       case ReadingControlEnum.nextAyah:
         p.nextAyah();
       case ReadingControlEnum.previousAyah:
-        p.previousAyah();
+        await _quran.previousAyah();
       case ReadingControlEnum.restart:
         await _quran.restart();
     }
