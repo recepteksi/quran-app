@@ -12,7 +12,7 @@ final class ReadBackgroundUseCase {
   final BackgroundRepositoryInterface _backgrounds;
   final SettingsRepositoryInterface _settings;
 
-  BackgroundImagesReadModel? call() {
+  Future<BackgroundImagesReadModel?> call() async {
     final String id = _settings.read().photo;
     return id.isEmpty ? null : _backgrounds.saved(id);
   }

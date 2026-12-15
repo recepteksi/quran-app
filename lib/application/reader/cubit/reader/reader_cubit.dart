@@ -6,9 +6,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:quran_app/application/background/use_cases/choose_background_use_case.dart';
 import 'package:quran_app/application/background/use_cases/clear_backgrounds_use_case.dart';
+import 'package:quran_app/application/background/use_cases/download_backgrounds_use_case.dart';
 import 'package:quran_app/application/background/use_cases/list_backgrounds_use_case.dart';
 import 'package:quran_app/application/background/use_cases/load_background_preview_use_case.dart';
 import 'package:quran_app/application/background/use_cases/read_background_use_case.dart';
+import 'package:quran_app/application/background/use_cases/update_backgrounds_use_case.dart';
 import 'package:quran_app/application/device/use_cases/open_auto_start_permission_use_case.dart';
 import 'package:quran_app/application/device/use_cases/read_auto_start_use_case.dart';
 import 'package:quran_app/application/device/use_cases/set_auto_start_use_case.dart';
@@ -31,6 +33,7 @@ import 'package:quran_app/application/update/use_cases/check_update_use_case.dar
 import 'package:quran_app/core/constants/char_constants.dart';
 import 'package:quran_app/core/constants/value_constants.dart';
 import 'package:quran_app/core/failure/failure.dart';
+import 'package:quran_app/domain/background/read_models/background_download_read_model.dart';
 import 'package:quran_app/domain/background/read_models/background_images_read_model.dart';
 import 'package:quran_app/domain/background/read_models/background_option_read_model.dart';
 import 'package:quran_app/domain/device/read_models/auto_start_read_model.dart';
@@ -67,8 +70,10 @@ part 'reader_state.dart';
 /// (a newer query wins over a slower older one); [loadTranslations] fetches
 /// quran.com's list once, [chooseTranslation] shows one in place of the
 /// bundled meal. [openPhotos] reads the site's background photos and fetches
-/// their previews (kept on the device, [photoPreviews]); [choosePhoto]
-/// downloads one and shows it behind the reading (null: none);
+/// their previews ([photoPreviews]), then downloads every photo at full size,
+/// all kept on the device (it goes on when the page closes); [updatePhotos]
+/// reads the list again, drops the photos the site took away and downloads
+/// the new ones; [choosePhoto] shows one behind the reading (null: none);
 /// [clearPhotos] deletes every downloaded preview and photo but the one in
 /// use.
 @injectable
@@ -99,6 +104,8 @@ class ReaderCubit extends Cubit<ReaderState> {
     this._chooseBackground,
     this._readBackground,
     this._clearBackgrounds,
+    this._downloadBackgrounds,
+    this._updateBackgrounds,
   ) : super(ReaderUnavailableState(language: _readSettings().language));
 
   static const Duration _idle = Duration(seconds: 1);
@@ -128,6 +135,8 @@ class ReaderCubit extends Cubit<ReaderState> {
   final ChooseBackgroundUseCase _chooseBackground;
   final ReadBackgroundUseCase _readBackground;
   final ClearBackgroundsUseCase _clearBackgrounds;
+  final DownloadBackgroundsUseCase _downloadBackgrounds;
+  final UpdateBackgroundsUseCase _updateBackgrounds;
 
   Timer? _timer;
   StreamSubscription<void>? _voices;
@@ -143,13 +152,15 @@ class ReaderCubit extends Cubit<ReaderState> {
       const <TranslationOptionReadModel>[];
   bool _loadingTranslations = false;
   BackgroundImagesReadModel? _photo;
-  bool _photoRead = false;
   List<BackgroundOptionReadModel> _photoChoices =
       const <BackgroundOptionReadModel>[];
   final Map<String, Uint8List> _photoPreviews = <String, Uint8List>{};
   String? _photoSaving;
   String? _photoFailed;
   bool _photoListLoading = false;
+  BackgroundDownloadReadModel? _photoDownload;
+  StreamSubscription<void>? _photoDownloads;
+  int _photoRound = 0;
 
   Map<String, Uint8List> get photoPreviews => _photoPreviews;
 
@@ -172,6 +183,8 @@ class ReaderCubit extends Cubit<ReaderState> {
       p.repeat,
     ])..addListener(_refresh);
     _voices = _quran.voices.changes.listen((_) => _refresh());
+    _photo = await _readBackground();
+    if (isClosed) return;
     _refresh();
     _tick();
     await _startReading(paused: true);
@@ -385,40 +398,58 @@ class ReaderCubit extends Cubit<ReaderState> {
         translations: _translations,
         loadingTranslations: _loadingTranslations,
         revision: _revision,
-        photo: _photoInUse(s.photo),
+        photo: s.photo.isEmpty ? null : _photo,
         photoChoices: _photoChoices,
         photoSaving: _photoSaving,
         photoFailed: _photoFailed,
         photoListLoading: _photoListLoading,
+        photoDownload: _photoDownload,
       ),
     );
   }
 
-  BackgroundImagesReadModel? _photoInUse(String id) {
-    if (id.isEmpty) return null;
-    if (!_photoRead || _photo?.id != id) {
-      _photoRead = true;
-      _photo = _readBackground();
-    }
-    return _photo;
+  Future<void> openPhotos() => _fetchPhotos(_listBackgrounds.call);
+
+  Future<void> updatePhotos() async {
+    if (_photoSaving != null) return;
+    _photoRound++;
+    _photoFailed = null;
+    await _stopPhotoDownload();
+    if (isClosed) return;
+    await _fetchPhotos(_updateBackgrounds.call);
   }
 
-  Future<void> openPhotos() async {
-    _photoListLoading = _photoChoices.isEmpty;
+  Future<void> _fetchPhotos(
+    Future<List<BackgroundOptionReadModel>> Function() read,
+  ) async {
+    final int round = ++_photoRound;
+    _photoListLoading = true;
+    _photoDownload = null;
     _refresh();
-    _photoChoices = await _listBackgrounds();
+    final List<BackgroundOptionReadModel> list = await read();
+    if (isClosed || round != _photoRound) return;
+    _photoChoices = list;
     _photoListLoading = false;
     _refresh();
-    for (final BackgroundOptionReadModel o in _photoChoices) {
+    for (final BackgroundOptionReadModel o in list) {
       if (_photoPreviews.containsKey(o.id)) continue;
       final Uint8List? bytes = await _loadPreview(o);
-      if (isClosed) return;
+      if (isClosed || round != _photoRound) return;
       if (bytes != null) {
         _photoPreviews[o.id] = bytes;
         _refresh();
       }
     }
+    await _stopPhotoDownload();
+    if (isClosed || round != _photoRound || list.isEmpty) return;
+    _photoDownloads = _downloadBackgrounds(list)
+        .listen((BackgroundDownloadReadModel d) {
+          _photoDownload = d;
+          _refresh();
+        });
   }
+
+  Future<void> _stopPhotoDownload() async => _photoDownloads?.cancel();
 
   Future<void> choosePhoto(BackgroundOptionReadModel? option) async {
     if (_photoSaving != null) return;
@@ -429,11 +460,17 @@ class ReaderCubit extends Cubit<ReaderState> {
     _photoSaving = null;
     if (option != null && images == null) _photoFailed = option.id;
     _photo = images;
-    _photoRead = true;
     _refresh();
   }
 
   Future<void> clearPhotos() async {
+    if (_photoSaving != null) return;
+    _photoRound++;
+    await _stopPhotoDownload();
+    if (isClosed) return;
+    _photoListLoading = false;
+    _photoDownload = null;
+    _photoFailed = null;
     _clearBackgrounds();
     final String kept = _readSettings().photo;
     _photoPreviews.removeWhere((String id, _) => id != kept);
@@ -462,6 +499,7 @@ class ReaderCubit extends Cubit<ReaderState> {
     _timer?.cancel();
     _player?.removeListener(_refresh);
     await _voices?.cancel();
+    unawaited(_stopPhotoDownload());
     await _quran.player.stop();
     return super.close();
   }

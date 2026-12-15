@@ -875,7 +875,7 @@ abstract class AppLocalizations {
   /// No description provided for @photosHelp.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraflar internetten seçildiğinde indirilir; uygulamada yer kaplamaz.'**
+  /// **'Fotoğraflar bu sayfa açılınca bir kez indirilir (yaklaşık 40 MB), sonra internetsiz de açılır.'**
   String get photosHelp;
 
   /// No description provided for @photoNone.
@@ -925,6 +925,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Fotoğraf listesi için internet gerekli.'**
   String get photosOffline;
+
+  /// No description provided for @photosUpdate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafları güncelle'**
+  String get photosUpdate;
+
+  /// No description provided for @photosDownloading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar indiriliyor: {done} / {total}'**
+  String photosDownloading(int done, int total);
+
+  /// No description provided for @photosReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} fotoğrafın hepsi bu cihazda; internetsiz de açılır.'**
+  String photosReady(int total);
+
+  /// No description provided for @photosPartly.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} fotoğraf bu cihazda. Kalanlar için internete bağlanıp \"Fotoğrafları güncelle\" seçin.'**
+  String photosPartly(int done, int total);
 
   /// No description provided for @photosClear.
   ///

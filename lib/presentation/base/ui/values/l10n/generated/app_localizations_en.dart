@@ -451,7 +451,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosHelp =>
-      'Photos are downloaded when chosen; the app carries none.';
+      'Photos are downloaded once when this page opens (about 40 MB), then open without the internet.';
 
   @override
   String get photoNone => 'No photo';
@@ -476,6 +476,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosOffline => 'The photo list needs the internet.';
+
+  @override
+  String get photosUpdate => 'Update photos';
+
+  @override
+  String photosDownloading(int done, int total) {
+    return 'Downloading photos: $done / $total';
+  }
+
+  @override
+  String photosReady(int total) {
+    return 'All $total photos are on this device; they open without the internet.';
+  }
+
+  @override
+  String photosPartly(int done, int total) {
+    return '$done / $total photos are on this device. Connect to the internet and choose \"Update photos\" for the rest.';
+  }
 
   @override
   String get photosClear => 'Delete downloaded backgrounds';

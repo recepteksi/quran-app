@@ -51,7 +51,12 @@ void main() {
 
       expect(find.text('Fotoğraf zemin'), findsOneWidget);
       expect(find.text('Camiler'), findsOneWidget);
-      expect(photos.files.keys, <String>['blue-s.jpg']);
+      expect(photos.files.keys.toSet(), <String>{
+        'blue-s.jpg',
+        'blue-l.jpg',
+        'blue-p.jpg',
+      }, reason: 'every photo is downloaded as the page opens');
+      expect(find.textContaining('hepsi bu cihazda'), findsOneWidget);
 
       await tester.ensureVisible(find.text('Mavi Cami'));
       await tester.pumpAndSettle();
