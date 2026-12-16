@@ -171,6 +171,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String place(String surah, int ayah) {
+    return '$surah · $ayah';
+  }
+
+  @override
+  String placePaged(String surah, int ayah, int page, int pages) {
+    return '$surah · $ayah  ($page/$pages)';
+  }
+
+  @override
   String get idle => 'Press ▶ to start reading.';
 
   @override
@@ -349,11 +359,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arabicSize => 'Arabic text size';
 
   @override
-  String get arabicSizeHint =>
-      'Makes only the Arabic larger or smaller; the translation stays the same.';
+  String get arabicSizeHint => 'The translation stays the same.';
 
   @override
-  String get textSizeHint => 'The Arabic and the translation together.';
+  String get mealSize => 'Translation text size';
+
+  @override
+  String get mealSizeHint =>
+      'The Arabic stays the same. Long ayahs are shown page by page instead of shrinking.';
 
   @override
   String get previewArabic => 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';

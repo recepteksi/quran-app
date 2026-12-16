@@ -45,7 +45,7 @@ void main() {
       repeatTo: 20,
       colors: ReaderColorsEnum.iznik,
       background: ReaderBackgroundEnum.dusk,
-      textScale: 1.3,
+      mealScale: 1.3,
       arabicScale: 1.5,
       showMeal: false,
       followWords: false,
@@ -66,17 +66,29 @@ void main() {
       'speed': '3x',
       'repeat': 'twice',
       'repeatTimes': 4,
-      'textScale': 9.0,
+      'mealScale': 9.0,
       'arabicScale': 0.1,
       'colors': 'pink',
     })).read();
     expect((s.surah, s.passage, s.volume), (114, -1, 1.0));
     expect(s.speed, ReadingSpeedEnum.normal);
     expect(
-      (s.repeat, s.repeatTimes, s.textScale, s.arabicScale),
+      (s.repeat, s.repeatTimes, s.mealScale, s.arabicScale),
       (RepeatModeEnum.all, 0, 1.0, 1.0),
     );
     expect(s.colors, ReaderColorsEnum.navyGold);
     expect(AppLanguageEnum.values, contains(s.language));
+  });
+
+  test('the sizes chosen up to 1.6.0 look the same as two own sizes', () async {
+    // The car of the user's photo: all text 150 %, the Arabic 80 % of it.
+    final SettingsRepository a = await open(<String, Object>{
+      'textScale': 1.5,
+      'arabicScale': 0.8,
+    });
+    expect((a.read().mealScale, a.read().arabicScale), (1.5, 1.15));
+    // Once saved the old size no longer counts.
+    await a.write(a.read().copyWith(mealScale: 0.8));
+    expect((a.read().mealScale, a.read().arabicScale), (0.8, 1.15));
   });
 }

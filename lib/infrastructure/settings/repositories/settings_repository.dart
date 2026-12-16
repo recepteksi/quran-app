@@ -21,7 +21,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// localStorage on the web). Until a language is chosen, the device's is
 /// used when it is Turkish, else English. A value that is not one of the
 /// offered choices (an old or broken entry) reads as the default. Only what
-/// changed is written: the place in the reading is saved at every ayah.
+/// changed is written: the place in the reading is saved at every ayah. Up to
+/// 1.6.0 one size ([_oldTextScale]) scaled the Arabic and the meal together and
+/// the Arabic's came on top of it: both sizes start from what that showed.
 @LazySingleton(as: SettingsRepositoryInterface)
 final class SettingsRepository extends BaseRepository
     implements SettingsRepositoryInterface {
@@ -42,8 +44,9 @@ final class SettingsRepository extends BaseRepository
   static const String _repeatTo = 'repeatTo';
   static const String _colors = 'colors';
   static const String _background = 'background';
-  static const String _textScale = 'textScale';
+  static const String _mealScale = 'mealScale';
   static const String _arabicScale = 'arabicScale';
+  static const String _oldTextScale = 'textScale';
   static const String _showMeal = 'showMeal';
   static const String _followWords = 'followWords';
   static const String _translation = 'translation';
@@ -89,6 +92,16 @@ final class SettingsRepository extends BaseRepository
   @override
   AppSettingsReadModel read() {
     final String? language = _get<String>(_languageKey);
+    final double oldText = _oneOf(
+      SettingsRules.textScales,
+      _oldTextScale,
+      SettingsRules.normalTextScale,
+    );
+    final double arabic = _oneOf(
+      SettingsRules.textScales,
+      _arabicScale,
+      SettingsRules.normalTextScale,
+    );
     return AppSettingsReadModel(
       reciter: _get<String>(_reciter),
       language:
@@ -137,16 +150,10 @@ final class SettingsRepository extends BaseRepository
         _background,
         ReaderBackgroundEnum.sky,
       ),
-      textScale: _oneOf(
-        SettingsRules.textScales,
-        _textScale,
-        SettingsRules.normalTextScale,
-      ),
-      arabicScale: _oneOf(
-        SettingsRules.textScales,
-        _arabicScale,
-        SettingsRules.normalTextScale,
-      ),
+      mealScale: _oneOf(SettingsRules.textScales, _mealScale, oldText),
+      arabicScale: _prefs.containsKey(_mealScale)
+          ? arabic
+          : SettingsRules.nearestTextScale(oldText * arabic),
       showMeal: _get<bool>(_showMeal) ?? true,
       followWords: _get<bool>(_followWords) ?? true,
       translation: _get<int>(_translation) ?? SettingsRules.bundledMeal,
@@ -179,7 +186,7 @@ final class SettingsRepository extends BaseRepository
           _put(_repeatTo, s.repeatTo, _prefs.setInt),
           _put(_colors, s.colors.name, _prefs.setString),
           _put(_background, s.background.name, _prefs.setString),
-          _put(_textScale, s.textScale, _prefs.setDouble),
+          _put(_mealScale, s.mealScale, _prefs.setDouble),
           _put(_arabicScale, s.arabicScale, _prefs.setDouble),
           _put(_showMeal, s.showMeal, _prefs.setBool),
           _put(_followWords, s.followWords, _prefs.setBool),

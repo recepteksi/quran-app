@@ -28,8 +28,8 @@ web, and laid out first for a **car's head unit** (1024x600), then phones, table
   previous / next ayah; keyboard and media keys.
 - **Offline**: each reader's files download to the device (checked by size, never half a
   file); otherwise they stream.
-- **Look**: six colour themes, sky backgrounds by the hour, text size and a separate Arabic
-  size, meal and word highlight on or off.
+- **Look**: six colour themes, sky backgrounds by the hour, separate text sizes for the Arabic and
+  the meal, meal and word highlight on or off.
 - **In the car** (Android): opens by itself when the car starts (optional), large touch
   targets (at least 56 px).
 - **Languages**: Turkish and English.

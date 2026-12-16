@@ -5,7 +5,8 @@ import 'package:quran_app/domain/settings/enums/sky_phase_enum.dart';
 /// "the whole Quran, from the chosen surah". [bundledMeal] as the
 /// translation means the meal bundled with the app, not a quran.com one.
 ///
-/// [textScales] are the reader's text sizes (1 = fitted to the screen);
+/// [textScales] are the sizes of the Arabic and of the meal, each chosen on its
+/// own (1 = fitted to the screen), [nearestTextScale] the one closest to a size;
 /// [repeatTimes] the repeat counts offered ([endless] = until stopped);
 /// [repeatGaps] the silences before a repeat, in seconds; a new range
 /// takes the current ayah and [rangeExtra] more. [phaseOf] is the
@@ -32,7 +33,20 @@ abstract final class SettingsRules {
 
   static const int percent = 100;
 
-  static const List<double> textScales = <double>[0.8, 0.9, 1, 1.15, 1.3, 1.5];
+  static const List<double> textScales = <double>[
+    0.8,
+    0.9,
+    1,
+    1.15,
+    1.3,
+    1.5,
+    1.75,
+    2,
+  ];
+
+  static double nearestTextScale(double scale) => textScales.reduce(
+    (double a, double b) => (a - scale).abs() <= (b - scale).abs() ? a : b,
+  );
 
   static const int endless = 0;
 

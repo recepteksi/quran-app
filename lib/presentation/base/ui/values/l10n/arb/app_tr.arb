@@ -159,6 +159,22 @@
       }
     }
   },
+  "place": "{surah} · {ayah}",
+  "@place": {
+    "placeholders": {
+      "surah": {"type": "String"},
+      "ayah": {"type": "int"}
+    }
+  },
+  "placePaged": "{surah} · {ayah}  ({page}/{pages})",
+  "@placePaged": {
+    "placeholders": {
+      "surah": {"type": "String"},
+      "ayah": {"type": "int"},
+      "page": {"type": "int"},
+      "pages": {"type": "int"}
+    }
+  },
   "idle": "Okumayı başlatmak için ▶ düğmesine basın.",
   "noText": "Kur'an metni yüklenemedi.",
   "play": "Oynat",
@@ -239,8 +255,9 @@
   "backgroundMihrab": "Mihrap",
   "textSize": "Yazı boyutu",
   "arabicSize": "Arapça yazı boyutu",
-  "arabicSizeHint": "Yalnızca Arapçayı büyütür ya da küçültür; meal aynı kalır.",
-  "textSizeHint": "Arapça ve meal birlikte.",
+  "arabicSizeHint": "Meal aynı kalır.",
+  "mealSize": "Meal yazı boyutu",
+  "mealSizeHint": "Arapça aynı kalır. Uzun ayetler küçülmek yerine sayfa sayfa gösterilir.",
   "previewArabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
   "car": "Araç",
   "autoStart": "Araç çalışınca aç",

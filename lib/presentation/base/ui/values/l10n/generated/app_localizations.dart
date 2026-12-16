@@ -350,6 +350,18 @@ abstract class AppLocalizations {
   /// **'Bu bölümü {reader} okuyor.'**
   String noticeStandIn(String reader);
 
+  /// No description provided for @place.
+  ///
+  /// In tr, this message translates to:
+  /// **'{surah} · {ayah}'**
+  String place(String surah, int ayah);
+
+  /// No description provided for @placePaged.
+  ///
+  /// In tr, this message translates to:
+  /// **'{surah} · {ayah}  ({page}/{pages})'**
+  String placePaged(String surah, int ayah, int page, int pages);
+
   /// No description provided for @idle.
   ///
   /// In tr, this message translates to:
@@ -689,14 +701,20 @@ abstract class AppLocalizations {
   /// No description provided for @arabicSizeHint.
   ///
   /// In tr, this message translates to:
-  /// **'Yalnızca Arapçayı büyütür ya da küçültür; meal aynı kalır.'**
+  /// **'Meal aynı kalır.'**
   String get arabicSizeHint;
 
-  /// No description provided for @textSizeHint.
+  /// No description provided for @mealSize.
   ///
   /// In tr, this message translates to:
-  /// **'Arapça ve meal birlikte.'**
-  String get textSizeHint;
+  /// **'Meal yazı boyutu'**
+  String get mealSize;
+
+  /// No description provided for @mealSizeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arapça aynı kalır. Uzun ayetler küçülmek yerine sayfa sayfa gösterilir.'**
+  String get mealSizeHint;
 
   /// No description provided for @previewArabic.
   ///

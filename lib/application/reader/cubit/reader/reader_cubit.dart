@@ -246,7 +246,7 @@ class ReaderCubit extends Cubit<ReaderState> {
   Future<void> setLook({
     ReaderColorsEnum? colors,
     ReaderBackgroundEnum? background,
-    double? textScale,
+    double? mealScale,
     double? arabicScale,
     bool? showMeal,
     bool? followWords,
@@ -254,7 +254,7 @@ class ReaderCubit extends Cubit<ReaderState> {
     await _setLook(
       colors: colors,
       background: background,
-      textScale: textScale,
+      mealScale: mealScale,
       arabicScale: arabicScale,
       showMeal: showMeal,
       followWords: followWords,

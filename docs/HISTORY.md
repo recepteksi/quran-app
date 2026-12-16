@@ -1,5 +1,17 @@
 # History
 
+## 2026-12-16 — User feedback: long meals readable, own meal size (not released)
+- A long meal is shown page by page with its part of the Arabic instead of being shrunk and cut
+  (`quran_sync` 0.4.0).
+- The surah line moved from the top to the bottom; in wide windows (car, phone on its side) it stands in
+  the free ends of the control bar, so the text gets the full height.
+- Arabic and meal share one see-through box, now over the drawn backgrounds too.
+- Settings: "Arabic text size" and "translation text size" are separate (80–200 %). Sizes saved by older
+  versions look the same.
+- Rules brought over from Recipely and LGS: `docs/regressions.md`, the `bug-fix` skill, the
+  `code-reviewer` agent, numbered rules in CLAUDE.md, size limits in the checker.
+- Checked in rendered screens (car, phones, tablet), not in a real car.
+
 ## 2026-12-15 — All photos offline; Apple signing in CI (not released)
 - Background photos: opening the page downloads every photo at full size (33 photos, ~40 MB, once),
   with a count under the title; afterwards any photo works without the internet (checked in Prayer Times,

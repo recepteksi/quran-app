@@ -1,2 +1,4 @@
-- Arka plan fotoğrafları artık internetsiz de açılır: sayfa ilk açıldığında hepsi tam boyutta indirilir.
-- "Fotoğrafları güncelle" yeni fotoğrafları getirir; indirilenleri silebilirsiniz.
+- Uzun mealler artık kesilmeden, okunur boyutta sayfa sayfa gösterilir.
+- Arapça ve meal yazı boyutu ayrı ayrı ayarlanır (%80–%200).
+- Sure adı alta taşındı; metin ekranın tamamını kullanır.
+- Arapça ve meal aynı kutuda.
