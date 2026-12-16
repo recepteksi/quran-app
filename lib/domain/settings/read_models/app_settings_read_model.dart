@@ -18,8 +18,8 @@ import 'package:quran_app/domain/settings/rules/settings_rules.dart';
 /// Listening: [speed]; the repeater's [repeat] mode, [repeatTimes]
 /// (`SettingsRules.endless` = until stopped), [repeatGap] seconds of silence
 /// before a repeat, and the range [repeatSurah]:[repeatFrom]-[repeatTo].
-/// Look: [colors], [background], [textScale] (all reading text),
-/// [arabicScale] (the Arabic beside the meal), [showMeal], [followWords].
+/// Look: [colors], [background], [arabicScale] and
+/// [mealScale] (the two text sizes, each on its own), [showMeal], [followWords].
 /// Meal: [translation], a quran.com translation id shown in place of the
 /// bundled meal (`SettingsRules.bundledMeal` = the bundled one), and its
 /// [translationName] as the settings page shows it. [juz] is the juz the
@@ -44,7 +44,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     this.repeatTo = SettingsRules.firstAyah,
     this.colors = ReaderColorsEnum.navyGold,
     this.background = ReaderBackgroundEnum.sky,
-    this.textScale = SettingsRules.normalTextScale,
+    this.mealScale = SettingsRules.normalTextScale,
     this.arabicScale = SettingsRules.normalTextScale,
     this.showMeal = true,
     this.followWords = true,
@@ -69,7 +69,7 @@ final class AppSettingsReadModel extends BaseReadModel {
   final int repeatTo;
   final ReaderColorsEnum colors;
   final ReaderBackgroundEnum background;
-  final double textScale;
+  final double mealScale;
   final double arabicScale;
   final bool showMeal;
   final bool followWords;
@@ -98,7 +98,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     int? repeatTo,
     ReaderColorsEnum? colors,
     ReaderBackgroundEnum? background,
-    double? textScale,
+    double? mealScale,
     double? arabicScale,
     bool? showMeal,
     bool? followWords,
@@ -122,7 +122,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     repeatTo: repeatTo ?? this.repeatTo,
     colors: colors ?? this.colors,
     background: background ?? this.background,
-    textScale: textScale ?? this.textScale,
+    mealScale: mealScale ?? this.mealScale,
     arabicScale: arabicScale ?? this.arabicScale,
     showMeal: showMeal ?? this.showMeal,
     followWords: followWords ?? this.followWords,
@@ -149,7 +149,7 @@ final class AppSettingsReadModel extends BaseReadModel {
     repeatTo,
     colors,
     background,
-    textScale,
+    mealScale,
     arabicScale,
     showMeal,
     followWords,

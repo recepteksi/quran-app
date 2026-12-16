@@ -24,6 +24,8 @@ abstract final class AppPalette {
   static const Color photoShade = Color(0x80000000);
   static const Color photoBox = Color(0xA6000000);
 
+  static const Color pictureBox = Color(0x73000000);
+
   static const Color nightTop = Color(0xFF02050C);
   static const Color nightBottom = Color(0xFF0B1834);
   static const Color nightGlow = Color(0x1A8FA8D8);

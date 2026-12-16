@@ -1,7 +1,7 @@
 # Quran app — context for Claude
 
 Read first: `README.md`, `docs/ARCHITECTURE.md` (rules, error handling), `docs/TESTING.md`, `docs/RESPONSIVE.md` (every window size),
-`docs/RELEASE.md`, `docs/HISTORY.md`. Sister project: `../prayer-times-tv` (same rules, same
+`docs/RELEASE.md`, `docs/HISTORY.md`, `docs/regressions.md` (mistakes not to repeat). Sister project: `../prayer-times-tv` (same rules, same
 owner); shared package: `../quran_sync`.
 
 ## Owner's requirements
@@ -31,6 +31,21 @@ owner); shared package: `../quran_sync`.
   archive.org, everyayah); asking each source for permission first is not needed.
   Still skip YouTube rips (`(256kbit).m4a` names, TV captures) and files cut from other apps.
 - Reply to the owner in English, concisely.
+
+## Rules (⚙ = checked by the gate; details in `docs/ARCHITECTURE.md`)
+1. ⚙ Layers: core ← domain ← application ← infrastructure; presentation never imports infrastructure.
+2. ⚙ One public declaration per file, named after it with its kind suffix; comments only above declarations.
+3. ⚙ No bare numbers or strings; words only in the ARB files; everything else English.
+4. ⚙ `catch` only in `lib/core/base/`; across layers a failure is a value.
+5. ⚙ Presentation files and Cubits ≤ 300 lines, folders ≤ 15 files; `knownDebt` in
+   `tool/structure/size_rules.dart` only shrinks.
+6. ⚙ Every page is pumped on the 1024×600 car screen; use all of `test/helpers/screens.dart`.
+7. No functions that return widgets: one widget class per file.
+8. Text is never shrunk until it is unreadable and never cut: wrap it, page it or give it room.
+9. A saved setting's key or meaning changes only with a migration and a test of the old value.
+10. **Fixes**: a test that fails without the fix, a guard where possible, a row in
+    `docs/regressions.md` (skill `bug-fix`). Look for the same fault in the sister app.
+11. A release needs new `distribution/whatsnew` texts (tr + en, ≤ 500 characters) and a `docs/HISTORY.md` entry.
 
 ## Commands
 ```

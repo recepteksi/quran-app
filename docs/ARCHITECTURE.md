@@ -57,6 +57,8 @@ A `Failure` carries a message key; `failure_copy.dart` turns it into words at th
 
 ## Rules (checked)
 - Layer imports as above; core and domain import no Flutter; application no widgets.
+- Presentation files and Cubits ≤ 300 lines, folders ≤ 15 files (`tool/structure/size_rules.dart`;
+  its `knownDebt` only shrinks).
 - One public declaration per file, named after the file; kind suffixes (`_rules`,
   `_use_case`, `_repository`, `_service`, `_interface`, `_read_model`, `_enum`, `_cubit`,
   `_state`, `_page`, `_body`).
