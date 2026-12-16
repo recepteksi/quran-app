@@ -1,6 +1,6 @@
 # History
 
-## 2026-12-16 — User feedback: long meals readable, own meal size (not released)
+## 2026-12-16 — User feedback: long meals readable, own meal size (1.7.0)
 - A long meal is shown page by page with its part of the Arabic instead of being shrunk and cut
   (`quran_sync` 0.4.0).
 - The surah line moved from the top to the bottom; in wide windows (car, phone on its side) it stands in
@@ -12,7 +12,7 @@
   `code-reviewer` agent, numbered rules in CLAUDE.md, size limits in the checker.
 - Checked in rendered screens (car, phones, tablet), not in a real car.
 
-## 2026-12-15 — All photos offline; Apple signing in CI (not released)
+## 2026-12-15 — All photos offline; Apple signing in CI (1.7.0)
 - Background photos: opening the page downloads every photo at full size (33 photos, ~40 MB, once),
   with a count under the title; afterwards any photo works without the internet (checked in Prayer Times,
   same code, on an emulator with no DNS). "Update photos" reads the site's list again, drops photos taken off it and
