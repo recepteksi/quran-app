@@ -171,6 +171,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String place(String surah, int ayah) {
+    return '$surah · $ayah';
+  }
+
+  @override
+  String placePaged(String surah, int ayah, int page, int pages) {
+    return '$surah · $ayah  ($page/$pages)';
+  }
+
+  @override
   String get idle => 'Okumayı başlatmak için ▶ düğmesine basın.';
 
   @override
@@ -347,11 +357,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get arabicSize => 'Arapça yazı boyutu';
 
   @override
-  String get arabicSizeHint =>
-      'Yalnızca Arapçayı büyütür ya da küçültür; meal aynı kalır.';
+  String get arabicSizeHint => 'Meal aynı kalır.';
 
   @override
-  String get textSizeHint => 'Arapça ve meal birlikte.';
+  String get mealSize => 'Meal yazı boyutu';
+
+  @override
+  String get mealSizeHint =>
+      'Arapça aynı kalır. Uzun ayetler küçülmek yerine sayfa sayfa gösterilir.';
 
   @override
   String get previewArabic => 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
@@ -449,7 +462,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get photosHelp =>
-      'Fotoğraflar internetten seçildiğinde indirilir; uygulamada yer kaplamaz.';
+      'Fotoğraflar bu sayfa açılınca bir kez indirilir (yaklaşık 40 MB), sonra internetsiz de açılır.';
 
   @override
   String get photoNone => 'Fotoğraf yok';
@@ -474,6 +487,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get photosOffline => 'Fotoğraf listesi için internet gerekli.';
+
+  @override
+  String get photosUpdate => 'Fotoğrafları güncelle';
+
+  @override
+  String photosDownloading(int done, int total) {
+    return 'Fotoğraflar indiriliyor: $done / $total';
+  }
+
+  @override
+  String photosReady(int total) {
+    return '$total fotoğrafın hepsi bu cihazda; internetsiz de açılır.';
+  }
+
+  @override
+  String photosPartly(int done, int total) {
+    return '$done / $total fotoğraf bu cihazda. Kalanlar için internete bağlanıp \"Fotoğrafları güncelle\" seçin.';
+  }
 
   @override
   String get photosClear => 'İndirilen zeminleri sil';

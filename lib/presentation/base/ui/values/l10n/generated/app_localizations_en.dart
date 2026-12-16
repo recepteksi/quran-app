@@ -171,6 +171,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String place(String surah, int ayah) {
+    return '$surah · $ayah';
+  }
+
+  @override
+  String placePaged(String surah, int ayah, int page, int pages) {
+    return '$surah · $ayah  ($page/$pages)';
+  }
+
+  @override
   String get idle => 'Press ▶ to start reading.';
 
   @override
@@ -349,11 +359,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arabicSize => 'Arabic text size';
 
   @override
-  String get arabicSizeHint =>
-      'Makes only the Arabic larger or smaller; the translation stays the same.';
+  String get arabicSizeHint => 'The translation stays the same.';
 
   @override
-  String get textSizeHint => 'The Arabic and the translation together.';
+  String get mealSize => 'Translation text size';
+
+  @override
+  String get mealSizeHint =>
+      'The Arabic stays the same. Long ayahs are shown page by page instead of shrinking.';
 
   @override
   String get previewArabic => 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
@@ -451,7 +464,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosHelp =>
-      'Photos are downloaded when chosen; the app carries none.';
+      'Photos are downloaded once when this page opens (about 40 MB), then open without the internet.';
 
   @override
   String get photoNone => 'No photo';
@@ -476,6 +489,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosOffline => 'The photo list needs the internet.';
+
+  @override
+  String get photosUpdate => 'Update photos';
+
+  @override
+  String photosDownloading(int done, int total) {
+    return 'Downloading photos: $done / $total';
+  }
+
+  @override
+  String photosReady(int total) {
+    return 'All $total photos are on this device; they open without the internet.';
+  }
+
+  @override
+  String photosPartly(int done, int total) {
+    return '$done / $total photos are on this device. Connect to the internet and choose \"Update photos\" for the rest.';
+  }
 
   @override
   String get photosClear => 'Delete downloaded backgrounds';

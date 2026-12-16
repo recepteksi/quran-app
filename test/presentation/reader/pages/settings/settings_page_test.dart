@@ -16,6 +16,12 @@ import '../../../../helpers/test_app.dart';
 /// The settings page on the screens the app is made for: the car's head
 /// unit first (Size(1024, 600)), phones, a tablet and a desktop window. Any
 /// overflow fails the test.
+/// The slider under the size called [title].
+Finder _slider(String title) => find.descendant(
+  of: find.ancestor(of: find.text(title), matching: find.byType(Column)).first,
+  matching: find.byType(Slider),
+);
+
 void main() {
   for (final MapEntry<String, Size> screen in screens.entries) {
     testWidgets('settings: ${screen.key}', (WidgetTester tester) async {
@@ -76,13 +82,21 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
-      final Finder arabicSlider = find.byType(Slider).last;
+      final Finder arabicSlider = _slider('Arapça yazı boyutu');
       await tester.ensureVisible(arabicSlider);
       await tester.pumpAndSettle();
       await tester.drag(arabicSlider, const Offset(400, 0));
       await tester.pumpAndSettle();
-      expect(app.settings.read().arabicScale, 1.5);
-      expect(app.settings.read().textScale, 1);
+      expect(app.settings.read().arabicScale, 2);
+      expect(app.settings.read().mealScale, 1);
+      // The meal has its own size too (a user's wish, 2026-12-16).
+      final Finder mealSlider = _slider('Meal yazı boyutu');
+      await tester.ensureVisible(mealSlider);
+      await tester.pumpAndSettle();
+      await tester.drag(mealSlider, const Offset(-400, 0));
+      await tester.pumpAndSettle();
+      expect(app.settings.read().mealScale, 0.8);
+      expect(app.settings.read().arabicScale, 2);
       await tester.scrollUntilVisible(
         find.text('Kelime takibi'),
         100,

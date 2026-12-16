@@ -1,3 +1,5 @@
-- Kaldığınız yerden devam: uygulamayı kapatıp açınca son okunan ayette açılır, oynat'a basınca ses oradan başlar (tüm Kur'an ve bölümler)
-- Önceki ayet ve baştan düğmeleriyle daha önceki ayetlere dönebilirsiniz
-- Okuyucu değişince tüm Kur'an okuması aynı ayetten sürer
+- Uzun mealler artık kesilmeden, okunur boyutta sayfa sayfa gösterilir.
+- Arapça ve meal yazı boyutu ayrı ayrı ayarlanır (%80–%200).
+- Sure adı alta taşındı; metin ekranın tamamını kullanır.
+- Arapça ve meal aynı kutuda.
+- Arka plan fotoğrafları internetsiz de açılır.

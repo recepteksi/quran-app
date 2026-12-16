@@ -1,3 +1,5 @@
-- Goes on where you left it: the app reopens at the last ayah, and play starts the sound from there (the whole Quran and passages)
-- The previous-ayah and restart buttons still take you back to earlier ayahs
-- With a new reciter, reading the whole Quran continues from the same ayah
+- Long translations are now shown in full, page by page, at a readable size.
+- Separate text sizes for the Arabic and the translation (80–200%).
+- The surah name moved to the bottom, so the text uses the whole screen.
+- The Arabic and the translation share one box.
+- Background photos also work without the internet.

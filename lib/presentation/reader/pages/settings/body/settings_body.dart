@@ -118,9 +118,9 @@ class SettingsBody extends StatelessWidget {
               ]),
               _title(t.textSize),
               TextSizeSection(
-                textScale: s.textScale,
+                mealScale: s.mealScale,
                 arabicScale: s.arabicScale,
-                onTextScale: (double v) => cubit.setLook(textScale: v),
+                onMealScale: (double v) => cubit.setLook(mealScale: v),
                 onArabicScale: (double v) => cubit.setLook(arabicScale: v),
               ),
               const SizedBox(height: AppSpacing.s),

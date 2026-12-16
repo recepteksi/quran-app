@@ -350,6 +350,18 @@ abstract class AppLocalizations {
   /// **'Bu bölümü {reader} okuyor.'**
   String noticeStandIn(String reader);
 
+  /// No description provided for @place.
+  ///
+  /// In tr, this message translates to:
+  /// **'{surah} · {ayah}'**
+  String place(String surah, int ayah);
+
+  /// No description provided for @placePaged.
+  ///
+  /// In tr, this message translates to:
+  /// **'{surah} · {ayah}  ({page}/{pages})'**
+  String placePaged(String surah, int ayah, int page, int pages);
+
   /// No description provided for @idle.
   ///
   /// In tr, this message translates to:
@@ -689,14 +701,20 @@ abstract class AppLocalizations {
   /// No description provided for @arabicSizeHint.
   ///
   /// In tr, this message translates to:
-  /// **'Yalnızca Arapçayı büyütür ya da küçültür; meal aynı kalır.'**
+  /// **'Meal aynı kalır.'**
   String get arabicSizeHint;
 
-  /// No description provided for @textSizeHint.
+  /// No description provided for @mealSize.
   ///
   /// In tr, this message translates to:
-  /// **'Arapça ve meal birlikte.'**
-  String get textSizeHint;
+  /// **'Meal yazı boyutu'**
+  String get mealSize;
+
+  /// No description provided for @mealSizeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arapça aynı kalır. Uzun ayetler küçülmek yerine sayfa sayfa gösterilir.'**
+  String get mealSizeHint;
 
   /// No description provided for @previewArabic.
   ///
@@ -875,7 +893,7 @@ abstract class AppLocalizations {
   /// No description provided for @photosHelp.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraflar internetten seçildiğinde indirilir; uygulamada yer kaplamaz.'**
+  /// **'Fotoğraflar bu sayfa açılınca bir kez indirilir (yaklaşık 40 MB), sonra internetsiz de açılır.'**
   String get photosHelp;
 
   /// No description provided for @photoNone.
@@ -925,6 +943,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Fotoğraf listesi için internet gerekli.'**
   String get photosOffline;
+
+  /// No description provided for @photosUpdate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğrafları güncelle'**
+  String get photosUpdate;
+
+  /// No description provided for @photosDownloading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraflar indiriliyor: {done} / {total}'**
+  String photosDownloading(int done, int total);
+
+  /// No description provided for @photosReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} fotoğrafın hepsi bu cihazda; internetsiz de açılır.'**
+  String photosReady(int total);
+
+  /// No description provided for @photosPartly.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} fotoğraf bu cihazda. Kalanlar için internete bağlanıp \"Fotoğrafları güncelle\" seçin.'**
+  String photosPartly(int done, int total);
 
   /// No description provided for @photosClear.
   ///

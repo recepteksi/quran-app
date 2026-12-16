@@ -5,7 +5,7 @@ import 'package:quran_app/domain/settings/enums/reader_colors_enum.dart';
 import 'package:quran_app/domain/settings/interfaces/settings_repository_interface.dart';
 
 /// Keeps how the reading looks: the colour theme, the background, the text
-/// sizes (all text, and the Arabic), the meal and the word highlight. Only
+/// sizes (the Arabic's and the meal's), the meal and the word highlight. Only
 /// what is given changes; a chosen built-in background replaces a photo.
 @injectable
 final class SetLookUseCase {
@@ -16,7 +16,7 @@ final class SetLookUseCase {
   Future<void> call({
     ReaderColorsEnum? colors,
     ReaderBackgroundEnum? background,
-    double? textScale,
+    double? mealScale,
     double? arabicScale,
     bool? showMeal,
     bool? followWords,
@@ -25,7 +25,7 @@ final class SetLookUseCase {
       colors: colors,
       background: background,
       photo: background == null ? null : CharConstants.empty,
-      textScale: textScale,
+      mealScale: mealScale,
       arabicScale: arabicScale,
       showMeal: showMeal,
       followWords: followWords,

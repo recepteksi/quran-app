@@ -48,9 +48,9 @@ final class PlatformPhotoFiles implements PhotoFilesInterface {
   }
 
   @override
-  Uint8List? read(String name) {
+  Future<Uint8List?> read(String name) async {
     final File f = _file(name);
-    return f.existsSync() ? f.readAsBytesSync() : null;
+    return f.existsSync() ? await f.readAsBytes() : null;
   }
 
   @override
@@ -93,9 +93,4 @@ final class PlatformPhotoFiles implements PhotoFilesInterface {
             if (!f.path.endsWith(_part)) f.uri.pathSegments.last,
         ]
       : const <String>[];
-
-  @override
-  void clear() {
-    if (root.existsSync()) root.deleteSync(recursive: true);
-  }
 }

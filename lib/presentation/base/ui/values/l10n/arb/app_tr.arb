@@ -159,6 +159,22 @@
       }
     }
   },
+  "place": "{surah} · {ayah}",
+  "@place": {
+    "placeholders": {
+      "surah": {"type": "String"},
+      "ayah": {"type": "int"}
+    }
+  },
+  "placePaged": "{surah} · {ayah}  ({page}/{pages})",
+  "@placePaged": {
+    "placeholders": {
+      "surah": {"type": "String"},
+      "ayah": {"type": "int"},
+      "page": {"type": "int"},
+      "pages": {"type": "int"}
+    }
+  },
   "idle": "Okumayı başlatmak için ▶ düğmesine basın.",
   "noText": "Kur'an metni yüklenemedi.",
   "play": "Oynat",
@@ -239,8 +255,9 @@
   "backgroundMihrab": "Mihrap",
   "textSize": "Yazı boyutu",
   "arabicSize": "Arapça yazı boyutu",
-  "arabicSizeHint": "Yalnızca Arapçayı büyütür ya da küçültür; meal aynı kalır.",
-  "textSizeHint": "Arapça ve meal birlikte.",
+  "arabicSizeHint": "Meal aynı kalır.",
+  "mealSize": "Meal yazı boyutu",
+  "mealSizeHint": "Arapça aynı kalır. Uzun ayetler küçülmek yerine sayfa sayfa gösterilir.",
   "previewArabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
   "car": "Araç",
   "autoStart": "Araç çalışınca aç",
@@ -284,7 +301,7 @@
   "clearSearch": "Temizle",
   "photos": "Fotoğraf",
   "photosTitle": "Fotoğraf zemin",
-  "photosHelp": "Fotoğraflar internetten seçildiğinde indirilir; uygulamada yer kaplamaz.",
+  "photosHelp": "Fotoğraflar bu sayfa açılınca bir kez indirilir (yaklaşık 40 MB), sonra internetsiz de açılır.",
   "photoNone": "Fotoğraf yok",
   "photoMosques": "Camiler",
   "photoInteriors": "Cami içleri",
@@ -293,6 +310,13 @@
   "photoOther": "Diğer",
   "photosLoading": "Fotoğraflar yükleniyor…",
   "photosOffline": "Fotoğraf listesi için internet gerekli.",
+  "photosUpdate": "Fotoğrafları güncelle",
+  "photosDownloading": "Fotoğraflar indiriliyor: {done} / {total}",
+  "@photosDownloading": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "photosReady": "{total} fotoğrafın hepsi bu cihazda; internetsiz de açılır.",
+  "@photosReady": {"placeholders": {"total": {"type": "int"}}},
+  "photosPartly": "{done} / {total} fotoğraf bu cihazda. Kalanlar için internete bağlanıp \"Fotoğrafları güncelle\" seçin.",
+  "@photosPartly": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "photosClear": "İndirilen zeminleri sil",
   "photoFailed": "{name} indirilemedi. İnternet bağlantısını kontrol edin.",
   "@photoFailed": {"placeholders": {"name": {"type": "String"}}}

@@ -113,4 +113,52 @@ void main() {
       await tester.runAsync(cubit.close);
     });
   }
+
+  for (final MapEntry<String, Size> screen in screens.entries) {
+    // A user's photo of a car screen (2026-12-16): long meals were not visible.
+    testWidgets('a long meal is readable: ${screen.key}', (
+      WidgetTester tester,
+    ) async {
+      tester.view
+        ..physicalSize = screen.value
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final TestApp app = (await tester.runAsync(
+        () => TestApp.open(
+          saved: <String, Object>{'lang': 'tr', 'mealScale': 1.5},
+          files: FakeVoiceFiles(),
+        ),
+      ))!;
+      final ReaderCubit cubit = app.cubit();
+      await tester.runAsync(cubit.start);
+      await tester.runAsync(() => app.session.text.ayahs(2));
+      await tester.pumpWidget(
+        BlocProvider<ReaderCubit>.value(value: cubit, child: const QuranApp()),
+      );
+      app.player.position.value = const ReadingPosition(2, 282, word: 1);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+      await tester.pump();
+
+      final Finder meal = find.textContaining('Ey iman edenler!');
+      expect(meal, findsOneWidget);
+      expect(
+        tester.widget<Text>(meal).style!.fontSize,
+        greaterThanOrEqualTo(12),
+      );
+      // Where the reading is stands below the text, with the page of the ayah.
+      final Finder place = find.textContaining(
+        RegExp(r'Bakara · 282 +\(\d/\d+\)'),
+        findRichText: true,
+      );
+      expect(
+        tester.getCenter(place.first).dy,
+        greaterThan(tester.getBottomLeft(meal).dy),
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(cubit.close);
+    });
+  }
 }

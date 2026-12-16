@@ -9,16 +9,16 @@ import 'package:quran_app/presentation/base/ui/values/l10n/generated/app_localiz
 import 'package:quran_app/presentation/base/ui/widgets/text/app_text.dart';
 
 /// The reading sizes: a preview (the basmala and its meal at the chosen
-/// sizes), the [textScale] of all reading text and the [arabicScale] of the
-/// Arabic beside the meal, each a slider over `SettingsRules.textScales`.
+/// sizes), then the [arabicScale] and the [mealScale], each a slider over
+/// `SettingsRules.textScales` that leaves the other alone.
 /// The preview's meal is drawn at the reader's share of the Arabic size, so
-/// the two read about as large; the gap between them grows with the Arabic
+/// at equal sizes the two read about as large; the gap between them grows with the Arabic
 /// (Amiri's marks reach far below the line).
 class TextSizeSection extends StatelessWidget {
   const TextSizeSection({
-    required this.textScale,
+    required this.mealScale,
     required this.arabicScale,
-    required this.onTextScale,
+    required this.onMealScale,
     required this.onArabicScale,
     super.key,
   });
@@ -27,15 +27,15 @@ class TextSizeSection extends StatelessWidget {
 
   static const double _gapShare = .45;
 
-  final double textScale;
+  final double mealScale;
   final double arabicScale;
-  final ValueChanged<double> onTextScale;
+  final ValueChanged<double> onMealScale;
   final ValueChanged<double> onArabicScale;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations t = AppLocalizations.of(context);
-    final double size = AppSizes.previewArabic * textScale;
+    const double size = AppSizes.previewArabic;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -73,7 +73,7 @@ class TextSizeSection extends StatelessWidget {
                   t.previewMeal,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: size * _mealShare,
+                    fontSize: size * _mealShare * mealScale,
                     color: AppPalette.ink,
                   ),
                 ),
@@ -81,7 +81,6 @@ class TextSizeSection extends StatelessWidget {
             ),
           ),
         ),
-        _slider(context, t.textSize, t.textSizeHint, textScale, onTextScale),
         _slider(
           context,
           t.arabicSize,
@@ -89,6 +88,7 @@ class TextSizeSection extends StatelessWidget {
           arabicScale,
           onArabicScale,
         ),
+        _slider(context, t.mealSize, t.mealSizeHint, mealScale, onMealScale),
       ],
     );
   }

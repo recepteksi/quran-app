@@ -1,5 +1,32 @@
 # History
 
+## 2026-12-16 — User feedback: long meals readable, own meal size (1.7.0)
+- A long meal is shown page by page with its part of the Arabic instead of being shrunk and cut
+  (`quran_sync` 0.4.0).
+- The surah line moved from the top to the bottom; in wide windows (car, phone on its side) it stands in
+  the free ends of the control bar, so the text gets the full height.
+- Arabic and meal share one see-through box, now over the drawn backgrounds too.
+- Settings: "Arabic text size" and "translation text size" are separate (80–200 %). Sizes saved by older
+  versions look the same.
+- Rules brought over from Recipely and LGS: `docs/regressions.md`, the `bug-fix` skill, the
+  `code-reviewer` agent, numbered rules in CLAUDE.md, size limits in the checker.
+- Checked in rendered screens (car, phones, tablet), not in a real car.
+
+## 2026-12-15 — All photos offline; Apple signing in CI (1.7.0)
+- Background photos: opening the page downloads every photo at full size (33 photos, ~40 MB, once),
+  with a count under the title; afterwards any photo works without the internet (checked in Prayer Times,
+  same code, on an emulator with no DNS). "Update photos" reads the site's list again, drops photos taken off it and
+  fetches new ones; "delete downloaded" keeps the photo in use. The web keeps them in the browser's
+  cache storage, so a chosen photo survives a reload.
+- Apple release job: the archive is no longer signed with a development certificate (every runner made
+  a new one until the account's limit: "Choose a certificate to revoke"). iOS is archived unsigned,
+  macOS ad hoc (keeps the sandbox entitlements); only the export signs, with Apple's cloud-managed
+  distribution certificate. Both apps' iOS and macOS archives exported locally this way.
+- The App Store texts are filled from `distribution/whatsnew` after the upload (`tool/app_store_notes.rb`):
+  "What's New" of the next version (its page is made if none is open) and TestFlight's "What to Test",
+  iOS and macOS, Turkish and English. Apple takes no "What's New" for an app's first version.
+  Tested against a fake App Store Connect server only.
+
 ## 2026-12-15 — The reading goes on from the ayah reached (1.6.0)
 - Every ayah reached is saved (whole Quran and passages), not only the surah: the app reopens there,
   paused. ⏮ and "restart" still reach the ayahs before it, and the repeater can use the whole surah; a
