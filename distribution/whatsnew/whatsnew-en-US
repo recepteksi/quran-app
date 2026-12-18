@@ -1,5 +1,1 @@
-- Long translations are now shown in full, page by page, at a readable size.
-- Separate text sizes for the Arabic and the translation (80–200%).
-- The surah name moved to the bottom, so the text uses the whole screen.
-- The Arabic and the translation share one box.
-- Background photos also work without the internet.
+- Reading speed buttons now read in full on phones (0.5×, 0.75× … 2×), no more cut labels like "0…".
