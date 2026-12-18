@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,6 +58,20 @@ void main() {
       // The listening sheet: speed and the repeater, reachable on every window.
       await tester.tap(find.byTooltip('Dinleme'));
       await tester.pumpAndSettle();
+      // Every speed is read whole: no "0…" or "1…" on a phone (2026-12-18).
+      for (final String speed in <String>[
+        '0,5×',
+        '0,75×',
+        '1×',
+        '1,25×',
+        '1,5×',
+        '2×',
+      ]) {
+        final RenderParagraph label = tester.renderObject(
+          find.descendant(of: inSheet(speed), matching: find.byType(RichText)),
+        );
+        expect(label.didExceedMaxLines, isFalse, reason: '$speed is cut');
+      }
       await tester.ensureVisible(inSheet('1,5×'));
       await tester.pumpAndSettle();
       await tester.tap(inSheet('1,5×'));

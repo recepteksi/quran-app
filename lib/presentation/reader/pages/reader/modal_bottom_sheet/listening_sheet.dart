@@ -24,7 +24,9 @@ import 'package:quran_sync/quran_sync.dart';
 /// ayah (N times each, then the next: for memorising), a range of the
 /// surah or passage being read (slider and one-ayah steps for long
 /// surahs), or all of it; with a count and a silence before each repeat.
-/// A new range starts at the ayah being read and takes a few more.
+/// A new range starts at the ayah being read and takes a few more. Choice
+/// chips wrap and grow to their label, at least optionWidth: six speeds
+/// squeezed into one phone row once showed "0…" for 0,75×.
 /// Width-capped by the theme, scrolls when the window is short.
 class ListeningSheet extends StatefulWidget {
   const ListeningSheet({super.key});
@@ -109,26 +111,11 @@ class _ListeningSheetState extends State<ListeningSheet> {
           ],
         ),
         _title(t.speed),
-        Row(
-          children: <Widget>[
-            for (final ReadingSpeedEnum v in ReadingSpeedEnum.values)
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xxs,
-                  ),
-                  child: SizedBox(
-                    height: AppSizes.touch,
-                    child: AppChoiceTile(
-                      label: speedCopy(t, v),
-                      selected: v == s.speed,
-                      centered: true,
-                      onTap: () => cubit.setSpeed(v),
-                    ),
-                  ),
-                ),
-              ),
-          ],
+        _options<ReadingSpeedEnum>(
+          ReadingSpeedEnum.values,
+          s.speed,
+          (ReadingSpeedEnum v) => speedCopy(t, v),
+          cubit.setSpeed,
         ),
         _title(t.repeat),
         for (final RepeatModeEnum m in RepeatModeEnum.values)
@@ -280,14 +267,19 @@ class _ListeningSheetState extends State<ListeningSheet> {
     runSpacing: AppSpacing.s,
     children: <Widget>[
       for (final T v in values)
-        SizedBox(
-          width: AppSizes.optionWidth,
-          height: AppSizes.touch,
-          child: AppChoiceTile(
-            label: label(v),
-            selected: v == selected,
-            centered: true,
-            onTap: () => onTap(v),
+        ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: AppSizes.optionWidth,
+            minHeight: AppSizes.touch,
+            maxHeight: AppSizes.touch,
+          ),
+          child: IntrinsicWidth(
+            child: AppChoiceTile(
+              label: label(v),
+              selected: v == selected,
+              centered: true,
+              onTap: () => onTap(v),
+            ),
           ),
         ),
     ],
