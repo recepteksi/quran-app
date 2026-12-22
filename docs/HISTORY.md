@@ -1,5 +1,10 @@
 # History
 
+## 2026-12-22 — The highlight follows Alafasy (not released)
+
+- The timings from quran.com drifted by up to an ayah in nine surahs (37 most). Aligned again and
+  listened to in Prayer Times (`tool/quran/check_heard.py`); only `index.json` changed.
+
 ## 2026-12-22 — The right ayah in Safari (web, not released)
 
 - Safari (every browser on an iPhone or iPad) jumped to the wrong second in our Ogg Opus voices: Hicr
