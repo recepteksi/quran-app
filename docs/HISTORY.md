@@ -1,5 +1,12 @@
 # History
 
+## 2026-12-23 — Corrected voice files (not released)
+
+- New recordings on Drive: `sehitoglu` 3 (new), 5, 6 and 9, `husary` 6 and 26 (index.json from Prayer
+  Times). A device that downloaded an old file deletes it on start and fetches the new one: old
+  sound beside new timings would have put the highlight on the wrong ayah.
+- Deleting a voice while it downloads no longer shows a network error.
+
 ## 2026-12-22 — The highlight follows Alafasy (not released)
 
 - The timings from quran.com drifted by up to an ayah in nine surahs (37 most). Aligned again and

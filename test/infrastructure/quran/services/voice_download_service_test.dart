@@ -10,7 +10,7 @@ AudioCatalog catalog() => AudioCatalog.parse(
   'a',
   """
 {"reciters":[{"id":"r","tr":"R","en":"R","clips":[
- {"s":1,"from":1,"to":7,"url":"https://d/download?id=1","download":true,"ayahs":[]},
+ {"s":1,"from":1,"to":7,"bytes":100,"url":"https://d/download?id=1","download":true,"ayahs":[]},
  {"s":2,"from":1,"to":286,"url":"https://d/download?id=2","download":true,"ayahs":[]},
  {"s":3,"from":1,"to":200,"url":"https://d/download?id=3","download":true,"ayahs":[]},
  {"s":3,"from":28,"to":30,"url":"https://d/download?id=9","download":true,"passage":"asr_003_028_030","ayahs":[]}]}]}""",
@@ -41,6 +41,22 @@ void main() {
     final Reciter r = catalog().reciters.first;
     expect(v.localFile(r, r.clips[1]), '/v/r/002.opus');
   });
+
+  // 2026-12-23: corrected recordings came with new timings, but a phone that
+  // had the old file kept playing it, so the highlight and the voice disagreed.
+  test(
+    'a downloaded recording that was corrected since is fetched again',
+    () async {
+      final FakeVoiceFiles f = FakeVoiceFiles()
+        ..files['r'] = <String>{'001.opus', '002.opus'}
+        ..sizes['001.opus'] = 99;
+      final VoiceDownloadService v = VoiceDownloadService(catalog(), f);
+      final Reciter r = catalog().reciters.first;
+      expect(v.localFile(r, r.clips.first), isNull);
+      expect(v.localFile(r, r.clips[1]), '/v/r/002.opus');
+      expect(f.files['r'], <String>{'002.opus'});
+    },
+  );
 
   test(
     'a failed file stops the download, is discarded, and the state says why',

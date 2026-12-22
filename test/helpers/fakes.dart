@@ -63,12 +63,19 @@ class RecordingPlayer extends QuranPlayer {
 /// Voice files in memory; [failOn] makes that file's download throw.
 class FakeVoiceFiles implements VoiceFilesInterface {
   final Map<String, Set<String>> files = <String, Set<String>>{};
+  final Map<String, int> sizes = <String, int>{};
   final List<String> fetched = <String>[];
   final List<String> discarded = <String>[];
   String? failOn;
 
   @override
-  Set<String> list(String reader) => <String>{...?files[reader]};
+  Map<String, int> list(String reader) => <String, int>{
+    for (final String n in files[reader] ?? const <String>{})
+      n: sizes[n] ?? 100,
+  };
+
+  @override
+  void delete(String reader, String name) => files[reader]?.remove(name);
 
   @override
   Set<String> readers() => files.keys.toSet();

@@ -25,12 +25,13 @@ final class PlatformVoiceFiles implements VoiceFilesInterface {
   Directory _dir(String reader) => Directory('${root.path}/$reader');
 
   @override
-  Set<String> list(String reader) {
+  Map<String, int> list(String reader) {
     final Directory d = _dir(reader);
-    if (!d.existsSync()) return <String>{};
-    return <String>{
+    if (!d.existsSync()) return <String, int>{};
+    return <String, int>{
       for (final File f in d.listSync().whereType<File>())
-        if (!f.path.endsWith(_partSuffix)) f.uri.pathSegments.last,
+        if (!f.path.endsWith(_partSuffix))
+          f.uri.pathSegments.last: f.lengthSync(),
     };
   }
 
@@ -115,6 +116,10 @@ final class PlatformVoiceFiles implements VoiceFilesInterface {
     final File part = _part(reader, name);
     if (part.existsSync()) part.deleteSync();
   }
+
+  @override
+  void delete(String reader, String name) =>
+      File(path(reader, name)).deleteSync();
 
   @override
   void deleteAll(String reader) {
