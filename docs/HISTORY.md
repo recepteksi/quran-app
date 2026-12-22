@@ -4,6 +4,7 @@
 
 - The timings from quran.com drifted by up to an ayah in nine surahs (37 most). Aligned again and
   listened to in Prayer Times (`tool/quran/check_heard.py`); only `index.json` changed.
+- The same for Minshawi in surahs 4, 6, 13 and 37.
 
 ## 2026-12-22 — The right ayah in Safari (web, not released)
 
