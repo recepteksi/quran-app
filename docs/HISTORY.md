@@ -19,6 +19,10 @@
   36 played ayah 33. The web app now repackages the voice as MP4 in memory on Apple's engine
   (`ogg_opus_mp4`, in `../quran_sync`). Found in Prayer Times, which shares this code.
 
+## 2026-12-18 — Speed labels whole on phones (1.7.1)
+
+- The six reading-speed chips in the listening sheet were squeezed into one row and read "0…"/"1…" on phones; they now wrap and take the width of their label (`listening_sheet.dart`, test in `reader_page_test.dart`, row in `docs/regressions.md`).
+
 ## 2026-12-16 — User feedback: long meals readable, own meal size (1.7.0)
 - A long meal is shown page by page with its part of the Arabic instead of being shrunk and cut
   (`quran_sync` 0.4.0).
