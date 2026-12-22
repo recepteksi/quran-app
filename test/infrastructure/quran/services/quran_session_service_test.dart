@@ -34,7 +34,7 @@ void main() {
       'altikulac': 114,
       'bicer': 114,
       'collak': 113,
-      'sehitoglu': 92,
+      'sehitoglu': 93,
       'topcuoglu': 112,
       'alafasy': 114,
       'husary': 114,

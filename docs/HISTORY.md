@@ -1,5 +1,24 @@
 # History
 
+## 2026-12-23 — Corrected voice files (not released)
+
+- New recordings on Drive: `sehitoglu` 3 (new), 5, 6 and 9, `husary` 6 and 26 (index.json from Prayer
+  Times). A device that downloaded an old file deletes it on start and fetches the new one: old
+  sound beside new timings would have put the highlight on the wrong ayah.
+- Deleting a voice while it downloads no longer shows a network error.
+
+## 2026-12-22 — The highlight follows Alafasy (not released)
+
+- The timings from quran.com drifted by up to an ayah in nine surahs (37 most). Aligned again and
+  listened to in Prayer Times (`tool/quran/check_heard.py`); only `index.json` changed.
+- The same for Minshawi in surahs 4, 6, 13 and 37.
+
+## 2026-12-22 — The right ayah in Safari (web, not released)
+
+- Safari (every browser on an iPhone or iPad) jumped to the wrong second in our Ogg Opus voices: Hicr
+  36 played ayah 33. The web app now repackages the voice as MP4 in memory on Apple's engine
+  (`ogg_opus_mp4`, in `../quran_sync`). Found in Prayer Times, which shares this code.
+
 ## 2026-12-18 — Speed labels whole on phones (1.7.1)
 
 - The six reading-speed chips in the listening sheet were squeezed into one row and read "0…"/"1…" on phones; they now wrap and take the width of their label (`listening_sheet.dart`, test in `reader_page_test.dart`, row in `docs/regressions.md`).
