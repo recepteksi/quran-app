@@ -1,5 +1,11 @@
 # History
 
+## 2026-12-22 — The right ayah in Safari (web, not released)
+
+- Safari (every browser on an iPhone or iPad) jumped to the wrong second in our Ogg Opus voices: Hicr
+  36 played ayah 33. The web app now repackages the voice as MP4 in memory on Apple's engine
+  (`ogg_opus_mp4`, in `../quran_sync`). Found in Prayer Times, which shares this code.
+
 ## 2026-12-16 — User feedback: long meals readable, own meal size (1.7.0)
 - A long meal is shown page by page with its part of the Arabic instead of being shrunk and cut
   (`quran_sync` 0.4.0).
