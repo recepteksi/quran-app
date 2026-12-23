@@ -889,7 +889,7 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: "0ae7eb932065b663baeca46881201e17e0f8b0f9"
+      resolved-ref: "359b37e88f835293a2e7ec95d5269797494eb621"
       url: "https://github.com/recepteksi/self_update.git"
     source: git
     version: "0.1.0"
