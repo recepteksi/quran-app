@@ -23,6 +23,11 @@ dependencies:
   # Audio on Windows and Linux (quran_sync leaves the native libraries to the app).
   media_kit_libs_windows_audio: ^1.0.9
   media_kit_libs_linux: ^1.2.1
+  # Opens when the car starts, updates itself: Android code shared with Prayer Times TV.
+  open_on_wake:
+    git: https://github.com/recepteksi/open_on_wake.git
+  self_update:
+    git: https://github.com/recepteksi/self_update.git
   shared_preferences: ^2.5.3
   path_provider: ^2.1.5
   web: ^1.1.2

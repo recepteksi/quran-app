@@ -1,8 +1,8 @@
 import 'dart:io';
 
 /// The native wiring a build cannot lose: the signing key, shared with Prayer
-/// Times TV (updates install only over the same key), and the permission the
-/// self-update needs. The key files exist only on the owner's Mac: CI (`CI` set) signs
+/// Times TV (updates install only over the same key), the permission the
+/// self-update needs, and the name an older choice to open is kept under. The key files exist only on the owner's Mac: CI (`CI` set) signs
 /// from secrets and checks the signature itself (.github/workflows/release.yml).
 List<String> nativeRules() => <String>[
   for (final String path in <String>[
@@ -23,8 +23,10 @@ List<String> _manifest() {
   return <String>[
     for (final String needed in <String>[
       'android.permission.REQUEST_INSTALL_PACKAGES',
+      'quran_autostart/enabled',
     ])
       if (!text.contains(needed))
-        '${file.path}  lost $needed — the app must update itself',
+        '${file.path}  lost $needed — the app must update itself and '
+            'keep the choice to open when the car starts',
   ];
 }

@@ -6,8 +6,8 @@ kept in the code but not used.
 
 ## Drive self-update (not used)
 
-The Android app updates itself like the TV app: `UpdateService` asks the Kotlin `Updater`
-(`MainActivity` channel `quran_app/update`) to read `quran-update.json`, download the APK it
+The Android app updates itself like the TV app: `UpdateService` asks the plugin
+`self_update` (`../flutter-libs`) to read `quran-update.json`, download the APK it
 names, check its SHA-256 and install it. The link is built in with
 `--dart-define=UPDATE_URL=...`; without it the settings page shows no update button.
 

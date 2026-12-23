@@ -25,6 +25,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.3"
+  app_host:
+    dependency: transitive
+    description:
+      path: "."
+      ref: HEAD
+      resolved-ref: b6df0e57c4e64b56e82b80d1ab56bc452908df8c
+      url: "https://github.com/recepteksi/app_host.git"
+    source: git
+    version: "0.1.0"
   archive:
     dependency: transitive
     description:
@@ -233,6 +242,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.14"
+  dbus:
+    dependency: transitive
+    description:
+      name: dbus
+      sha256: a48d5da28e89bd02196e80d81ed8d7954923d00a0f4a68cc20b575038f023383
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.7.15"
   diff_match_patch:
     dependency: transitive
     description:
@@ -675,6 +692,15 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  open_on_wake:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: HEAD
+      resolved-ref: aa5b5f28ab96ba4e6345f2a4abe5fe4b6ef1fcba
+      url: "https://github.com/recepteksi/open_on_wake.git"
+    source: git
+    version: "0.1.0"
   package_config:
     dependency: transitive
     description:
@@ -739,6 +765,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.0"
+  petitparser:
+    dependency: transitive
+    description:
+      name: petitparser
+      sha256: e26319313eacfffd9bd6050936e8f737348774320a1413df686c5568abfa14f8
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.3.0"
   platform:
     dependency: transitive
     description:
@@ -850,6 +884,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.7"
+  self_update:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: HEAD
+      resolved-ref: "359b37e88f835293a2e7ec95d5269797494eb621"
+      url: "https://github.com/recepteksi/self_update.git"
+    source: git
+    version: "0.1.0"
   shared_preferences:
     dependency: "direct main"
     description:
@@ -1159,6 +1202,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.0"
+  xml:
+    dependency: transitive
+    description:
+      name: xml
+      sha256: e50aca797a31e0cc84de6fad87088c28adc6ea9f0cc41528c4218024e2253f59
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.2.0"
   xxh3:
     dependency: transitive
     description:
