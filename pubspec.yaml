@@ -25,9 +25,9 @@ dependencies:
   media_kit_libs_linux: ^1.2.1
   # Opens when the car starts, updates itself: Android code shared with Prayer Times TV.
   open_on_wake:
-    path: ../flutter-libs/open_on_wake
+    git: https://github.com/recepteksi/open_on_wake.git
   self_update:
-    path: ../flutter-libs/self_update
+    git: https://github.com/recepteksi/self_update.git
   shared_preferences: ^2.5.3
   path_provider: ^2.1.5
   web: ^1.1.2
@@ -38,11 +38,6 @@ dependencies:
   either_dart: ^1.0.0
   equatable: ^3.0.0
   meta: any
-
-# self_update wants it from its own repository, which does not exist yet.
-dependency_overrides:
-  app_host:
-    path: ../flutter-libs/app_host
 
 dev_dependencies:
   flutter_test:

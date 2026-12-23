@@ -4,7 +4,7 @@
 
 - Opening when the car starts and the self-update come from `open_on_wake` and `self_update` in
   `../flutter-libs`, shared with Prayer Times. A choice made in an older version is kept
-  (`quran_autostart/enabled` in the manifest). CI cannot build until that folder has a repository.
+  (`quran_autostart/enabled` in the manifest).
 
 ## 2026-12-23 — Corrected voice files (not released)
 
