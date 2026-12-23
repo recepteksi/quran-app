@@ -2,7 +2,7 @@
 
 Read first: `README.md`, `docs/ARCHITECTURE.md` (rules, error handling), `docs/TESTING.md`, `docs/RESPONSIVE.md` (every window size),
 `docs/RELEASE.md`, `docs/HISTORY.md`, `docs/regressions.md` (mistakes not to repeat). Sister project: `../prayer-times-tv` (same rules, same
-owner); shared package: `../quran_sync`.
+owner); shared package: `../quran_sync`; all native code: plugins in `../flutter-libs`.
 
 ## Owner's requirements
 - Same architecture and code quality as the TV app; it shows the owner's code quality.
