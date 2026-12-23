@@ -26,7 +26,7 @@ packages:
     source: hosted
     version: "2.0.3"
   app_host:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../flutter-libs/app_host"
       relative: true

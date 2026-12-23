@@ -39,6 +39,11 @@ dependencies:
   equatable: ^3.0.0
   meta: any
 
+# self_update wants it from its own repository, which does not exist yet.
+dependency_overrides:
+  app_host:
+    path: ../flutter-libs/app_host
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
