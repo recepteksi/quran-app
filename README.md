@@ -15,9 +15,9 @@ web, and laid out first for a **car's head unit** (1024x600), then phones, table
 | Website, privacy | <https://quran-tr.vercel.app> |
 
 ## Features
-- **Readers**: Tayyar Altıkulaç (default) and İsmail Biçer, each with all 114 surahs and
-  word-by-word timings; Fatih Collak, Bunyamin Topcuoglu and Abdulkadir Sehitoglu; Alafasy,
-  Husary and Minshawi (all downloadable); then 9 readers from quran.com (Sudais, Shuraym,
+- **Readers**: Tayyar Altıkulaç (default), Alafasy, Husary and Minshawi with all 114 surahs; İsmail
+  Biçer (three ayahs still missing: 3:92, 5:82, 9:93); Fatih Collak, Bunyamin Topcuoglu and
+  Abdulkadir Sehitoglu with most surahs. All have word-by-word timings and can be downloaded; then 9 readers from quran.com (Sudais, Shuraym,
   Abdul Basit and others), online only, also with word timings. More are being added (`docs/HISTORY.md`).
 - **What to read**: a passage, a juz, or the whole Quran from any surah and ayah; the place
   reached is kept across restarts.
@@ -104,6 +104,21 @@ Secrets and one-time setup: [`docs/RELEASE.md`](docs/RELEASE.md).
   recordings from other apps or from YouTube. Rights to each recording stay with its reader
   or publisher; if you hold them and want a recording removed, open an issue.
 - **Font**: Amiri Quran, SIL Open Font License 1.1.
+
+## Our packages
+Native and reusable parts live in public packages anyone can use, with nothing of the apps in them:
+
+| Package | What it does |
+|---|---|
+| [`open_on_wake`](https://pub.dev/packages/open_on_wake) | Opens an app when the TV, box or computer is switched on |
+| [`screen_rest`](https://pub.dev/packages/screen_rest) | Screen really off for a while, back on at a set time |
+| [`self_update`](https://pub.dev/packages/self_update) | Updates an app installed from an APK, from your own server |
+| [`app_host`](https://pub.dev/packages/app_host) | Version, TV or phone, online, screen on, links |
+| [`rough_location`](https://github.com/recepteksi/rough_location) | The approximate position, once, without Play services |
+
+This app uses `open_on_wake` and `self_update` (from the next version). The text, the reader and the
+player are in [quran-sync](https://github.com/recepteksi/quran-sync), shared with
+[Prayer Times](https://github.com/recepteksi/prayer-times-app).
 
 ## Docs
 | File | What |
