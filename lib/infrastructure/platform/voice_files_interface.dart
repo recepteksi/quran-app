@@ -1,13 +1,14 @@
 /// Downloaded voices on the device, in
 /// `<support folder>/quran_voices/<reader>/<name>`. The web version has none (the browser plays from the internet).
 ///
-/// [list] names a reader's files already downloaded; [bytes] is the space
+/// [list] gives a reader's files already downloaded with their sizes and
+/// [delete] takes one away; [bytes] is the space
 /// they take; [download] fetches a URL into a temporary file, checks
 /// `expectedBytes` when given, then renames it, and throws on any failure;
 /// [discard] then removes the temporary file (never half a file is kept);
 /// [readers] are the readers with a folder.
 abstract interface class VoiceFilesInterface {
-  Set<String> list(String reader);
+  Map<String, int> list(String reader);
 
   String path(String reader, String name);
 
@@ -22,6 +23,8 @@ abstract interface class VoiceFilesInterface {
   });
 
   void discard(String reader, String name);
+
+  void delete(String reader, String name);
 
   void deleteAll(String reader);
 

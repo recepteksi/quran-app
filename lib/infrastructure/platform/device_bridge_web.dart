@@ -1,5 +1,7 @@
 import 'dart:js_interop';
+import 'dart:typed_data';
 
+import 'package:ogg_opus_mp4/ogg_opus_mp4.dart';
 import 'package:web/web.dart' as web;
 
 /// The device (browser).
@@ -8,7 +10,10 @@ import 'package:web/web.dart' as web;
 /// `<audio>` plays and seeks exactly: Google Drive gives browsers no CORS
 /// header and refuses `<audio src>`, so Drive files come through the site's
 /// proxy `/api/voice` in [_part]-byte parts, [_parallel] at a time; the last
-/// [_kept] files stay (a surah and its neighbours).
+/// [_kept] files stay (a surah and its neighbours). Safari jumps to the wrong
+/// second in an Ogg file (Hicr 36 played ayah 33, 2026-12-21), so for Apple's
+/// engine (every iPhone and iPad browser) the same sound is repackaged as MP4,
+/// whose table it follows exactly.
 abstract final class DeviceBridge {
   static const int _ok = 200;
   static const int _part = 4000000;
@@ -17,6 +22,8 @@ abstract final class DeviceBridge {
   static const String _proxy = '/api/voice';
   static const String _opusType = 'audio/ogg';
   static const String _opusCodec = 'audio/ogg; codecs=opus';
+  static const String _mp4Type = 'audio/mp4';
+  static const String _appleVendor = 'Apple';
   static const Duration _partTimeout = Duration(minutes: 2);
   static final RegExp _driveId = RegExp(
     r'drive\.usercontent\.google\.com/.*[?&]id=([\w-]+)',
@@ -31,6 +38,18 @@ abstract final class DeviceBridge {
       (web.document.createElement('audio') as web.HTMLAudioElement)
           .canPlayType(_opusCodec)
           .isNotEmpty;
+
+  static bool _appleEngine() =>
+      web.window.navigator.vendor.startsWith(_appleVendor);
+
+  static Future<web.Blob> _asMp4(web.Blob ogg) async {
+    final Uint8List bytes = (await ogg.arrayBuffer().toDart).toDart
+        .asUint8List();
+    return web.Blob(
+      <JSUint8Array>[oggOpusToMp4(bytes).toJS].toJS,
+      web.BlobPropertyBag(type: _mp4Type),
+    );
+  }
 
   static Future<String> audioBlobUrl(String url, {int? bytes}) async {
     final String? hit = _blobUrls.remove(url);
@@ -52,7 +71,9 @@ abstract final class DeviceBridge {
     if (bytes != null && typed.size != bytes) {
       throw StateError('got ${typed.size} of $bytes bytes');
     }
-    final String out = web.URL.createObjectURL(typed);
+    final String out = web.URL.createObjectURL(
+      _appleEngine() ? await _asMp4(typed) : typed,
+    );
     _blobUrls[url] = out;
     while (_blobUrls.length > _kept) {
       web.URL.revokeObjectURL(_blobUrls.remove(_blobUrls.keys.first)!);

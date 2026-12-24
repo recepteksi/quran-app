@@ -15,7 +15,8 @@ import 'package:quran_sync/quran_sync.dart';
 /// The reader over the one bar. The text gets all the height there is: in a
 /// wide window (the car, a phone on its side) the surah and its Arabic name
 /// stand in the bar's free ends; in a narrow one the reader draws them as a
-/// line under the text.
+/// line under the text. Without a photo's box, which has its own margin, the
+/// text stands further from the edges.
 class ReadingStage extends StatefulWidget {
   const ReadingStage({
     required this.state,
@@ -63,7 +64,9 @@ class _ReadingStageState extends State<ReadingStage> {
       children: <Widget>[
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
+            padding: EdgeInsets.symmetric(
+              horizontal: photo ? AppSpacing.l : AppSpacing.xl,
+            ),
             child: QuranReaderView(
               text: s.text,
               position: s.position,

@@ -1,5 +1,44 @@
 # History
 
+## 2026-12-24 — 1.7.2: everything below down to 1.7.1
+- `quran_sync` 0.4.1 (a wrong answer from quran.com no longer stops the reading).
+- The Play build tried on an Android 17 phone emulator: update over 1.1.1 with the place kept, sound and
+  highlight, pause, and opening by itself when the screen turns on (`open_on_wake`). Not in a real car.
+
+## 2026-12-24 — No black box behind the text on drawn backgrounds (not released yet)
+- User's photo: a black slab behind the ayah on the night sky. The box of 1.7.0 is now only for
+  real photos.
+- It hid a real problem: without it the moon almost erased the letters over it. Moon, sun, the glow at
+  the horizon and the mihrab's lamp are softer instead; the ink's contrast is at least 4.5 everywhere the
+  text can stand (`app_background_test.dart`: all backgrounds, six colour themes, six windows).
+- Without the box the text stands 24 from the edges. The long-ayah test now measures with the real fonts
+  (Flutter's test font is all wide squares) and asks for a translation of at least 16, not 12.
+
+## 2026-12-23 — Native code in plugins (not released, not tried on a device)
+
+- Opening when the car starts and the self-update come from `open_on_wake` and `self_update` in
+  `../flutter-libs`, shared with Prayer Times. A choice made in an older version is kept
+  (`quran_autostart/enabled` in the manifest).
+
+## 2026-12-23 — Corrected voice files (not released)
+
+- New recordings on Drive: `sehitoglu` 3 (new), 5, 6 and 9, `husary` 6 and 26 (index.json from Prayer
+  Times). A device that downloaded an old file deletes it on start and fetches the new one: old
+  sound beside new timings would have put the highlight on the wrong ayah.
+- Deleting a voice while it downloads no longer shows a network error.
+
+## 2026-12-22 — The highlight follows Alafasy (not released)
+
+- The timings from quran.com drifted by up to an ayah in nine surahs (37 most). Aligned again and
+  listened to in Prayer Times (`tool/quran/check_heard.py`); only `index.json` changed.
+- The same for Minshawi in surahs 4, 6, 13 and 37.
+
+## 2026-12-22 — The right ayah in Safari (web, not released)
+
+- Safari (every browser on an iPhone or iPad) jumped to the wrong second in our Ogg Opus voices: Hicr
+  36 played ayah 33. The web app now repackages the voice as MP4 in memory on Apple's engine
+  (`ogg_opus_mp4`, in `../quran_sync`). Found in Prayer Times, which shares this code.
+
 ## 2026-12-18 — Speed labels whole on phones (1.7.1)
 
 - The six reading-speed chips in the listening sheet were squeezed into one row and read "0…"/"1…" on phones; they now wrap and take the width of their label (`listening_sheet.dart`, test in `reader_page_test.dart`, row in `docs/regressions.md`).

@@ -29,7 +29,7 @@ class MihrabPainter extends CustomPainter {
 
   static const double _minStroke = 1;
   static const double _strokePerWidth = 400;
-  static const double _lineAlpha = .4;
+  static const double _lineAlpha = .32;
   static const double _innerLineAlpha = .16;
 
   static const Alignment _lightAt = Alignment(_none, -.35);
@@ -40,9 +40,9 @@ class MihrabPainter extends CustomPainter {
   static const double _lampAtOfArch = .3;
   static const double _lampOfArch = .035;
   static const double _lampGlow = 4;
-  static const double _lampGlowAlpha = .22;
+  static const double _lampGlowAlpha = .1;
   static const double _chainAlpha = .35;
-  static const double _bowlAlpha = .55;
+  static const double _bowlAlpha = .2;
   static const double _rimRise = .4;
   static const double _bowlSide = .9;
   static const double _bowlDepth = 1.1;
@@ -50,7 +50,7 @@ class MihrabPainter extends CustomPainter {
   static const double _starAtOfArch = .01;
   static const double _minStar = 3;
   static const double _starOfArch = .012;
-  static const double _starAlpha = .6;
+  static const double _starAlpha = .26;
   static const int _squares = 2;
   static const double _turn = math.pi / 4;
 
