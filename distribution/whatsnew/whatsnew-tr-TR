@@ -1,1 +1,3 @@
-- Okuma hızı düğmeleri telefonda artık tam okunur (0,5×, 0,75× … 2×); "0…" gibi kesik yazı yok.
+- Kullanıcı isteği: çizimli arka planlarda yazının arkasındaki siyah kutu kalktı; ay, güneş ve ışıklar yumuşatıldı, her kelime rahat okunur.
+- Afâsî, Minşâvî, Husarî ve Şehitoğlu okuyuşlarında vurgulanan ayet artık sesle aynı; düzeltilen kayıtlar kendiliğinden yenilenir.
+- İnternetten seçilen meal gelmezse okuma durmaz.

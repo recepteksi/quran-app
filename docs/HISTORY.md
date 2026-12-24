@@ -1,5 +1,10 @@
 # History
 
+## 2026-12-24 — 1.7.2: everything below down to 1.7.1
+- `quran_sync` 0.4.1 (a wrong answer from quran.com no longer stops the reading).
+- The Play build tried on an Android 17 phone emulator: update over 1.1.1 with the place kept, sound and
+  highlight, pause, and opening by itself when the screen turns on (`open_on_wake`). Not in a real car.
+
 ## 2026-12-24 — No black box behind the text on drawn backgrounds (not released yet)
 - User's photo: a black slab behind the ayah on the night sky. The box of 1.7.0 is now only for
   real photos.
