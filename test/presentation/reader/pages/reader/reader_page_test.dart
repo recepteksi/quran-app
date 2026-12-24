@@ -9,6 +9,7 @@ import 'package:quran_sync/quran_sync.dart';
 
 import '../../../../helpers/fakes.dart';
 import '../../../../helpers/reader_menu.dart';
+import '../../../../helpers/real_fonts.dart';
 import '../../../../helpers/screens.dart';
 import '../../../../helpers/test_app.dart';
 
@@ -138,6 +139,7 @@ void main() {
         ..physicalSize = screen.value
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
+      await tester.runAsync(loadRealFonts);
       final TestApp app = (await tester.runAsync(
         () => TestApp.open(
           saved: <String, Object>{'lang': 'tr', 'mealScale': 1.5},
@@ -161,7 +163,7 @@ void main() {
       expect(meal, findsOneWidget);
       expect(
         tester.widget<Text>(meal).style!.fontSize,
-        greaterThanOrEqualTo(12),
+        greaterThanOrEqualTo(16),
       );
       // Where the reading is stands below the text, with the page of the ayah.
       final Finder place = find.textContaining(

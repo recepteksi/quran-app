@@ -13,6 +13,8 @@ import 'package:quran_app/domain/settings/enums/reader_colors_enum.dart';
 /// by day and at dusk; [mosque] is the silhouette on the horizon.
 /// [skyTinted] gives a sky colour only a touch of the theme, so each sky
 /// keeps its own look (dawn rose, day blue, dusk red) under every theme.
+/// The text stands on the skies without a box, so their colours stay dark
+/// enough for [ink] everywhere (`app_background_test.dart` measures it).
 abstract final class AppPalette {
   static const Color ink = Color(0xFFF3EEDF);
   static const Color muted = Color(0xA6F3EEDF);
@@ -24,20 +26,18 @@ abstract final class AppPalette {
   static const Color photoShade = Color(0x80000000);
   static const Color photoBox = Color(0xA6000000);
 
-  static const Color pictureBox = Color(0x73000000);
-
   static const Color nightTop = Color(0xFF02050C);
   static const Color nightBottom = Color(0xFF0B1834);
   static const Color nightGlow = Color(0x1A8FA8D8);
   static const Color dawnTop = Color(0xFF151B3D);
   static const Color dawnBottom = Color(0xFF5A3454);
-  static const Color dawnGlow = Color(0x88E8A070);
+  static const Color dawnGlow = Color(0x44E8A070);
   static const Color dayTop = Color(0xFF0B3350);
-  static const Color dayBottom = Color(0xFF256480);
-  static const Color dayGlow = Color(0x40CDEBF5);
+  static const Color dayBottom = Color(0xFF205C76);
+  static const Color dayGlow = Color(0x20CDEBF5);
   static const Color duskTop = Color(0xFF1B1034);
   static const Color duskBottom = Color(0xFF6A2C2A);
-  static const Color duskGlow = Color(0xA0E5793A);
+  static const Color duskGlow = Color(0x54E5793A);
   static const Color moon = Color(0xFFF4EBCF);
   static const Color sun = Color(0xFFFFD27A);
 
