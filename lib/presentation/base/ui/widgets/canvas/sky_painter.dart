@@ -56,7 +56,7 @@ class SkyPainter extends CustomPainter {
   static const double _dawnMoonX = .2;
   static const double _dawnMoonY = .2;
   static const double _dawnMoonSize = .8;
-  static const double _dawnMoonAlpha = .55;
+  static const double _dawnMoonAlpha = .8;
   static const double _daySunX = .78;
   static const double _daySunY = .18;
   static const double _daySunAlpha = .85;
@@ -66,15 +66,15 @@ class SkyPainter extends CustomPainter {
   static const double _duskSunAlpha = .9;
 
   static const double _moonHalo = 3;
-  static const double _moonHaloAlpha = .12;
-  static const double _moonAlpha = .9;
+  static const double _moonHaloAlpha = .08;
+  static const double _moonAlpha = .38;
   static const double _biteShiftX = .45;
   static const double _biteShiftY = -.2;
   static const double _biteSize = .88;
 
   static const double _sunHalo = 3.2;
-  static const double _sunHaloAlpha = .28;
-  static const double _sunAlpha = .95;
+  static const double _sunHaloAlpha = .08;
+  static const double _sunAlpha = .28;
 
   static const double _mosqueWidth = 940;
   static const double _maxMosqueScale = .9;

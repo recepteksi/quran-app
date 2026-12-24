@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quran_app/domain/settings/enums/reader_background_enum.dart';
 import 'package:quran_app/domain/settings/read_models/app_settings_read_model.dart';
 import 'package:quran_app/presentation/base/ui/values/app_palette.dart';
 import 'package:quran_app/presentation/base/ui/values/app_sizes.dart';
@@ -9,8 +8,8 @@ import 'package:quran_sync/quran_sync.dart';
 /// `AppPalette.apply` set. [reader] passes the same colours and the user's
 /// reading choices (text sizes, meal, word highlight) to quran_sync's reader;
 /// its surah line is at the bottom, or left out (`header` false) when the
-/// control bar shows it. Over a photo or a drawn background the verse and its
-/// meal share one see-through box, so no light part hides a word.
+/// control bar shows it. Only over a photo do the verse and its meal share a
+/// see-through box: the drawn backgrounds are calm enough to read on.
 abstract final class AppTheme {
   static QuranReaderStyle reader(
     AppSettingsReadModel s, {
@@ -25,11 +24,7 @@ abstract final class AppTheme {
     mealScale: s.mealScale,
     arabicScale: s.arabicScale,
     headerAtBottom: true,
-    partBox: s.hasPhoto
-        ? AppPalette.photoBox
-        : s.background == ReaderBackgroundEnum.plain
-        ? null
-        : AppPalette.pictureBox,
+    partBox: s.hasPhoto ? AppPalette.photoBox : null,
   );
 
   static ThemeData get dark => ThemeData(

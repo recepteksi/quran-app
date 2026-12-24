@@ -1,5 +1,14 @@
 # History
 
+## 2026-12-24 — No black box behind the text on drawn backgrounds (not released yet)
+- User's photo: a black slab behind the ayah on the night sky. The box of 1.7.0 is now only for
+  real photos.
+- It hid a real problem: without it the moon almost erased the letters over it. Moon, sun, the glow at
+  the horizon and the mihrab's lamp are softer instead; the ink's contrast is at least 4.5 everywhere the
+  text can stand (`app_background_test.dart`: all backgrounds, six colour themes, six windows).
+- Without the box the text stands 24 from the edges. The long-ayah test now measures with the real fonts
+  (Flutter's test font is all wide squares) and asks for a translation of at least 16, not 12.
+
 ## 2026-12-23 — Native code in plugins (not released, not tried on a device)
 
 - Opening when the car starts and the self-update come from `open_on_wake` and `self_update` in
