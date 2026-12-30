@@ -848,10 +848,10 @@ packages:
     dependency: "direct main"
     description:
       name: quran_sync
-      sha256: "61577bf0fe1ebadbcd1c69df4eecb795dd621bf05b8a946f43426fc5ab53f86e"
+      sha256: "5bc87e91ddcc07a06be7696d44a65160a23287b65f4d5838d8cdebcdf65e579f"
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.1"
+    version: "0.4.2"
   recase:
     dependency: transitive
     description:

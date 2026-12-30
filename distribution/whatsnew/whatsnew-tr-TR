@@ -1,3 +1,2 @@
-- Kullanıcı isteği: çizimli arka planlarda yazının arkasındaki siyah kutu kalktı; ay, güneş ve ışıklar yumuşatıldı, her kelime rahat okunur.
-- Afâsî, Minşâvî, Husarî ve Şehitoğlu okuyuşlarında vurgulanan ayet artık sesle aynı; düzeltilen kayıtlar kendiliğinden yenilenir.
-- İnternetten seçilen meal gelmezse okuma durmaz.
+- Kullanıcı isteği: kelime vurgusu artık kelimeden kelimeye kesintisiz geçer, yanıp sönmez.
+- Büyük yazıda (%200) uzun ayetler okunurken ilk sayfaya gidip gelmez; sayfa yalnızca okuyuş ilerleyince değişir.
