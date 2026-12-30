@@ -1,5 +1,11 @@
 # History
 
+## 2026-12-30 — 1.7.3: the highlight goes from word to word without a gap
+- User's video at 200 %: in every breath between two words the highlight went out, and an ayah of two pages
+  jumped to its first page. The current word was 0 there; `quran_sync` 0.4.2 keeps the word just recited
+  until the next one starts (its test: "the highlight never goes out in a breath between two words").
+- Not watched on a phone before the release.
+
 ## 2026-12-24 — 1.7.2: everything below down to 1.7.1
 - `quran_sync` 0.4.1 (a wrong answer from quran.com no longer stops the reading).
 - The Play build tried on an Android 17 phone emulator: update over 1.1.1 with the place kept, sound and
