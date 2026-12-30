@@ -1,3 +1,2 @@
-- From user feedback: no more black box behind the text on drawn backgrounds; the moon, sun and lights are softer, so every word is easy to read.
-- Alafasy, Minshawi, Husary and Sehitoglu: the highlighted ayah now matches the voice; corrected recordings replace old downloads by themselves.
-- Reading goes on when a translation cannot be loaded from the internet.
+- From user feedback: the highlight now moves from word to word without a gap and no longer flickers.
+- In large text (200%) long ayahs no longer jump back to their first page; the page turns only as the reading goes on.
